@@ -5,12 +5,14 @@ import type { ReactElement } from "react"
 import { CollectionSidebar } from "@/components/collection-sidebar"
 import { CatalogIcon } from "@/components/catalog-icon"
 import { catalog } from "@/lib/catalog"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Studio — Shipbits",
+export const metadata: Metadata = pageMetadata({
+  title: "Studio — Live component editors",
+  path: "/studio",
   description:
     "Live component editors. Customize materials and thinking orbs, then copy your settings without an account.",
-}
+})
 export default function StudioPage(): ReactElement {
   return (
     <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[200px_minmax(0,1fr)] items-start gap-x-14 px-3 pt-8 pb-24 max-[900px]:grid-cols-1 max-[900px]:gap-y-6 max-[900px]:pt-4 sm:px-6">

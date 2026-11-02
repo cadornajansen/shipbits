@@ -2,12 +2,10 @@ import type { Metadata } from "next"
 import type { ReactElement } from "react"
 import { ComponentPage } from "@/components/component-page"
 import { getCatalogEntry } from "@/lib/catalog"
+import { componentMetadata } from "@/lib/seo"
 
 const entry = getCatalogEntry("ai-chat")!
-export const metadata: Metadata = {
-  title: `${entry.title} — Shipbits`,
-  description: entry.description,
-}
+export const metadata: Metadata = componentMetadata(entry)
 
 export default function Page(): ReactElement {
   return <ComponentPage id="ai-chat" />

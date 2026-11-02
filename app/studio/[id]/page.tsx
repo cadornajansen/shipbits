@@ -1,15 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Suspense, type ReactElement } from "react"
+import { type ReactElement } from "react"
 import { CollectionSidebar } from "@/components/collection-sidebar"
 import { CatalogIcon } from "@/components/catalog-icon"
-import { GlassLab } from "@/components/glass-lab"
-import { MetalLab } from "@/components/metal-lab"
-import { DistressedLab } from "@/components/distressed-lab"
-import { MaterialLab } from "@/components/material-lab"
-import { ThinkingOrbsStudio } from "@/components/thinking-orbs-studio"
 import { catalog, getCatalogEntry } from "@/lib/catalog"
+import { StudioEditor } from "@/components/studio-editor"
+import { pageMetadata } from "@/lib/seo"
 
 export function generateStaticParams(): { id: string }[] {
   return catalog.filter((entry) => entry.studio).map(({ id }) => ({ id }))
@@ -18,7 +15,12 @@ export const dynamicParams = false
 type Props = { params: Promise<{ id: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = getCatalogEntry((await params).id)
-  return { title: `${entry?.title || "Component"} Studio — Shipbits` }
+  if (!entry?.studio) notFound()
+  return pageMetadata({
+    title: `${entry.title} Studio`,
+    description: `Customize ${entry.title.toLowerCase()} in your browser with a live preview, adjustable settings, and copyable React code. Free to use, without an account.`,
+    path: entry.studio,
+  })
 }
 export default async function StudioEditorPage({
   params,
@@ -52,19 +54,7 @@ export default async function StudioEditorPage({
             View component
           </Link>
         </div>
-        {entry.id === "glass" ? (
-          <GlassLab />
-        ) : entry.id === "metal" ? (
-          <MetalLab />
-        ) : entry.id === "distressed" ? (
-          <DistressedLab />
-        ) : entry.id === "foil" || entry.id === "titanium" ? (
-          <MaterialLab material={entry.id} />
-        ) : entry.id === "thinking-orbs" ? (
-          <Suspense fallback={<div className="min-h-[460px]" />}>
-            <ThinkingOrbsStudio />
-          </Suspense>
-        ) : null}
+        <StudioEditor id={entry.id} />
       </main>
     </div>
   )

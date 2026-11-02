@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react"
 import { CollectionSidebar } from "@/components/collection-sidebar"
 import { getPlannedPage, plannedPages } from "@/lib/planned-pages"
 import { getInformationPage, informationPages } from "@/lib/information-pages"
+import { pageMetadata } from "@/lib/seo"
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -16,12 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug
   const information = getInformationPage(slug)
   const page = information ?? getPlannedPage(slug)
-  return {
-    title: `${page?.title || "Page"} — Shipbits`,
-    description: information?.description,
-    alternates: information ? { canonical: `/${slug}` } : undefined,
-    robots: { index: Boolean(information), follow: true },
-  }
+  if (!page) notFound()
+  return pageMetadata({
+    title: page.title,
+    description:
+      information?.description ?? ("purpose" in page ? page.purpose : ""),
+    path: `/${slug}`,
+    noIndex: !information,
+  })
 }
 export default async function PlannedDestination({
   params,

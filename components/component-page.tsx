@@ -5,6 +5,8 @@ import { CollectionSidebar } from "@/components/collection-sidebar"
 import { CatalogIcon } from "@/components/catalog-icon"
 import { ComponentShowcase } from "@/components/component-showcase"
 import { catalog, getCatalogEntry, type CatalogId } from "@/lib/catalog"
+import { componentStructuredData } from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
 
 export function ComponentPage({ id }: { id: CatalogId }): ReactElement {
   const entry = getCatalogEntry(id)!
@@ -13,6 +15,7 @@ export function ComponentPage({ id }: { id: CatalogId }): ReactElement {
   const next = catalog[(index + 1) % catalog.length]
   return (
     <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[200px_minmax(0,1fr)] items-start gap-x-14 px-3 pt-8 pb-24 max-[900px]:grid-cols-1 max-[900px]:gap-y-6 max-[900px]:pt-4 sm:px-6">
+      <StructuredData data={componentStructuredData(entry)} />
       <CollectionSidebar />
       <main
         id="main-content"

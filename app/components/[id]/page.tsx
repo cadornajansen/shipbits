@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { ComponentPage } from "@/components/component-page"
 import { getCatalogEntry } from "@/lib/catalog"
 import { collectionEntries, isCollectionId } from "@/lib/collection-additions"
+import { componentMetadata } from "@/lib/seo"
 
 export const dynamicParams = false
 export function generateStaticParams(): { id: string }[] {
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const { id } = await params
   const entry = getCatalogEntry(id)
   if (!entry || !isCollectionId(id)) notFound()
-  return { title: `${entry.title} — Shipbits`, description: entry.description }
+  return componentMetadata(entry)
 }
 export default async function Page({
   params,

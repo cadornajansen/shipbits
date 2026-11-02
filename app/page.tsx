@@ -3,11 +3,24 @@ import type { ReactElement } from "react"
 import { ArrowRight } from "lucide-react"
 import { HeroTiles } from "@/components/hero-tiles"
 import { HeroTextReveal } from "@/components/hero-text-reveal"
-import { ComponentArtwork } from "@/components/component-artwork"
-import { FeaturedInteractionPreview } from "@/components/featured-interaction-preview"
+import { DeferredFeaturedPreview } from "@/components/deferred-featured-preview"
 import { CatalogIcon } from "@/components/catalog-icon"
 import { SiteFAQ } from "@/components/site-faq"
 import { catalog, type CatalogId } from "@/lib/catalog"
+import {
+  homeTitle,
+  pageMetadata,
+  siteDescription,
+  websiteStructuredData,
+} from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
+
+export const metadata = pageMetadata({
+  title: homeTitle,
+  description: siteDescription,
+  path: "/",
+  absoluteTitle: true,
+})
 
 const featuredIds = [
   "glass",
@@ -45,6 +58,7 @@ export default function Page(): ReactElement {
       className="mx-auto w-full max-w-[1240px] px-3 sm:px-6"
       tabIndex={-1}
     >
+      <StructuredData data={websiteStructuredData()} />
       <section
         className="relative flex w-full flex-col items-center pt-0 pb-32 text-center [--app-gutter:24px] [--hero-copy-inset:calc(32px-var(--app-gutter))] [--hero-tile-gap:16px] [--hero-tile:clamp(84px,calc((100svh-420px)/3),130px)] max-[760px]:min-h-[calc(100svh-68px)] max-[760px]:items-start max-[760px]:pt-6 max-[760px]:pb-8 max-[760px]:text-left max-sm:[--app-gutter:12px] min-[761px]:min-h-[689px]"
         aria-labelledby="hero-title"
@@ -91,7 +105,17 @@ export default function Page(): ReactElement {
             </Link>
           </HeroTextReveal>
         </div>
-        <HeroTiles />
+        <HeroTiles
+          entries={catalog
+            .filter((entry) => entry.studio)
+            .slice(0, 5)
+            .map(({ id, title, href, preview }) => ({
+              id,
+              title,
+              href,
+              preview,
+            }))}
+        />
       </section>
       <section
         id="experiments"
@@ -109,14 +133,7 @@ export default function Page(): ReactElement {
               className="absolute top-3 right-3 left-3 flex h-[254px] items-center justify-center overflow-hidden rounded-[14px] bg-[#131313] shadow-[inset_0_0_0_1px_rgb(255_255_255/.02),inset_0_0_0_1px_rgb(191_192_203/.1)] max-[740px]:h-[200px]"
               aria-hidden="true"
             >
-              {entry.id === "thinking-orbs" ||
-              entry.id === "agent-companions" ||
-              entry.id === "precision-dial" ||
-              entry.id === "command-palette" ? (
-                <FeaturedInteractionPreview id={entry.id} />
-              ) : (
-                <ComponentArtwork id={entry.preview} />
-              )}
+              <DeferredFeaturedPreview id={entry.preview} />
             </div>
             <div className="absolute right-4 bottom-4 left-4 flex min-w-0 items-center gap-3 [&_h2]:text-sm [&_h2]:leading-[15px] [&_h2]:font-medium [&_h2]:text-[#ededed] [&_p]:mt-[9px] [&_p]:truncate [&_p]:text-sm [&_p]:leading-[15px] [&_p]:text-[#767676] [&>div]:min-w-0">
               <CatalogIcon id={entry.preview} />

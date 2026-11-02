@@ -3,12 +3,14 @@ import Link from "next/link"
 import type { ReactElement } from "react"
 import { CollectionSidebar } from "@/components/collection-sidebar"
 import { site } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "How to use — Shipbits",
+export const metadata: Metadata = pageMetadata({
+  title: "How to use Shipbits",
+  path: "/how-to-use",
   description:
     "Preview a component, tune a material in Studio, and bring the source into your project.",
-}
+})
 
 export default function HowToUsePage(): ReactElement {
   return (
