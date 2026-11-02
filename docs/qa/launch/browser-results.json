@@ -1,0 +1,176 @@
+{
+  "errors": [],
+  "requests": [],
+  "checks": [
+    "Desktop homepage renders the original hero and one h1",
+    "Dial hover moves the actual value (84)",
+    "Command palette hover types a query and filters results",
+    "All four featured agents enter their working state",
+    "Orb hover cycles orchestrating → working",
+    "Thinking orbs Preview/Install and keyboard tab navigation work",
+    "Liquid metal loads the precomputed masks and retains shape controls",
+    "Studio settings initialize from the query while canonical omits it",
+    "/: no horizontal overflow at 390px",
+    "/contact: no horizontal overflow at 390px",
+    "/components/thinking-orbs: no horizontal overflow at 390px",
+    "/studio/thinking-orbs: no horizontal overflow at 390px",
+    "Reduced motion shows the hero immediately without construction overlays",
+    "Hero text, seven featured links and resting artwork remain available without JavaScript",
+    "All 41 sitemap destinations return 200; unfinished pages are excluded",
+    "Unknown pages return HTTP 404 and noindex",
+    "No hydration/runtime errors or local measurement requests"
+  ],
+  "metadata": [
+    {
+      "route": "/",
+      "title": "Shipbits — Free React Components, Icons & Effects",
+      "canonical": "https://shipbits.dev/",
+      "ogTitle": "Shipbits — Free React Components, Icons & Effects",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://shipbits.dev/#website",
+          "name": "Shipbits",
+          "alternateName": "Shipbits.dev",
+          "url": "https://shipbits.dev/",
+          "description": "Free, open-source React components, animated SVG icons, and material effects. Preview the details, customize in Studio, and copy the source into your project.",
+          "image": "https://shipbits.dev/og-image-shipbits.png",
+          "inLanguage": "en",
+          "creator": {
+            "@type": "Person",
+            "name": "Jansen Cadorna",
+            "url": "https://github.com/cadornajansen"
+          }
+        }
+      ]
+    },
+    {
+      "route": "/components/thinking-orbs",
+      "title": "Thinking orbs — React component | Shipbits",
+      "canonical": "https://shipbits.dev/components/thinking-orbs",
+      "ogTitle": "Thinking orbs — React component | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          "@id": "https://shipbits.dev/components/thinking-orbs#source",
+          "name": "Thinking orbs",
+          "description": "Distinct dotted-sphere states for working, reasoning, searching, and coordinating.",
+          "url": "https://shipbits.dev/components/thinking-orbs",
+          "codeRepository": "https://github.com/cadornajansen/shipbits",
+          "programmingLanguage": "TypeScript",
+          "runtimePlatform": "React",
+          "license": "https://github.com/cadornajansen/shipbits/blob/main/LICENSE",
+          "isAccessibleForFree": true,
+          "isPartOf": {
+            "@id": "https://shipbits.dev/#website"
+          }
+        }
+      ]
+    },
+    {
+      "route": "/glass",
+      "title": "Glass — React component | Shipbits",
+      "canonical": "https://shipbits.dev/glass",
+      "ogTitle": "Glass — React component | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          "@id": "https://shipbits.dev/glass#source",
+          "name": "Glass",
+          "description": "A glass surface with adjustable light, depth, and frost.",
+          "url": "https://shipbits.dev/glass",
+          "codeRepository": "https://github.com/cadornajansen/shipbits",
+          "programmingLanguage": "TypeScript",
+          "runtimePlatform": "React",
+          "license": "https://github.com/cadornajansen/shipbits/blob/main/LICENSE",
+          "isAccessibleForFree": true,
+          "isPartOf": {
+            "@id": "https://shipbits.dev/#website"
+          }
+        }
+      ]
+    },
+    {
+      "route": "/studio/metal?shape=apple",
+      "title": "Liquid metal Studio | Shipbits",
+      "canonical": "https://shipbits.dev/studio/metal",
+      "ogTitle": "Liquid metal Studio | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/how-to-use",
+      "title": "How to use Shipbits | Shipbits",
+      "canonical": "https://shipbits.dev/how-to-use",
+      "ogTitle": "How to use Shipbits | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/contact",
+      "title": "Contact | Shipbits",
+      "canonical": "https://shipbits.dev/contact",
+      "ogTitle": "Contact | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/terms",
+      "title": "Terms of use | Shipbits",
+      "canonical": "https://shipbits.dev/terms",
+      "ogTitle": "Terms of use | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/privacy",
+      "title": "Privacy | Shipbits",
+      "canonical": "https://shipbits.dev/privacy",
+      "ogTitle": "Privacy | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/support",
+      "title": "Support | Shipbits",
+      "canonical": "https://shipbits.dev/support",
+      "ogTitle": "Support | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "index, follow",
+      "jsonLd": []
+    },
+    {
+      "route": "/account",
+      "title": "Account | Shipbits",
+      "canonical": "https://shipbits.dev/account",
+      "ogTitle": "Account | Shipbits",
+      "ogImage": "https://shipbits.dev/og-image-shipbits.png",
+      "twitter": "summary_large_image",
+      "robots": "noindex, follow",
+      "jsonLd": []
+    }
+  ]
+}

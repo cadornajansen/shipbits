@@ -8,6 +8,7 @@ The fifteen interactive additions are declared in `lib/collection-additions.ts` 
 merged into those groups by `lib/catalog.ts`. Their `/components/[id]` route is
 generated from that list. Add a matching demo to the exhaustive map in
 `components/collection-examples/index.tsx`, a thumbnail in
+`components/collection-glyph.tsx`, live artwork in
 `components/collection-artwork.tsx`, and the editable source in `components/ui/`.
 The integration test compiles every published usage example and checks that source
 instructions include every local import: `node --experimental-strip-types --test lib/collection-additions.test.ts`.
@@ -28,7 +29,8 @@ instructions include every local import: `node --experimental-strip-types --test
    that renders `<ComponentPage id="your-id" />`. This supplies the shared heading,
    navigation, Preview/Install tabs, and copy actions.
 5. If the component has an editor, add its Studio destination to the catalog and
-   render the editor in `app/studio/[id]/page.tsx`. Keep editor state in the editor:
+   add its lazy editor mapping in `components/studio-editor.tsx`. The route is
+   `app/studio/[id]/page.tsx`. Keep editor state in the editor:
    settings feed both the live component and exported code.
 6. Verify the public page, Install tab, keyboard tabs, clipboard failure fallback,
    homepage card, sidebar, previous/next ordering, and Studio at desktop and phone sizes.
@@ -37,7 +39,7 @@ instructions include every local import: `node --experimental-strip-types --test
 ## Planned destinations
 
 Product, account, and documentation placeholders live in `lib/planned-pages.ts`.
-`app/[slug]/page.tsx` renders only those known slugs. Unknown slugs return 404.
+`app/[slug]/page.tsx` renders known information pages and those planned slugs. Unknown slugs return 404.
 Each planned page is marked “Not available yet” and excluded from search indexing.
 Replace a placeholder with an explicit route when its real behavior is ready, then
 remove that slug from `plannedPages`. Static routes take priority over the dynamic route.

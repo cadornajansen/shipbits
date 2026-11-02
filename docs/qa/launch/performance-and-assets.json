@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-02",
+  "lighthouse": {
+    "before": {
+      "home": {
+        "runs": [
+          {
+            "timestamp": "2026-10-30T01:27:43.192Z",
+            "performance": 45,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 5043.81375,
+            "tbtMs": 14359.881375,
+            "cls": 0,
+            "scriptTransferBytes": 594393
+          },
+          {
+            "timestamp": "2026-10-30T01:28:08.413Z",
+            "performance": 65,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1219.8426999999997,
+            "tbtMs": 12647.078650000001,
+            "cls": 0,
+            "scriptTransferBytes": 594393
+          },
+          {
+            "timestamp": "2026-10-30T01:28:33.754Z",
+            "performance": 65,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1220.8544,
+            "tbtMs": 16109.499999999998,
+            "cls": 0,
+            "scriptTransferBytes": 594393
+          }
+        ],
+        "median": {
+          "performance": 65,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1220.8544,
+          "tbtMs": 14359.881375,
+          "cls": 0,
+          "scriptTransferBytes": 594393
+        }
+      },
+      "contact": {
+        "runs": [
+          {
+            "timestamp": "2026-10-30T01:29:13.944Z",
+            "performance": 70,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1221.8693,
+            "tbtMs": 4466.000000000002,
+            "cls": 0,
+            "scriptTransferBytes": 531739
+          },
+          {
+            "timestamp": "2026-10-30T01:29:35.240Z",
+            "performance": 69,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1226.039,
+            "tbtMs": 8250.500000000002,
+            "cls": 0,
+            "scriptTransferBytes": 531739
+          },
+          {
+            "timestamp": "2026-10-30T01:29:59.581Z",
+            "performance": 70,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1222.1738,
+            "tbtMs": 4981.500000000001,
+            "cls": 0,
+            "scriptTransferBytes": 531739
+          }
+        ],
+        "median": {
+          "performance": 70,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1222.1738,
+          "tbtMs": 4981.500000000001,
+          "cls": 0,
+          "scriptTransferBytes": 531739
+        }
+      }
+    },
+    "after": {
+      "home": {
+        "runs": [
+          {
+            "timestamp": "2026-11-02T07:55:51.790Z",
+            "performance": 58,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 3819.981200000001,
+            "tbtMs": 3919.0047000000013,
+            "cls": 0,
+            "scriptTransferBytes": 362076
+          },
+          {
+            "timestamp": "2026-11-02T07:56:29.635Z",
+            "performance": 57,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 3947.119199999999,
+            "tbtMs": 6574.3452,
+            "cls": 0,
+            "scriptTransferBytes": 362076
+          },
+          {
+            "timestamp": "2026-11-02T07:57:10.047Z",
+            "performance": 48,
+            "accessibility": 96,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 5081.48175,
+            "tbtMs": 8363.10365,
+            "cls": 0,
+            "scriptTransferBytes": 362076
+          }
+        ],
+        "median": {
+          "performance": 57,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 3947.119199999999,
+          "tbtMs": 6574.3452,
+          "cls": 0,
+          "scriptTransferBytes": 362076
+        }
+      },
+      "contact": {
+        "runs": [
+          {
+            "timestamp": "2026-11-02T07:56:11.126Z",
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1060.7578,
+            "tbtMs": 80.00000000000023,
+            "cls": 0,
+            "scriptTransferBytes": 269647
+          },
+          {
+            "timestamp": "2026-11-02T07:56:55.370Z",
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1060.4119,
+            "tbtMs": 83,
+            "cls": 0,
+            "scriptTransferBytes": 269647
+          },
+          {
+            "timestamp": "2026-11-02T07:58:07.541Z",
+            "performance": 95,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100,
+            "lcpMs": 1069.2921,
+            "tbtMs": 249.49999999999955,
+            "cls": 0,
+            "scriptTransferBytes": 269647
+          }
+        ],
+        "median": {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "lcpMs": 1060.7578,
+          "tbtMs": 83,
+          "cls": 0,
+          "scriptTransferBytes": 269647
+        }
+      }
+    }
+  },
+  "assets": {
+    "app/apple-icon.png": {
+      "width": 180,
+      "height": 180
+    },
+    "public/brand/icon-192.png": {
+      "width": 192,
+      "height": 192
+    },
+    "public/brand/icon-512.png": {
+      "width": 512,
+      "height": 512
+    },
+    "public/og-image-shipbits.png": {
+      "width": 1200,
+      "height": 630
+    },
+    "app/favicon.ico": [
+      {
+        "width": 16,
+        "height": 16
+      },
+      {
+        "width": 32,
+        "height": 32
+      },
+      {
+        "width": 48,
+        "height": 48
+      }
+    ],
+    "ogOriginalSHA256": "5728e01ac76e3762570fc5caca45fac5787438b0f241c48454cc0e2883cab821",
+    "ogPublicSHA256": "5728e01ac76e3762570fc5caca45fac5787438b0f241c48454cc0e2883cab821"
+  },
+  "routeLoading": [
+    {
+      "route": "/contact",
+      "selectedModules": [],
+      "loadedScriptCount": 15
+    },
+    {
+      "route": "/components/precision-dial",
+      "selectedModules": [
+        "PrecisionDialExample"
+      ],
+      "loadedScriptCount": 20
+    },
+    {
+      "route": "/studio/metal",
+      "selectedModules": [
+        "MetalLab"
+      ],
+      "loadedScriptCount": 17
+    }
+  ],
+  "settings": {
+    "version": "13.6.0",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    }
+  },
+  "buildJavaScript": {
+    "before": {
+      "files": 34,
+      "bytes": 2919061,
+      "gzip": 784568
+    },
+    "after": {
+      "files": 78,
+      "bytes": 3420393,
+      "gzip": 991405
+    }
+  }
+}

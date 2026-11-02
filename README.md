@@ -1,12 +1,36 @@
-# Shipbits
+<p align="center">
+  <a href="https://shipbits.dev">
+    <img src="public/og-image-shipbits.png" alt="Shipbits — a collection of crafted interfaces" width="1200" />
+  </a>
+</p>
 
-A collection of React components, material effects, SVG icons, and AI interface previews, with browser-based editors for customizing materials and thinking orbs.
+<h1 align="center">Shipbits</h1>
+<p align="center">Free React components, animated SVG icons, and material effects.<br />Preview the details. Make them yours. Ship them.</p>
+<p align="center">
+  <a href="https://shipbits.dev">Website</a> ·
+  <a href="https://github.com/cadornajansen/shipbits">Source</a> ·
+  <a href="https://github.com/cadornajansen/shipbits/issues">Issues</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
 
-Source: [cadornajansen/shipbits](https://github.com/cadornajansen/shipbits).
+## Inside the collection
+
+- **Materials:** glass, liquid metal, holographic foil, titanium, and distressed textures, with browser-based Studio editors.
+- **AI artifacts:** thinking orbs, four animated agents, voice interactions, and a complete chat interface.
+- **Everyday interfaces:** a precision dial, command palette, activity capsule, and more working interactions.
+- **Mono icons:** layered SVGs with optional React animations and framework-independent downloads.
+
+Built with Next.js, React, TypeScript, Tailwind CSS, Motion, and shadcn/Base UI primitives. Demos run without accounts, a database, or AI API keys. AI Chat demonstrates a conversation; connect your own backend for real responses.
+
+## Use a component
+
+Open a component's **Install** tab for its dependencies, source files, and usage example. Source-copy components stay editable in your project; there is no standalone Shipbits npm package.
+
+AI Chat also has a shadcn registry at `/r/ai-chat.json`, generated from [registry.json](registry.json). Its Install tab provides the registry command. [Standalone Mono SVGs](public/icons/mono) work without React. Studio exports settings for the source components, not a hosted service.
 
 ## Run locally
 
-Use Node.js 24 (CI uses 24.18.0) and pnpm 11.15.0. Next.js itself supports Node.js 20.9+, but this project uses Node.js 24 for its TypeScript test runner and release checks.
+Use **Node.js 24+** and **pnpm 11.15.0**. CI uses Node.js 24.18.0.
 
 ```bash
 npm install --global pnpm@11.15.0
@@ -16,7 +40,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The component demos and Studio run without a database, account, or AI API key. AI Chat uses local demonstration data, not a connected model.
+Open [localhost:3000](http://localhost:3000). Environment variables are optional for local development; [`.env.example`](.env.example) documents public site settings and search-verification tokens.
 
 ## Verify changes
 
@@ -31,7 +55,7 @@ pnpm build
 
 `pnpm build` rebuilds the shadcn registry in `public/r/` before producing the Next.js production build. Development dependencies are required during the build, including the shadcn CLI and Tailwind compiler.
 
-## Run in production
+## Production build
 
 ```bash
 pnpm install --frozen-lockfile
@@ -41,9 +65,9 @@ pnpm start
 
 Use a host that supports a Node.js Next.js application. The start command serves the production build on port 3000 by default; the host can set `PORT`. Configure HTTPS on the host so microphone and clipboard features can work. Do not use `pnpm dev` as the production server.
 
-Publishing the GitHub repository does not deploy the website. Connect the repository to the chosen hosting provider, use the build and start commands above, and configure the production domain there.
+[Branding, SEO, and measurement setup](docs/launch.md) covers asset exports, metadata, environment variables, and later Vercel dashboard activation. [Launch QA](docs/launch-qa.md) records verification and measured performance.
 
-The canonical site is `https://shipbits.dev`, and public contact is `ship@jansencadorna.com`. Optional public build-time overrides are listed in `.env.example`; no secrets are required. `NEXT_PUBLIC_COFFEE_URL` is intentionally unset, so donation controls stay hidden. Rebuild after changing these settings. Confirm HTTPS, the domain, and the hosting provider’s logging/retention settings before launch.
+The repository is prepared for `https://shipbits.dev`. This preparation does **not** deploy the website, configure DNS, or activate Vercel products. Analytics and Speed Insights only mount when Vercel sets `VERCEL_ENV=production`; local development and preview deployments do not collect. Donation links stay hidden until their URL is configured.
 
 ## Project structure
 
@@ -55,14 +79,16 @@ The canonical site is `https://shipbits.dev`, and public contact is `ship@jansen
 - `public/icons/mono/`: static, standalone SVG downloads.
 - `registry.json` and `public/r/`: AI Chat registry source and generated output.
 
-Use inline Tailwind utilities for UI styling and Motion for animation. Respect reduced motion, keep navigation thumbnails static, and avoid visible animation playback controls.
+Use inline Tailwind utilities for UI styling and Motion for animation. Preserve keyboard and touch controls, reduced motion, offscreen cleanup, and static navigation thumbnails. Keep preview canvases focused on the actual interaction, without explanatory filler or playback controls.
 
-See [the catalog guide](docs/catalog.md) before adding a component. Each component's Install tab lists its actual dependencies and source files; only AI Chat currently has a shadcn registry installer.
+See [the catalog guide](docs/catalog.md) before adding a component. Keep incomplete work out of the public catalog. Verify the source-copy instructions as well as the demo.
 
 ## Attribution
 
-Original Shipbits code is [MIT licensed](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) identify adapted source, the rendering engine, and fonts with separate license terms. Preserve those notices when reusing the applicable portions. Dependency licenses remain with their respective packages.
+Original Shipbits code is [MIT licensed](LICENSE), allowing commercial use and redistribution with the required notice. The interface adapts [Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) by Jakub Antalik under MIT. Original animation geometry uses separately credited rendering engines.
+
+Keep [third-party notices](THIRD_PARTY_NOTICES.md) with reused portions. Fonts and dependencies retain their own licenses; the included Saans font is not relicensed by Shipbits' MIT license.
 
 ## Issues
 
-Report reproducible bugs or component requests through [GitHub Issues](https://github.com/cadornajansen/shipbits/issues). Include the component URL, browser, steps to reproduce, and expected behavior. Do not include credentials or private recordings.
+Report reproducible bugs or component requests through [GitHub Issues](https://github.com/cadornajansen/shipbits/issues). Include the component URL, browser, steps to reproduce, and expected behavior. Private contact: [ship@jansencadorna.com](mailto:ship@jansencadorna.com).
