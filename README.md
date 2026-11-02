@@ -24,9 +24,9 @@ Built with Next.js, React, TypeScript, Tailwind CSS, Motion, and shadcn/Base UI 
 
 ## Use a component
 
-Open a component's **Install** tab for its dependencies, source files, and usage example. Source-copy components stay editable in your project; there is no standalone Shipbits npm package.
+Open a component's **Install** tab for its shadcn command and usage example. Run it in a React 19, Tailwind CSS 4 project with shadcn configured. Each registry item includes editable source, its local imports, package dependencies, and the MIT license. For example: `pnpm dlx shadcn@latest add https://shipbits.dev/r/glass.json`. There is no standalone Shipbits npm package.
 
-AI Chat also has a shadcn registry at `/r/ai-chat.json`, generated from [registry.json](registry.json). Its Install tab provides the registry command. [Standalone Mono SVGs](public/icons/mono) work without React. Studio exports settings for the source components, not a hosted service.
+The 24 registry items are generated from the catalog and [registry.json](registry.json) by [prepare-registry.mjs](scripts/prepare-registry.mjs). [Standalone Mono SVGs](public/icons/mono) work without React. Liquid metal requires WebGL; its preprocessed masks are bundled in the registry source. Studio exports settings for source components, not a hosted service.
 
 ## Run locally
 
@@ -77,7 +77,7 @@ The repository is prepared for `https://shipbits.dev`. This preparation does **n
 - `lib/catalog.ts`: published catalog, navigation order, and install instructions.
 - `lib/`: animation geometry, state logic, and colocated tests.
 - `public/icons/mono/`: static, standalone SVG downloads.
-- `registry.json` and `public/r/`: AI Chat registry source and generated output.
+- `registry.json`, `scripts/prepare-registry.mjs`, and `public/r/`: AI Chat registry source, generated collection items, and downloadable output.
 
 Use inline Tailwind utilities for UI styling and Motion for animation. Preserve keyboard and touch controls, reduced motion, offscreen cleanup, and static navigation thumbnails. Keep preview canvases focused on the actual interaction, without explanatory filler or playback controls.
 

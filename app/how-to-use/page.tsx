@@ -36,24 +36,20 @@ export default function HowToUsePage(): ReactElement {
         <section>
           <h2>Check the Install tab</h2>
           <p>
-            Each component explains its actual setup.{" "}
-            <Link href="/components/ai-chat">AI Chat</Link> has a shadcn
-            registry command that installs editable source and dependencies.
-            Materials and Glass folder currently use source files from this
-            project; copy the listed files and keep their imports together. Mono
-            icons can be copied as React source or downloaded as plain SVGs.
+            Each React component has a shadcn registry command that installs
+            editable source, local imports, and package dependencies. Start in
+            a React 19 and Tailwind CSS 4 project with shadcn configured. Mono
+            icons also have framework-independent SVG downloads.
           </p>
         </section>
         <section>
           <h2>Copy a prompt for your agent</h2>
           <p>
-            Copy prompt includes the component’s requirements, source-file list
-            or registry command, and usage example. Paste it into your coding
-            agent. For source-copy components, give the agent access to the{" "}
-            <a href={site.repository}>Shipbits repository</a>. Copy the listed
-            files, their imports, and license notices. These components do not
-            have separate npm packages. Mono icons also provides plain SVG
-            files.
+            Copy prompt includes the component’s requirements, registry
+            command, and usage example. Paste it into your coding agent or run
+            the command yourself. Keep the included license notice. The{" "}
+            <a href={site.repository}>Shipbits repository</a> contains the
+            editable source, and Mono icons also provides plain SVG files.
           </p>
         </section>
         <section>

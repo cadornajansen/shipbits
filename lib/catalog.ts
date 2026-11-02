@@ -88,11 +88,11 @@ export const catalog: readonly CatalogEntry[] = [
         "components/ui/liquid-metal.tsx",
         "lib/liquid-metal.ts",
         "lib/metal-shapes.ts",
-        "public/textures/liquid-metal/ (all four PNG textures)",
+        "lib/liquid-metal-masks.ts",
         "lib/utils.ts",
       ],
       requirements:
-        "React 19, Tailwind CSS 4, cn, and @paper-design/shaders 0.0.81. WebGL renders the live material; the component includes a fallback.",
+        "React 19, Tailwind CSS 4, cn, and @paper-design/shaders 0.0.81. Preprocessed masks are bundled with the source. WebGL renders the live material; the component includes a fallback.",
       usage:
         'import { LiquidMetal } from "@/components/ui/liquid-metal"\n\nexport function Example() {\n  return <LiquidMetal shape="triangle" className="size-64" />\n}',
     },
@@ -195,7 +195,7 @@ export const catalog: readonly CatalogEntry[] = [
         "lib/utils.ts",
       ],
       requirements:
-        "React 19, Tailwind CSS 4, Motion, cn, and thinking-orbs 0.3.2. Shipbits supplies the particle geometry; the MIT-licensed thinking-orbs package supplies the canvas renderer. This project already has Motion and cn. In a new project also run pnpm add motion cn.",
+        "React 19, Tailwind CSS 4, Motion, cn, and thinking-orbs 0.3.2. Shipbits supplies the particle geometry; the MIT-licensed thinking-orbs package supplies the canvas renderer. The registry installs these dependencies.",
       usage:
         'import { AiOrb } from "@/components/ui/ai-orb"\n\nexport function Example() {\n  return (\n    <div className="flex items-center gap-6">\n      <AiOrb state="working" variant="gyro" />\n      <AiOrb state="orchestrating" />\n    </div>\n  )\n}',
     },
@@ -220,7 +220,7 @@ export const catalog: readonly CatalogEntry[] = [
         "folder-* keyframes from app/globals.css",
       ],
       requirements:
-        "React 19, Tailwind CSS 4, cn, and lucide-react. Preserve the attribution in the source and the folder animation keyframes.",
+        "React 19, Tailwind CSS 4, cn, and lucide-react. The registry installs the folder keyframes; preserve the source attribution.",
       usage:
         'import GlassFolder from "@/components/ui/glass-folder-cards"\n\nexport function Example() {\n  return <GlassFolder label="Project files" art="aurora"\n    files={[{ name: "Brief.pdf", meta: "PDF" }]} />\n}',
     },

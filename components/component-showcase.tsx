@@ -91,11 +91,11 @@ export function ComponentShowcase({
     () => ""
   )
   const installation = entry.installation
-  const setup =
-    installation.kind === "registry"
-      ? `pnpm dlx shadcn@latest add ${origin || "<your-shipbits-origin>"}${installation.path}`
-      : `${installation.command ? `${installation.command}\n\n` : ""}Copy these files from ${site.repository}:\n\n${installation.files.join("\n")}`
-  const prompt = `Add Shipbits' ${entry.title} to my ${entry.id === "mono-icons" ? "project as static SVGs, using the React wrapper only if needed" : "React project"}.\n\nReference: ${origin || "<your-shipbits-origin>"}${entry.href}\n${entry.description}\n\n${installation.requirements}\n\n${setup}\n\nUsage:\n${installation.usage}\n\nPreserve keyboard accessibility and reduced-motion support. ${entry.id === "mono-icons" ? `Download the individual SVGs from the Preview gallery. Preserve their paths, masks, and layers. Keep downloads static; use the optional AnimatedMonoIcon source for individual-part animations on all ${monoIcons.length} icons.` : installation.kind === "source" ? "Use the files from this project; do not invent an npm package. Ask for the source if it is unavailable." : "Use the registry's actual component exports."}`
+  const registryPath = installation.kind === "registry"
+    ? installation.path
+    : `/r/${entry.id}.json`
+  const setup = `pnpm dlx shadcn@latest add ${origin || "https://shipbits.dev"}${registryPath}`
+  const prompt = `Add Shipbits' ${entry.title} to my React project.\n\nReference: ${origin || "https://shipbits.dev"}${entry.href}\n${entry.description}\n\n${installation.requirements}\n\n${setup}\n\nUsage:\n${installation.usage}\n\nPreserve keyboard accessibility and reduced-motion support. Use the registry's actual component exports.`
 
   function navigateTabs(event: KeyboardEvent<HTMLDivElement>): void {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
@@ -232,28 +232,16 @@ export function ComponentShowcase({
                   files below. No icon package or animation dependency is
                   needed.
                 </p>
-              ) : (
-                installation.kind === "source" && (
-                  <p>
-                    Copy the listed files from the{" "}
-                    <a
-                      href={site.repository}
-                      className="underline underline-offset-3"
-                    >
-                      Shipbits repository
-                    </a>
-                    , together with their imports, before using the example.
-                    Keep the applicable license notices with your copy.
-                  </p>
-                )
-              )}
+              ) : null}
+              <p>
+                Run this in a React 19, Tailwind CSS 4 project with shadcn
+                configured. It installs editable source, local imports, and
+                package dependencies. Keep the attribution in the{" "}
+                <a href={`${site.repository}/blob/main/LICENSE`}>MIT license</a>.
+              </p>
               <CodeSample
                 text={setup}
-                label={
-                  installation.kind === "registry"
-                    ? "Install command"
-                    : "Source files"
-                }
+                label="Install command"
               />
             </section>
             <section>
@@ -264,14 +252,13 @@ export function ComponentShowcase({
               <section>
                 <h2>Optional React animation</h2>
                 <p>
-                  MonoIcon and the SVG downloads stay static. For animated React
-                  versions of all {monoIcons.length} icons, install Motion and
-                  copy these three additional files alongside the static sources
-                  above.
+                  MonoIcon and the SVG downloads stay static. The registry also
+                  installs AnimatedMonoIcon and Motion for all {monoIcons.length}
+                  icons.
                 </p>
                 <CodeSample
                   text={
-                    "pnpm add motion\n\ncomponents/ui/animated-mono-icon.tsx\nlib/mono-icon-playback.ts\nlib/mono-icon-motion.ts"
+                    'import { AnimatedMonoIcon } from "@/components/ui/animated-mono-icon"'
                   }
                   label="Optional animation setup"
                 />
