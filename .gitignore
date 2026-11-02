@@ -17,6 +17,7 @@
 
 # production
 /build
+/registry.generated.json
 
 # misc
 .DS_Store

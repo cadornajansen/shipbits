@@ -6,7 +6,7 @@ import {
   normalizeDistressedSettings,
   type DistressedSettings,
   type DistressedShape,
-} from "@/lib/distressed"
+} from "../../lib/distressed"
 import { cn } from "@/lib/utils"
 
 // The original vector from public/hero/motion-grain.svg.

@@ -14,7 +14,7 @@ import {
   normalizeMetalSettings,
   type MetalSettings,
   type MetalShape,
-} from "@/lib/liquid-metal"
+} from "../../lib/liquid-metal"
 import { cn } from "@/lib/utils"
 import { metalIconMaskUrl } from "@/lib/metal-shapes"
 
@@ -70,7 +70,8 @@ async function loadMask(shape: MetalShape): Promise<HTMLImageElement> {
   } else {
     // These unchanged 512px masks were processed once with Paper Shaders 0.0.81.
     // Repeating that solver on every visit blocks input on mobile devices.
-    image.src = `/textures/liquid-metal/${shape}.png`
+    const { metalMaskData } = await import("@/lib/liquid-metal-masks")
+    image.src = metalMaskData[shape]
   }
   await image.decode()
   return image

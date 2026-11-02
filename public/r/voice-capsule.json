@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-capsule",
+  "title": "voice-capsule",
+  "description": "Editable Shipbits voice-capsule source and its local imports.",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.56.0",
+    "motion@^14.6.0"
+  ],
+  "files": [
+    {
+      "path": "components/ui/voice-capsule.tsx",
+      "content": "\"use client\"\n\nimport { motion, useReducedMotion } from \"motion/react\"\nimport { Mic, Check, AudioLines } from \"lucide-react\"\nimport { useId, useRef, type ReactElement } from \"react\"\nimport { clampMediaValue, useVisibleMediaMotion } from \"@/lib/collection-media\"\nimport { cn } from \"@/lib/utils\"\n\nexport type VoiceCapsuleState =\n  \"idle\" | \"listening\" | \"processing\" | \"transcript\"\nexport type VoiceCapsuleProps = {\n  state: VoiceCapsuleState\n  level?: number\n  transcript?: string\n  label?: string\n  tone?: \"mono\" | \"ice\"\n  className?: string\n}\n\nconst labels: Record<VoiceCapsuleState, string> = {\n  idle: \"Ready to listen\",\n  listening: \"Listening…\",\n  processing: \"Processing…\",\n  transcript: \"Transcript ready\",\n}\n\nexport function VoiceCapsule({\n  state,\n  level = 0,\n  transcript,\n  label,\n  tone = \"mono\",\n  className,\n}: VoiceCapsuleProps): ReactElement {\n  const ref = useRef<HTMLDivElement>(null)\n  const active = useVisibleMediaMotion(ref)\n  const reduced = useReducedMotion()\n  const id = useId().replace(/:/g, \"\")\n  const amplitude = active ? clampMediaValue(level) : 0.15\n  const processing = active && state === \"processing\"\n  return (\n    <div\n      ref={ref}\n      data-voice-state={state}\n      className={cn(\n        \"relative flex min-h-16 w-full max-w-sm items-center gap-4 overflow-hidden rounded-[28px] border border-border bg-card px-5 py-4 shadow-lg\",\n        className\n      )}\n    >\n      <svg\n        viewBox=\"0 0 360 64\"\n        preserveAspectRatio=\"none\"\n        aria-hidden=\"true\"\n        className={cn(\n          \"pointer-events-none absolute inset-0 size-full\",\n          tone === \"ice\" ? \"text-sky-200\" : \"text-foreground\"\n        )}\n      >\n        <defs>\n          <linearGradient id={`${id}-voice`}>\n            <stop stopColor=\"currentColor\" stopOpacity=\"0\" />\n            <stop offset=\"0.5\" stopColor=\"currentColor\" />\n            <stop offset=\"1\" stopColor=\"currentColor\" stopOpacity=\"0\" />\n          </linearGradient>\n        </defs>\n        <motion.path\n          d=\"M20 62Q180 65 340 62\"\n          fill=\"none\"\n          stroke={`url(#${id}-voice)`}\n          animate={{\n            opacity:\n              state === \"listening\"\n                ? 0.25 + amplitude * 0.7\n                : processing\n                  ? [0.15, 0.65, 0.15]\n                  : 0,\n            strokeWidth: state === \"listening\" ? 1 + amplitude * 3 : 2,\n            x: processing ? [-70, 70, -70] : 0,\n          }}\n          transition={{\n            duration: reduced ? 0 : processing ? 2 : 0.12,\n            repeat: processing ? Infinity : 0,\n            ease: \"easeInOut\",\n          }}\n        />\n      </svg>\n      <div\n        aria-hidden=\"true\"\n        className=\"flex size-8 shrink-0 items-center justify-center text-muted-foreground\"\n      >\n        {state === \"idle\" ? (\n          <Mic className=\"size-5\" />\n        ) : state === \"transcript\" ? (\n          <Check className=\"size-5\" />\n        ) : state === \"processing\" ? (\n          <AudioLines className=\"size-5\" />\n        ) : (\n          <svg viewBox=\"0 0 32 28\" className=\"size-8\">\n            {[0.3, 0.65, 1, 0.8, 0.45].map((factor, index) => (\n              <motion.rect\n                key={index}\n                x={index * 6 + 2}\n                width=\"3\"\n                rx=\"1.5\"\n                fill=\"currentColor\"\n                animate={{\n                  y: 14 - (4 + amplitude * 20 * factor) / 2,\n                  height: 4 + amplitude * 20 * factor,\n                }}\n                transition={{ duration: reduced ? 0 : 0.12 }}\n              />\n            ))}\n          </svg>\n        )}\n      </div>\n      <p\n        role=\"status\"\n        aria-live=\"polite\"\n        className=\"min-w-0 flex-1 text-sm leading-6 text-foreground\"\n      >\n        {state === \"transcript\"\n          ? transcript || labels.transcript\n          : label || labels[state]}\n      </p>\n      {state === \"listening\" && (\n        <span\n          aria-hidden=\"true\"\n          className=\"size-1.5 shrink-0 rounded-full bg-foreground\"\n        />\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/ui/voice-capsule.tsx"
+    },
+    {
+      "path": "lib/collection-media.ts",
+      "content": "\"use client\"\n\nimport { useSyncExternalStore, type RefObject } from \"react\"\nimport { useInView, useReducedMotion } from \"motion/react\"\n\nfunction subscribeVisibility(onChange: () => void): () => void {\n  document.addEventListener(\"visibilitychange\", onChange)\n  return () => document.removeEventListener(\"visibilitychange\", onChange)\n}\n\nexport function useVisibleMediaMotion(ref: RefObject<Element | null>): boolean {\n  const visible = useSyncExternalStore(\n    subscribeVisibility,\n    () => document.visibilityState === \"visible\",\n    () => false\n  )\n  const inView = useInView(ref, { amount: 0.2 })\n  const reduced = useReducedMotion()\n  return visible && inView && reduced === false\n}\n\nexport function clampMediaValue(value: number, min = 0, max = 1): number {\n  return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min\n}\n\nexport function comparisonPosition(\n  clientX: number,\n  left: number,\n  width: number\n): number {\n  return width > 0\n    ? clampMediaValue(((clientX - left) / width) * 100, 0, 100)\n    : 50\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/collection-media.ts"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "export { cn } from \"cn\"\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    },
+    {
+      "path": "LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Jansen Cadorna\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "@components/shipbits/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

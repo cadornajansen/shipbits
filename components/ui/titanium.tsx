@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react"
 import { MaterialSurface, type MaterialSurfaceProps } from "./material-surface"
-import type { TitaniumSettings } from "@/lib/materials/titanium"
+import type { TitaniumSettings } from "../../lib/materials/titanium"
 
 export type TitaniumProps = Omit<
   MaterialSurfaceProps,

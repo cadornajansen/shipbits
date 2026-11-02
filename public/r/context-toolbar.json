@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-toolbar",
+  "title": "context-toolbar",
+  "description": "Editable Shipbits context-toolbar source and its local imports.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.4.0",
+    "motion@^14.6.0"
+  ],
+  "files": [
+    {
+      "path": "components/ui/context-toolbar.tsx",
+      "content": "\"use client\"\n\nimport { Toolbar } from \"@base-ui/react/toolbar\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\nimport { type ComponentType, type ReactElement } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type ContextTool = {\n  id: string\n  label: string\n  icon: ComponentType<{ className?: string; \"aria-hidden\"?: boolean }>\n  disabled?: boolean\n}\nexport type ContextToolbarProps = {\n  tools: readonly ContextTool[]\n  value: string\n  onValueChange: (value: string) => void\n  label?: string\n  className?: string\n}\n\nexport function ContextToolbar({\n  tools,\n  value,\n  onValueChange,\n  label = \"Editing tools\",\n  className,\n}: ContextToolbarProps): ReactElement {\n  const reduced = useReducedMotion()\n  return (\n    <Toolbar.Root\n      aria-label={label}\n      className={cn(\n        \"inline-flex max-w-full items-center gap-1 rounded-2xl border border-border bg-card p-1.5 shadow-lg\",\n        className\n      )}\n    >\n      {tools.map(({ id, label: title, icon: Icon, disabled }) => (\n        <Toolbar.Button\n          key={id}\n          aria-label={title}\n          aria-pressed={value === id}\n          disabled={disabled}\n          onClick={() => onValueChange(id)}\n          className={cn(\n            \"flex h-10 min-w-10 items-center justify-center gap-0 rounded-xl px-3 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none\",\n            value === id && \"bg-muted text-foreground shadow-xs\"\n          )}\n        >\n          <Icon className=\"size-4 shrink-0\" aria-hidden />\n          <AnimatePresence initial={false}>\n            {value === id && (\n              <motion.span\n                key=\"label\"\n                initial={{ width: 0, opacity: 0 }}\n                animate={{ width: \"auto\", opacity: 1 }}\n                exit={{ width: 0, opacity: 0 }}\n                transition={{\n                  duration: reduced ? 0 : 0.22,\n                  ease: [0.22, 1, 0.36, 1],\n                }}\n                className=\"overflow-hidden text-xs font-medium whitespace-nowrap\"\n              >\n                <span className=\"pl-2\">{title}</span>\n              </motion.span>\n            )}\n          </AnimatePresence>\n        </Toolbar.Button>\n      ))}\n    </Toolbar.Root>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/ui/context-toolbar.tsx"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "export { cn } from \"cn\"\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    },
+    {
+      "path": "LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Jansen Cadorna\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "@components/shipbits/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

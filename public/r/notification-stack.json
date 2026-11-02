@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-stack",
+  "title": "notification-stack",
+  "description": "Editable Shipbits notification-stack source and its local imports.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.4.0",
+    "lucide-react@^1.56.0"
+  ],
+  "files": [
+    {
+      "path": "components/ui/notification-stack.tsx",
+      "content": "\"use client\"\n\nimport { Toast } from \"@base-ui/react/toast\"\nimport { Check, X } from \"lucide-react\"\nimport { useEffect, useRef, type ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport const useNotificationStack = Toast.useToastManager\n\nexport interface NotificationStackProps {\n  children?: ReactNode\n  className?: string\n  timeout?: number\n}\n\n/** Place action controls inside the provider; useNotificationStack adds their feedback. */\nexport function NotificationStack({\n  children,\n  className,\n  timeout = 0,\n}: NotificationStackProps) {\n  return (\n    <Toast.Provider limit={3} timeout={timeout}>\n      <div className={cn(\"flex w-full max-w-sm flex-col gap-6\", className)}>\n        {children}\n        <NotificationViewport />\n      </div>\n    </Toast.Provider>\n  )\n}\n\nfunction NotificationViewport() {\n  const { toasts } = Toast.useToastManager()\n  const viewport = useRef<HTMLDivElement>(null)\n  const focusedToast = useRef<string | null>(null)\n  useEffect(() => {\n    const focused = toasts.find((toast) => toast.id === focusedToast.current)\n    if (\n      focusedToast.current &&\n      (!focused || focused.transitionStatus === \"ending\")\n    ) {\n      if (document.activeElement === document.body)\n        viewport.current?.focus({ preventScroll: true })\n      focusedToast.current = null\n    }\n  }, [toasts])\n  return (\n    <Toast.Viewport\n      ref={viewport}\n      aria-label=\"Notifications\"\n      className=\"relative h-[300px] w-full outline-none\"\n    >\n      {toasts.map((toast) => (\n        <Toast.Root\n          key={toast.id}\n          toast={toast}\n          onFocusCapture={() => {\n            focusedToast.current = toast.id\n          }}\n          swipeDirection=\"right\"\n          className=\"absolute top-0 left-0 z-[calc(10-var(--toast-index))] w-full origin-top translate-x-(--toast-swipe-movement-x) translate-y-[calc(var(--toast-index)*12px)] scale-[calc(1-var(--toast-index)*0.045)] rounded-2xl border border-border bg-card shadow-lg transition-[transform,translate,scale,opacity] duration-250 ease-out outline-none data-ending:translate-x-8 data-ending:opacity-0 data-expanded:translate-y-[calc(var(--toast-offset-y)+var(--toast-index)*12px)] data-expanded:scale-100 data-limited:pointer-events-none data-limited:opacity-0 data-starting:-translate-y-3 data-starting:opacity-0 data-swiping:transition-none motion-reduce:transition-none\"\n        >\n          <Toast.Content className=\"flex items-start gap-3 p-4 transition-opacity duration-200 data-behind:opacity-0 data-expanded:opacity-100 motion-reduce:transition-none\">\n            <span className=\"mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted\">\n              <Check aria-hidden className=\"size-3.5\" />\n            </span>\n            <div className=\"min-w-0 flex-1\">\n              <Toast.Title className=\"text-[13px] font-medium\" />\n              <Toast.Description className=\"mt-1 text-xs leading-relaxed text-muted-foreground\" />\n              {toast.actionProps && (\n                <Toast.Action className=\"mt-2 rounded-md text-xs font-medium underline decoration-foreground/30 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring\" />\n              )}\n            </div>\n            <Toast.Close\n              aria-label=\"Dismiss notification\"\n              className=\"-mt-1 -mr-1 flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <X aria-hidden className=\"size-3.5\" />\n            </Toast.Close>\n          </Toast.Content>\n        </Toast.Root>\n      ))}\n      {toasts.length === 0 && (\n        <p className=\"pt-8 text-center text-xs text-muted-foreground\">\n          You’re all caught up.\n        </p>\n      )}\n    </Toast.Viewport>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/ui/notification-stack.tsx"
+    },
+    {
+      "path": "lib/utils.ts",
+      "content": "export { cn } from \"cn\"\n",
+      "type": "registry:lib",
+      "target": "@lib/utils.ts"
+    },
+    {
+      "path": "LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Jansen Cadorna\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "@components/shipbits/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

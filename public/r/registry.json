@@ -192,6 +192,962 @@
           }
         }
       }
+    },
+    {
+      "name": "glass",
+      "type": "registry:ui",
+      "title": "glass",
+      "description": "Editable Shipbits glass source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/glass-link.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/glass-link.tsx"
+        },
+        {
+          "path": "lib/glass-optics.ts",
+          "type": "registry:lib",
+          "target": "@lib/glass-optics.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "metal",
+      "type": "registry:ui",
+      "title": "metal",
+      "description": "Editable Shipbits metal source and its local imports.",
+      "dependencies": [
+        "@paper-design/shaders@0.0.81",
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/liquid-metal.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/liquid-metal.tsx"
+        },
+        {
+          "path": "lib/liquid-metal-masks.ts",
+          "type": "registry:lib",
+          "target": "@lib/liquid-metal-masks.ts"
+        },
+        {
+          "path": "lib/liquid-metal.ts",
+          "type": "registry:lib",
+          "target": "@lib/liquid-metal.ts"
+        },
+        {
+          "path": "lib/metal-shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/metal-shapes.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "distressed",
+      "type": "registry:ui",
+      "title": "distressed",
+      "description": "Editable Shipbits distressed source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/distressed.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/distressed.tsx"
+        },
+        {
+          "path": "lib/distressed.ts",
+          "type": "registry:lib",
+          "target": "@lib/distressed.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "foil",
+      "type": "registry:ui",
+      "title": "foil",
+      "description": "Editable Shipbits foil source and its local imports.",
+      "dependencies": [
+        "@paper-design/shaders@0.0.81",
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/holographic-foil.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/holographic-foil.tsx"
+        },
+        {
+          "path": "components/ui/material-surface.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/material-surface.tsx"
+        },
+        {
+          "path": "lib/materials/foil.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/foil.ts"
+        },
+        {
+          "path": "lib/materials/registry.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/registry.ts"
+        },
+        {
+          "path": "lib/materials/text-mask.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/text-mask.ts"
+        },
+        {
+          "path": "lib/materials/titanium.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/titanium.ts"
+        },
+        {
+          "path": "lib/materials/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/types.ts"
+        },
+        {
+          "path": "lib/shaders/foil.ts",
+          "type": "registry:lib",
+          "target": "@lib/shaders/foil.ts"
+        },
+        {
+          "path": "lib/shaders/titanium.ts",
+          "type": "registry:lib",
+          "target": "@lib/shaders/titanium.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "titanium",
+      "type": "registry:ui",
+      "title": "titanium",
+      "description": "Editable Shipbits titanium source and its local imports.",
+      "dependencies": [
+        "@paper-design/shaders@0.0.81",
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/material-surface.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/material-surface.tsx"
+        },
+        {
+          "path": "components/ui/titanium.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/titanium.tsx"
+        },
+        {
+          "path": "lib/materials/foil.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/foil.ts"
+        },
+        {
+          "path": "lib/materials/registry.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/registry.ts"
+        },
+        {
+          "path": "lib/materials/text-mask.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/text-mask.ts"
+        },
+        {
+          "path": "lib/materials/titanium.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/titanium.ts"
+        },
+        {
+          "path": "lib/materials/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/materials/types.ts"
+        },
+        {
+          "path": "lib/shaders/foil.ts",
+          "type": "registry:lib",
+          "target": "@lib/shaders/foil.ts"
+        },
+        {
+          "path": "lib/shaders/titanium.ts",
+          "type": "registry:lib",
+          "target": "@lib/shaders/titanium.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "thinking-orbs",
+      "type": "registry:ui",
+      "title": "thinking-orbs",
+      "description": "Editable Shipbits thinking-orbs source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0",
+        "thinking-orbs@0.3.2"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ai-orb.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/ai-orb.tsx"
+        },
+        {
+          "path": "lib/ai-orb-frames.ts",
+          "type": "registry:lib",
+          "target": "@lib/ai-orb-frames.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "glass-folder",
+      "type": "registry:ui",
+      "title": "glass-folder",
+      "description": "Editable Shipbits glass-folder source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/glass-folder-cards.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/glass-folder-cards.tsx"
+        },
+        {
+          "path": "lib/folder-art.ts",
+          "type": "registry:lib",
+          "target": "@lib/folder-art.ts"
+        },
+        {
+          "path": "lib/folder-geometry.ts",
+          "type": "registry:lib",
+          "target": "@lib/folder-geometry.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ],
+      "css": {
+        "@keyframes folder-file-drop": {
+          "0%": {
+            "translate": "0 -190px",
+            "rotate": "-9deg",
+            "opacity": "0"
+          },
+          "35%": {
+            "opacity": "1"
+          },
+          "72%": {
+            "translate": "0 10px",
+            "rotate": "1deg"
+          },
+          "100%": {
+            "translate": "0 0",
+            "rotate": "0deg",
+            "opacity": "1"
+          }
+        },
+        "@keyframes folder-pocket-bump": {
+          "0%, 100%": {
+            "scale": "1"
+          },
+          "35%": {
+            "scale": "1.018 0.975"
+          },
+          "70%": {
+            "scale": "0.996 1.006"
+          }
+        },
+        "@keyframes folder-count-roll": {
+          "from": {
+            "opacity": "0",
+            "translate": "0 7px",
+            "filter": "blur(3px)"
+          },
+          "to": {
+            "opacity": "1",
+            "translate": "0 0",
+            "filter": "blur(0)"
+          }
+        },
+        "@keyframes folder-plus-turn": {
+          "from": {
+            "rotate": "-90deg"
+          },
+          "to": {
+            "rotate": "0deg"
+          }
+        }
+      }
+    },
+    {
+      "name": "mono-icons",
+      "type": "registry:ui",
+      "title": "mono-icons",
+      "description": "Editable Shipbits mono-icons source and its local imports.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/animated-mono-icon.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/animated-mono-icon.tsx"
+        },
+        {
+          "path": "components/ui/mono-icon.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/mono-icon.tsx"
+        },
+        {
+          "path": "lib/mono-icon-motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/mono-icon-motion.ts"
+        },
+        {
+          "path": "lib/mono-icon-playback.ts",
+          "type": "registry:lib",
+          "target": "@lib/mono-icon-playback.ts"
+        },
+        {
+          "path": "lib/mono-icons.ts",
+          "type": "registry:lib",
+          "target": "@lib/mono-icons.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "agent-companions",
+      "type": "registry:ui",
+      "title": "agent-companions",
+      "description": "Editable Shipbits agent-companions source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/agent-character-art.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/agent-character-art.tsx"
+        },
+        {
+          "path": "components/ui/agent-companion.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/agent-companion.tsx"
+        },
+        {
+          "path": "lib/agent-companion-motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/agent-companion-motion.ts"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "activity-capsule",
+      "type": "registry:ui",
+      "title": "activity-capsule",
+      "description": "Editable Shipbits activity-capsule source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity-capsule.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/activity-capsule.tsx"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "morphing-action-menu",
+      "type": "registry:ui",
+      "title": "morphing-action-menu",
+      "description": "Editable Shipbits morphing-action-menu source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/morphing-action-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/morphing-action-menu.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "image-generation-reveal",
+      "type": "registry:ui",
+      "title": "image-generation-reveal",
+      "description": "Editable Shipbits image-generation-reveal source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/image-generation-reveal.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/image-generation-reveal.tsx"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "command-palette",
+      "description": "Editable Shipbits command-palette source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/command-palette.tsx"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/dialog.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "voice-capsule",
+      "type": "registry:ui",
+      "title": "voice-capsule",
+      "description": "Editable Shipbits voice-capsule source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/voice-capsule.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/voice-capsule.tsx"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "precision-dial",
+      "type": "registry:ui",
+      "title": "precision-dial",
+      "description": "Editable Shipbits precision-dial source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/input.tsx"
+        },
+        {
+          "path": "components/ui/precision-dial.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/precision-dial.tsx"
+        },
+        {
+          "path": "lib/precision-controls.ts",
+          "type": "registry:lib",
+          "target": "@lib/precision-controls.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "context-toolbar",
+      "type": "registry:ui",
+      "title": "context-toolbar",
+      "description": "Editable Shipbits context-toolbar source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/context-toolbar.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "file-intake",
+      "type": "registry:ui",
+      "title": "file-intake",
+      "description": "Editable Shipbits file-intake source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/file-intake.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/file-intake.tsx"
+        },
+        {
+          "path": "components/ui/mono-icon.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/mono-icon.tsx"
+        },
+        {
+          "path": "lib/mono-icons.ts",
+          "type": "registry:lib",
+          "target": "@lib/mono-icons.ts"
+        },
+        {
+          "path": "lib/precision-controls.ts",
+          "type": "registry:lib",
+          "target": "@lib/precision-controls.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:ui",
+      "title": "notification-stack",
+      "description": "Editable Shipbits notification-stack source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/notification-stack.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/notification-stack.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "contextual-inspector",
+      "type": "registry:ui",
+      "title": "contextual-inspector",
+      "description": "Editable Shipbits contextual-inspector source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/contextual-inspector.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/contextual-inspector.tsx"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/dialog.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "presence-group",
+      "type": "registry:ui",
+      "title": "presence-group",
+      "description": "Editable Shipbits presence-group source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/popover.tsx"
+        },
+        {
+          "path": "components/ui/presence-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/presence-group.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "precision-counter",
+      "type": "registry:ui",
+      "title": "precision-counter",
+      "description": "Editable Shipbits precision-counter source and its local imports.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/precision-counter.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/precision-counter.tsx"
+        },
+        {
+          "path": "lib/precision-controls.ts",
+          "type": "registry:lib",
+          "target": "@lib/precision-controls.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "image-comparison",
+      "type": "registry:ui",
+      "title": "image-comparison",
+      "description": "Editable Shipbits image-comparison source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/image-comparison.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/image-comparison.tsx"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "hold-to-confirm",
+      "description": "Editable Shipbits hold-to-confirm source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/dialog.tsx"
+        },
+        {
+          "path": "components/ui/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/hold-to-confirm.tsx"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
     }
   ],
   "$schema": "https://ui.shadcn.com/schema/registry.json",
