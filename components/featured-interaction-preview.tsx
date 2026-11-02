@@ -37,8 +37,8 @@ export function FeaturedInteractionPreview({
   useEffect(() => {
     const card = ref.current?.closest("[data-featured-preview-trigger]")
     if (!card) return
-    let hovered = false
-    let focused = false
+    let hovered = card.matches(":hover")
+    let focused = card.contains(document.activeElement)
     const update = () => {
       const active = hovered || focused
       setInteracting(active)
@@ -62,6 +62,7 @@ export function FeaturedInteractionPreview({
       focused = false
       update()
     }
+    update()
     card.addEventListener("pointerenter", enter)
     card.addEventListener("pointerleave", leave)
     card.addEventListener("focusin", focusIn)

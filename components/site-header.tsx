@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type ReactElement } from "react"
 import { Coffee, Menu, X } from "lucide-react"
 import { SiteBrand } from "@/components/site-brand"
-import { catalog } from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 import { site } from "@/lib/site"
 
@@ -16,7 +15,11 @@ const navigation = [
   { title: "Studio", href: "/studio" },
 ] as const
 
-export function SiteHeader(): ReactElement {
+export function SiteHeader({
+  componentPaths,
+}: {
+  componentPaths: readonly string[]
+}): ReactElement {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const mobileRef = useRef<HTMLDivElement>(null)
@@ -62,7 +65,7 @@ export function SiteHeader(): ReactElement {
 
   function active(href: string): boolean {
     return href === "/#experiments"
-      ? catalog.some((entry) => entry.href === pathname)
+      ? componentPaths.includes(pathname)
       : pathname === href || pathname.startsWith(href + "/")
   }
 

@@ -1,28 +1,54 @@
 "use client"
 
 import type { ComponentType, ReactElement } from "react"
-import { ActivityCapsuleExample } from "./activity"
-import {
-  AgentCompanionsExample,
-  VoiceCapsuleExample,
-  ImageGenerationRevealExample,
-  ImageComparisonExample,
-} from "./agent-media"
-import {
-  MorphingActionMenuExample,
-  CommandPaletteExample,
-  NotificationStackExample,
-  ContextualInspectorExample,
-  PresenceGroupExample,
-} from "./overlays"
-import {
-  PrecisionDialExample,
-  ContextToolbarExample,
-  FileIntakeExample,
-  PrecisionCounterExample,
-  HoldToConfirmExample,
-} from "./precision"
+import dynamic from "next/dynamic"
 import type { CollectionId } from "@/lib/collection-additions"
+
+const ActivityCapsuleExample = dynamic(() =>
+  import("./activity").then((module) => module.ActivityCapsuleExample)
+)
+const AgentCompanionsExample = dynamic(() =>
+  import("./agent-media").then((module) => module.AgentCompanionsExample)
+)
+const VoiceCapsuleExample = dynamic(() =>
+  import("./agent-media").then((module) => module.VoiceCapsuleExample)
+)
+const ImageGenerationRevealExample = dynamic(() =>
+  import("./agent-media").then((module) => module.ImageGenerationRevealExample)
+)
+const ImageComparisonExample = dynamic(() =>
+  import("./agent-media").then((module) => module.ImageComparisonExample)
+)
+const MorphingActionMenuExample = dynamic(() =>
+  import("./overlays").then((module) => module.MorphingActionMenuExample)
+)
+const CommandPaletteExample = dynamic(() =>
+  import("./overlays").then((module) => module.CommandPaletteExample)
+)
+const NotificationStackExample = dynamic(() =>
+  import("./overlays").then((module) => module.NotificationStackExample)
+)
+const ContextualInspectorExample = dynamic(() =>
+  import("./overlays").then((module) => module.ContextualInspectorExample)
+)
+const PresenceGroupExample = dynamic(() =>
+  import("./overlays").then((module) => module.PresenceGroupExample)
+)
+const PrecisionDialExample = dynamic(() =>
+  import("./precision").then((module) => module.PrecisionDialExample)
+)
+const ContextToolbarExample = dynamic(() =>
+  import("./precision").then((module) => module.ContextToolbarExample)
+)
+const FileIntakeExample = dynamic(() =>
+  import("./precision").then((module) => module.FileIntakeExample)
+)
+const PrecisionCounterExample = dynamic(() =>
+  import("./precision").then((module) => module.PrecisionCounterExample)
+)
+const HoldToConfirmExample = dynamic(() =>
+  import("./precision").then((module) => module.HoldToConfirmExample)
+)
 
 const examples: Record<CollectionId, ComponentType> = {
   "agent-companions": AgentCompanionsExample,

@@ -12,7 +12,7 @@ import {
 } from "react"
 import { ChevronRight } from "lucide-react"
 import { ComponentArtwork } from "@/components/component-artwork"
-import { catalog, type CatalogEntry } from "@/lib/catalog"
+import { type CatalogEntry } from "@/lib/catalog"
 import { generate, type GenerateRun } from "@/lib/vendor/ui-generation"
 import { cn } from "@/lib/utils"
 
@@ -38,7 +38,7 @@ function HeroTile({
   entry,
   index,
 }: {
-  entry: CatalogEntry
+  entry: Pick<CatalogEntry, "id" | "title" | "href" | "preview">
   index: number
 }): ReactElement {
   const tileRef = useRef<HTMLAnchorElement>(null)
@@ -185,7 +185,11 @@ function HeroTile({
   )
 }
 
-export function HeroTiles(): ReactElement {
+export function HeroTiles({
+  entries,
+}: {
+  entries: Pick<CatalogEntry, "id" | "title" | "href" | "preview">[]
+}): ReactElement {
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -229,12 +233,9 @@ export function HeroTiles(): ReactElement {
       ref={root}
       className="pointer-events-none absolute inset-0 max-[760px]:relative max-[760px]:inset-auto max-[760px]:order-first max-[760px]:h-[calc(var(--hero-tile)*3+var(--hero-tile-gap)*2)] max-[760px]:w-full max-[760px]:flex-none"
     >
-      {catalog
-        .filter((entry) => entry.studio)
-        .slice(0, slots.length)
-        .map((entry, index) => (
-          <HeroTile key={entry.id} entry={entry} index={index} />
-        ))}
+      {entries.map((entry, index) => (
+        <HeroTile key={entry.id} entry={entry} index={index} />
+      ))}
     </div>
   )
 }

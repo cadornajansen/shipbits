@@ -2,12 +2,12 @@ import type { ReactElement } from "react"
 import { EffectIcon } from "@/components/effect-icon"
 import { AIChatThumbnail } from "@/components/ai-chat-thumbnail"
 import { GlassFolderThumbnail } from "@/components/glass-folder-thumbnail"
-import { MonoIcon } from "@/components/ui/mono-icon"
+import Image from "next/image"
 import { ThinkingOrbThumbnail } from "@/components/thinking-orb-thumbnail"
 import type { CatalogId } from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 import { isCollectionId } from "@/lib/collection-additions"
-import { CollectionGlyph } from "@/components/collection-artwork"
+import { CollectionGlyph } from "@/components/collection-glyph"
 
 export function CatalogIcon({
   id,
@@ -40,7 +40,13 @@ export function CatalogIcon({
         {id === "thinking-orbs" ? (
           <ThinkingOrbThumbnail className="size-[85%] text-white" />
         ) : (
-          <MonoIcon name="home" className="size-[75%]" />
+          <Image
+            src="/icons/mono/home.svg"
+            width={24}
+            height={24}
+            alt=""
+            className="size-[75%]"
+          />
         )}
       </span>
     )

@@ -88,6 +88,7 @@ export const catalog: readonly CatalogEntry[] = [
         "components/ui/liquid-metal.tsx",
         "lib/liquid-metal.ts",
         "lib/metal-shapes.ts",
+        "public/textures/liquid-metal/ (all four PNG textures)",
         "lib/utils.ts",
       ],
       requirements:

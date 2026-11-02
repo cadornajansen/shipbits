@@ -149,7 +149,7 @@ export const informationPages: readonly InformationPage[] = [
     slug: "privacy",
     title: "Privacy",
     description: "What happens to your information when you use Shipbits.",
-    updated: "October 30, 2026",
+    updated: "November 2, 2026",
     sections: [
       {
         title: "Who runs this site",
@@ -190,15 +190,40 @@ export const informationPages: readonly InformationPage[] = [
       {
         title: "Cookies, tracking, and hosting",
         content: (
-          <p>
-            The application does not set cookies, store preferences in local
-            storage, or include advertising or analytics trackers. Hosting and
-            network providers necessarily receive request information such as
-            your IP address, requested URL, browser information, and request
-            time to deliver and secure the site. Their operational logging and
-            retention depend on the hosting service. Fonts and preview assets
-            are served with the site.
-          </p>
+          <>
+            <p>
+              Shipbits does not include advertising trackers or store editor
+              preferences in cookies or local storage. On the production Vercel
+              site, Vercel Web Analytics measures page views and Speed Insights
+              measures page performance. These integrations are disabled in
+              local development and preview deployments.
+            </p>
+            <p>
+              Measurement includes page paths, referring sites, browser and
+              device information, approximate location, and performance timings.
+              Shipbits removes query strings and fragments from reported page
+              URLs and sends no custom events with chat messages, uploaded
+              files, editor settings, or contact details. Web Analytics uses
+              aggregated data and a temporary request-derived identifier rather
+              than third-party cookies; Vercel discards its visitor session
+              after 24 hours. See Vercel’s{" "}
+              <a href="https://vercel.com/docs/analytics/privacy-policy">
+                Web Analytics privacy documentation
+              </a>{" "}
+              and{" "}
+              <a href="https://vercel.com/docs/speed-insights/privacy-policy">
+                Speed Insights privacy documentation
+              </a>
+              .
+            </p>
+            <p>
+              Hosting and network providers receive request information such as
+              your IP address, requested URL, browser information, and request
+              time to deliver and secure the site. Their operational logging and
+              retention depend on the hosting service. Fonts and preview assets
+              are served with the site.
+            </p>
+          </>
         ),
       },
       {
@@ -234,9 +259,9 @@ export const informationPages: readonly InformationPage[] = [
         content: (
           <p>
             This notice will be updated when the site’s data practices change.
-            The date above identifies this version. Adding accounts, analytics,
-            cloud storage, or a real AI backend would require an updated notice
-            before those features are introduced.
+            The date above identifies this version. Adding accounts, cloud
+            storage, or a real AI backend would require an updated notice before
+            those features are introduced.
           </p>
         ),
       },

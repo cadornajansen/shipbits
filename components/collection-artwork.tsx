@@ -1,13 +1,9 @@
 import {
-  Bell,
   Check,
   ChevronDown,
   Command,
   FileUp,
-  Gauge,
-  GripVertical,
   Image as ImageIcon,
-  Info,
   Layers,
   Mic,
   MoreHorizontal,
@@ -15,37 +11,10 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Users,
-  type LucideIcon,
 } from "lucide-react"
 import type { ReactElement } from "react"
 import type { CollectionId } from "@/lib/collection-additions"
 import { AgentCompanion } from "@/components/ui/agent-companion"
-import { MonoIcon } from "@/components/ui/mono-icon"
-
-const glyphs: Record<Exclude<CollectionId, "agent-companions">, LucideIcon> = {
-  "activity-capsule": Layers,
-  "morphing-action-menu": MoreHorizontal,
-  "image-generation-reveal": ImageIcon,
-  "command-palette": Command,
-  "voice-capsule": Mic,
-  "precision-dial": Gauge,
-  "context-toolbar": SlidersHorizontal,
-  "file-intake": FileUp,
-  "notification-stack": Bell,
-  "contextual-inspector": Info,
-  "presence-group": Users,
-  "precision-counter": Gauge,
-  "image-comparison": GripVertical,
-  "hold-to-confirm": ShieldCheck,
-}
-export function CollectionGlyph({ id }: { id: CollectionId }): ReactElement {
-  if (id === "agent-companions") {
-    return <MonoIcon name="agents" className="size-[75%]" aria-hidden="true" />
-  }
-  const Icon = glyphs[id]
-  return <Icon className="size-[55%] text-[#c4c4c4]" strokeWidth={1.4} />
-}
 
 /** Lightweight, non-interactive catalog art. Full controls only mount on their detail page. */
 export function CollectionArtwork({ id }: { id: CollectionId }): ReactElement {

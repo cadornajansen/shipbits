@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import {
   useRef,
   useState,
@@ -12,16 +13,50 @@ import { WandSparkles } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { CopyButton } from "@/components/copy-button"
 import { GlassLink } from "@/components/ui/glass-link"
-import { ComponentArtwork } from "@/components/component-artwork"
-import { GlassFolderExamples } from "@/components/glass-folder-examples"
-import { AIChatDemo } from "@/components/ai-chat/demo"
-import { MonoIconsGallery } from "@/components/mono-icons-gallery"
-import { ThinkingOrbsExamples } from "@/components/thinking-orbs-examples"
-import { CollectionExample } from "@/components/collection-examples"
 import { isCollectionId } from "@/lib/collection-additions"
 import type { CatalogEntry } from "@/lib/catalog"
 import { monoIcons } from "@/lib/mono-icons"
 import { site } from "@/lib/site"
+
+const GlassFolderExamples = dynamic(
+  () =>
+    import("@/components/glass-folder-examples").then(
+      (module) => module.GlassFolderExamples
+    ),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
+const AIChatDemo = dynamic(
+  () => import("@/components/ai-chat/demo").then((module) => module.AIChatDemo),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
+const MonoIconsGallery = dynamic(
+  () =>
+    import("@/components/mono-icons-gallery").then(
+      (module) => module.MonoIconsGallery
+    ),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
+const ThinkingOrbsExamples = dynamic(
+  () =>
+    import("@/components/thinking-orbs-examples").then(
+      (module) => module.ThinkingOrbsExamples
+    ),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
+const CollectionExample = dynamic(
+  () =>
+    import("@/components/collection-examples").then(
+      (module) => module.CollectionExample
+    ),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
+const ComponentArtwork = dynamic(
+  () =>
+    import("@/components/component-artwork").then(
+      (module) => module.ComponentArtwork
+    ),
+  { loading: () => <div className="min-h-[370px]" /> }
+)
 
 const subscribeOrigin = (): (() => void) => () => {}
 

@@ -5,7 +5,6 @@ import {
   liquidMetalFragmentShader,
   LiquidMetalShapes,
   ShaderMount,
-  toProcessedLiquidMetal,
   type ShaderMountUniforms,
 } from "@paper-design/shaders"
 import { useEffect, useRef, useState, type ReactElement } from "react"
@@ -17,7 +16,7 @@ import {
   type MetalShape,
 } from "@/lib/liquid-metal"
 import { cn } from "@/lib/utils"
-import { metalIconMasks, metalIconMaskUrl } from "@/lib/metal-shapes"
+import { metalIconMaskUrl } from "@/lib/metal-shapes"
 
 type LiquidMetalProps = {
   settings?: MetalSettings
@@ -52,7 +51,7 @@ const maskCache = new Map<MetalShape, Promise<HTMLImageElement>>()
 function createMask(shape: MetalShape): Promise<HTMLImageElement> {
   const cached = maskCache.get(shape)
   if (cached) return cached
-  const pending = drawMask(shape).catch((error: unknown) => {
+  const pending = loadMask(shape).catch((error: unknown) => {
     maskCache.delete(shape)
     throw error
   })
@@ -60,55 +59,21 @@ function createMask(shape: MetalShape): Promise<HTMLImageElement> {
   return pending
 }
 
-async function drawMask(shape: MetalShape): Promise<HTMLImageElement> {
-  // A small raster mask avoids the library's much larger SVG rasterization.
-  const canvas = document.createElement("canvas")
+async function loadMask(shape: MetalShape): Promise<HTMLImageElement> {
+  const image = new Image()
   const builtIn = shape === "circle" || shape === "diamond"
-  canvas.width = builtIn ? 2 : 512
-  canvas.height = canvas.width
-  const context = canvas.getContext("2d")
-  if (!context) throw new Error("Canvas is unavailable")
   if (builtIn) {
     // Built-in shapes still need a valid texture and image aspect ratio.
-    const image = new Image()
+    const canvas = document.createElement("canvas")
+    canvas.width = canvas.height = 2
     image.src = canvas.toDataURL("image/png")
-    await image.decode()
-    return image
-  }
-  context.fillStyle = "white"
-  if (shape === "apple" || shape === "github") {
-    const icon = metalIconMasks[shape]
-    const scale = 448 / Math.max(icon.width, icon.height)
-    context.translate(
-      (512 - icon.width * scale) / 2,
-      (512 - icon.height * scale) / 2
-    )
-    context.scale(scale, scale)
-    context.fill(new Path2D(icon.path), "evenodd")
-  } else if (shape === "square") {
-    context.beginPath()
-    context.roundRect(48, 48, 416, 416, 64)
-    context.fill()
   } else {
-    context.beginPath()
-    context.moveTo(256, 34)
-    context.lineTo(496, 450)
-    context.lineTo(16, 450)
-    context.closePath()
-    context.fill()
+    // These unchanged 512px masks were processed once with Paper Shaders 0.0.81.
+    // Repeating that solver on every visit blocks input on mobile devices.
+    image.src = `/textures/liquid-metal/${shape}.png`
   }
-  const { pngBlob } = await toProcessedLiquidMetal(
-    canvas.toDataURL("image/png")
-  )
-  const url = URL.createObjectURL(pngBlob)
-  try {
-    const image = new Image()
-    image.src = url
-    await image.decode()
-    return image
-  } finally {
-    URL.revokeObjectURL(url)
-  }
+  await image.decode()
+  return image
 }
 
 export function LiquidMetal({

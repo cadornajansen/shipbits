@@ -1,17 +1,34 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import type { ReactElement } from "react"
 import { GlassSurface } from "@/components/ui/glass-link"
-import { LiquidMetal } from "@/components/ui/liquid-metal"
 import { Distressed } from "@/components/ui/distressed"
-import { MaterialSurface } from "@/components/ui/material-surface"
 import { AIChatThumbnail } from "@/components/ai-chat-thumbnail"
 import { GlassFolderThumbnail } from "@/components/glass-folder-thumbnail"
-import { AnimatedMonoIcon } from "@/components/ui/animated-mono-icon"
-import { AiOrb } from "@/components/ui/ai-orb"
 import type { CatalogId } from "@/lib/catalog"
 import { isCollectionId } from "@/lib/collection-additions"
-import { CollectionArtwork } from "@/components/collection-artwork"
+const CollectionArtwork = dynamic(() =>
+  import("@/components/collection-artwork").then(
+    (module) => module.CollectionArtwork
+  )
+)
+const LiquidMetal = dynamic(() =>
+  import("@/components/ui/liquid-metal").then((module) => module.LiquidMetal)
+)
+const MaterialSurface = dynamic(() =>
+  import("@/components/ui/material-surface").then(
+    (module) => module.MaterialSurface
+  )
+)
+const AnimatedMonoIcon = dynamic(() =>
+  import("@/components/ui/animated-mono-icon").then(
+    (module) => module.AnimatedMonoIcon
+  )
+)
+const AiOrb = dynamic(() =>
+  import("@/components/ui/ai-orb").then((module) => module.AiOrb)
+)
 
 export function ComponentArtwork({
   id,
