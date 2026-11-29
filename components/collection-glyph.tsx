@@ -7,6 +7,7 @@ import {
   Image as ImageIcon,
   Info,
   Layers,
+  LayoutGrid,
   Mic,
   MoreHorizontal,
   ShieldCheck,
@@ -33,6 +34,7 @@ const glyphs: Record<Exclude<CollectionId, "agent-companions">, LucideIcon> = {
   "precision-counter": Gauge,
   "image-comparison": GripVertical,
   "hold-to-confirm": ShieldCheck,
+  graphite: LayoutGrid,
 }
 export function CollectionGlyph({ id }: { id: CollectionId }): ReactElement {
   if (id === "agent-companions") {

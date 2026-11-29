@@ -18,8 +18,7 @@ instructions include every local import: `node --experimental-strip-types --test
 2. Add its ID to `CatalogId` and an entry to `catalog`. Supply a title, description,
    card summary, public URL, preview key, group, and truthful installation information.
    Choose `effects` for visual materials/effects, `ai-agents` for AI interfaces,
-   `components` for reusable UI, or `icons` for SVG icon sets. The sidebar uses
-   these groups under Collection.
+   `components` for reusable UI, `bento-cards` for bento galleries, or `icons` for SVG icon sets. The sidebar uses these groups under Collection.
    Use `registry` only when a real registry item exists. Otherwise list the source
    files, their dependencies, and a runnable usage example using `source`.
 3. Implement the matching icon in `components/catalog-icon.tsx` and artwork in

@@ -1148,6 +1148,171 @@
           "target": "@components/shipbits/LICENSE"
         }
       ]
+    },
+    {
+      "name": "graphite",
+      "type": "registry:ui",
+      "title": "graphite",
+      "description": "Editable Shipbits graphite source and its local imports.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.4.0",
+        "lucide-react@^1.56.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/actions.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/actions.tsx"
+        },
+        {
+          "path": "components/graphite/artwork.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/artwork.tsx"
+        },
+        {
+          "path": "components/graphite/card-layout.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/card-layout.tsx"
+        },
+        {
+          "path": "components/graphite/collection.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/collection.tsx"
+        },
+        {
+          "path": "components/graphite/demos.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/demos.tsx"
+        },
+        {
+          "path": "components/graphite/details-switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/details-switch.tsx"
+        },
+        {
+          "path": "components/graphite/insights.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/insights.tsx"
+        },
+        {
+          "path": "components/graphite/materials.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/materials.tsx"
+        },
+        {
+          "path": "components/graphite/playback.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/playback.tsx"
+        },
+        {
+          "path": "components/graphite/pricing.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/pricing.tsx"
+        },
+        {
+          "path": "components/graphite/property/cards.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/property/cards.tsx"
+        },
+        {
+          "path": "components/graphite/property/instruments.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/property/instruments.tsx"
+        },
+        {
+          "path": "components/graphite/property/materials.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/property/materials.tsx"
+        },
+        {
+          "path": "components/graphite/property/studio.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/property/studio.tsx"
+        },
+        {
+          "path": "components/graphite/property/workflow.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/property/workflow.tsx"
+        },
+        {
+          "path": "components/graphite/reference.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/reference.tsx"
+        },
+        {
+          "path": "components/graphite/systems.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/systems.tsx"
+        },
+        {
+          "path": "components/graphite/utilities.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/utilities.tsx"
+        },
+        {
+          "path": "components/graphite/workspace.tsx",
+          "type": "registry:ui",
+          "target": "@components/graphite/workspace.tsx"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/input.tsx"
+        },
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/tabs.tsx"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/graphite-cards.ts",
+          "type": "registry:lib",
+          "target": "@lib/graphite-cards.ts"
+        },
+        {
+          "path": "lib/graphite-catalog.ts",
+          "type": "registry:lib",
+          "target": "@lib/graphite-catalog.ts"
+        },
+        {
+          "path": "lib/graphite-favorites.ts",
+          "type": "registry:lib",
+          "target": "@lib/graphite-favorites.ts"
+        },
+        {
+          "path": "lib/graphite-search.ts",
+          "type": "registry:lib",
+          "target": "@lib/graphite-search.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
     }
   ],
   "$schema": "https://ui.shadcn.com/schema/registry.json",

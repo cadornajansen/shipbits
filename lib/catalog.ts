@@ -14,6 +14,7 @@ export const catalogGroups = [
   { id: "effects", title: "Effects" },
   { id: "ai-agents", title: "AI artifacts" },
   { id: "components", title: "Components" },
+  { id: "bento-cards", title: "Bento cards" },
   { id: "icons", title: "Icons" },
 ] as const
 export type CatalogGroupId = (typeof catalogGroups)[number]["id"]
@@ -226,6 +227,7 @@ export const catalog: readonly CatalogEntry[] = [
     },
   },
   ...collectionEntries.filter((entry) => entry.group === "components"),
+  ...collectionEntries.filter((entry) => entry.group === "bento-cards"),
   {
     id: "mono-icons",
     group: "icons",

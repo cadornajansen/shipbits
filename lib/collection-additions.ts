@@ -16,6 +16,7 @@ export const collectionIds = [
   "precision-counter",
   "image-comparison",
   "hold-to-confirm",
+  "graphite",
 ] as const
 export type CollectionId = (typeof collectionIds)[number]
 export function isCollectionId(id: string): id is CollectionId {
@@ -494,6 +495,57 @@ export function Example() {
     <HoldToConfirm label="Hold to archive" confirmedLabel="Archived" onConfirm={() => setArchived(true)} />
     <p role="status">{archived ? "Project archived locally" : "Project active"}</p>
   </>
+}`,
+    },
+  },
+  {
+    id: "graphite",
+    group: "bento-cards",
+    title: "Graphite",
+    summary: "103 illustrated bento cards",
+    description:
+      "Monochrome illustrations with soft shadows and fine silver details across eight topics.",
+    href: "/components/graphite",
+    preview: "graphite",
+    installation: {
+      kind: "source",
+      files: [
+        "components/graphite/collection.tsx",
+        "components/graphite/card-layout.tsx",
+        "components/graphite/details-switch.tsx",
+        "components/graphite/artwork.tsx",
+        "components/graphite/playback.tsx",
+        "components/graphite/materials.tsx",
+        "components/graphite/actions.tsx",
+        "components/graphite/demos.tsx",
+        "components/graphite/insights.tsx",
+        "components/graphite/pricing.tsx",
+        "components/graphite/reference.tsx",
+        "components/graphite/systems.tsx",
+        "components/graphite/utilities.tsx",
+        "components/graphite/workspace.tsx",
+        "components/graphite/property/cards.tsx",
+        "components/graphite/property/instruments.tsx",
+        "components/graphite/property/materials.tsx",
+        "components/graphite/property/studio.tsx",
+        "components/graphite/property/workflow.tsx",
+        "components/ui/button.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/input.tsx",
+        "components/ui/tabs.tsx",
+        "lib/graphite-cards.ts",
+        "lib/graphite-catalog.ts",
+        "lib/graphite-favorites.ts",
+        "lib/graphite-search.ts",
+        "lib/collection-media.ts",
+        "lib/utils.ts",
+      ],
+      requirements:
+        "React 19, Tailwind CSS 4, and the shared shadcn theme tokens. The registry includes the entire Graphite collection, interactive gallery, local favorites, and reduced-motion playback.",
+      usage: `import { GraphiteCollection } from "@/components/graphite/collection"
+
+export function Example() {
+  return <GraphiteCollection />
 }`,
     },
   },

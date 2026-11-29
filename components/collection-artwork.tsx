@@ -12,15 +12,32 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react"
+import dynamic from "next/dynamic"
 import type { ReactElement } from "react"
 import type { CollectionId } from "@/lib/collection-additions"
 import { AgentCompanion } from "@/components/ui/agent-companion"
+
+const GraphiteArtwork = dynamic(() =>
+  import("@/components/graphite/artwork").then(
+    (module) => module.GraphiteArtwork
+  )
+)
 
 /** Lightweight, non-interactive catalog art. Full controls only mount on their detail page. */
 export function CollectionArtwork({ id }: { id: CollectionId }): ReactElement {
   const surface =
     "border border-white/10 bg-[#202020] shadow-[0_16px_36px_-20px_#000]"
   switch (id) {
+    case "graphite":
+      return (
+        <div className="h-40 w-[88%] max-w-72">
+          <GraphiteArtwork
+            motif="dependency-map"
+            label="Graphite"
+            animated={false}
+          />
+        </div>
+      )
     case "activity-capsule":
       return (
         <div

@@ -26,7 +26,7 @@ Built with Next.js, React, TypeScript, Tailwind CSS, Motion, and shadcn/Base UI 
 
 Open a component's **Install** tab for its shadcn command and usage example. Run it in a React 19, Tailwind CSS 4 project with shadcn configured. Each registry item includes editable source, its local imports, package dependencies, and the MIT license. For example: `pnpm dlx shadcn@latest add https://shipbits.dev/r/glass.json`. There is no standalone Shipbits npm package.
 
-The 24 registry items are generated from the catalog and [registry.json](registry.json) by [prepare-registry.mjs](scripts/prepare-registry.mjs). [Standalone Mono SVGs](public/icons/mono) work without React. Liquid metal requires WebGL; its preprocessed masks are bundled in the registry source. Studio exports settings for source components, not a hosted service.
+The registry items are generated from the catalog and [registry.json](registry.json) by [prepare-registry.mjs](scripts/prepare-registry.mjs). [Standalone Mono SVGs](public/icons/mono) work without React. Liquid metal requires WebGL; its preprocessed masks are bundled in the registry source. Studio exports settings for source components, not a hosted service.
 
 ## Run locally
 

@@ -4,6 +4,11 @@ import type { ComponentType, ReactElement } from "react"
 import dynamic from "next/dynamic"
 import type { CollectionId } from "@/lib/collection-additions"
 
+const GraphiteCollection = dynamic(() =>
+  import("@/components/graphite/collection").then(
+    (module) => module.GraphiteCollection
+  )
+)
 const ActivityCapsuleExample = dynamic(() =>
   import("./activity").then((module) => module.ActivityCapsuleExample)
 )
@@ -66,6 +71,7 @@ const examples: Record<CollectionId, ComponentType> = {
   "precision-counter": PrecisionCounterExample,
   "image-comparison": ImageComparisonExample,
   "hold-to-confirm": HoldToConfirmExample,
+  graphite: GraphiteCollection,
 }
 
 export function CollectionExample({ id }: { id: CollectionId }): ReactElement {
@@ -74,7 +80,7 @@ export function CollectionExample({ id }: { id: CollectionId }): ReactElement {
     <div
       data-collection-example={id}
       className={
-        id === "agent-companions"
+        id === "agent-companions" || id === "graphite"
           ? "min-w-0 text-foreground"
           : "flex min-h-[440px] min-w-0 items-center justify-center rounded-[20px] bg-[#171717] px-4 py-10 text-foreground sm:px-8"
       }

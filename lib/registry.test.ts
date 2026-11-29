@@ -17,7 +17,8 @@ const normalizeTarget = (target: string): string => target
   .replace(/^@hooks\//, "/hooks/")
 
 test("every published registry item includes its local imports and dependencies", () => {
-  assert.equal(index.items.length, 24)
+  assert.equal(index.items.length, 25)
+  assert.ok(index.items.some(({ name }) => name === "graphite"))
   for (const { name } of index.items) {
     const item = JSON.parse(readFileSync(`public/r/${name}.json`, "utf8")) as RegistryItem
     assert.equal(item.name, name)
