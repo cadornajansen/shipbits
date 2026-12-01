@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { ComponentPage } from "@/components/component-page"
+import { ComponentPageContent } from "@/components/component-page"
 import { getCatalogEntry } from "@/lib/catalog"
 import { collectionEntries, isCollectionId } from "@/lib/collection-additions"
 import { componentMetadata } from "@/lib/seo"
@@ -26,5 +26,5 @@ export default async function Page({
 }) {
   const { id } = await params
   if (!isCollectionId(id) || !getCatalogEntry(id)) notFound()
-  return <ComponentPage id={id} />
+  return <ComponentPageContent id={id} />
 }

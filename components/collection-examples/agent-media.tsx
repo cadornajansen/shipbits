@@ -1,12 +1,20 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactElement } from "react"
-import { ArrowUpRight, RotateCcw, AudioLines, Check } from "lucide-react"
+import { useEffect, useId, useRef, useState, type ReactElement } from "react"
+import { ArrowUpRight, RotateCcw, AudioLines, Check, Power } from "lucide-react"
 import {
   AgentCompanion,
   type AgentCompanionState,
   type AgentCompanionShape,
 } from "@/components/ui/agent-companion"
+import {
+  ShipbitsAgent,
+  type ShipbitsAgentState,
+} from "@/components/ui/shipbits-agent"
+import {
+  ShipbitsAgentFace,
+  shipbitsAgentStates,
+} from "@/components/ui/shipbits-agent-face"
 import {
   VoiceCapsule,
   type VoiceCapsuleState,
@@ -134,6 +142,53 @@ export function AgentCompanionsExample(): ReactElement {
             : `Assigned to ${agents[assigned].name}`}
         </p>
       </div>
+    </div>
+  )
+}
+
+export function ShipbitsAgentExample(): ReactElement {
+  const [state, setState] = useState<ShipbitsAgentState>("ready")
+  const group = useId()
+
+  return (
+    <div className="grid min-h-[392px] w-full grid-rows-[1fr_auto] justify-items-center gap-5 overflow-hidden rounded-[20px] border border-white/[.07] bg-black px-3 pt-7 pb-4 sm:min-h-[452px] sm:px-5 sm:pt-8 sm:pb-5">
+      <ShipbitsAgent
+        state={state}
+        className="size-[184px] self-center sm:size-[208px]"
+      />
+      <fieldset className="grid w-full max-w-[278px] min-w-0 grid-cols-5 gap-0.5 rounded-2xl border border-white/[.08] bg-[#121417] p-1 shadow-[inset_0_1px_0_#ffffff08,0_4px_12px_#0004] sm:max-w-[530px] sm:grid-cols-10">
+        <legend className="sr-only">Shipbits agent expression</legend>
+        {shipbitsAgentStates.map((value) => (
+          <label key={value} className="relative min-w-0 cursor-pointer">
+            <input
+              type="radio"
+              name={group}
+              value={value}
+              checked={state === value}
+              onChange={() => setState(value)}
+              className="peer sr-only"
+            />
+            <span className="flex h-11 flex-col items-center justify-center gap-1 rounded-[11px] text-[10px] leading-none font-medium text-[#a1a6ad] capitalize peer-checked:bg-[#2d3137] peer-checked:text-white peer-checked:shadow-[inset_0_1px_0_#ffffff18] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-white hover:bg-white/5 hover:text-white">
+              {value === "standby" ? (
+                <Power
+                  aria-hidden="true"
+                  className="h-4 w-6"
+                  strokeWidth={1.6}
+                />
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="-17 -12 34 24"
+                  className="h-4 w-6 fill-current"
+                >
+                  <ShipbitsAgentFace state={value} />
+                </svg>
+              )}
+              {value}
+            </span>
+          </label>
+        ))}
+      </fieldset>
     </div>
   )
 }

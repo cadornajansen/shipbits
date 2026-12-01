@@ -40,6 +40,702 @@ export function MonoIcon({
 // Original Figma geometry stays intact inside individually addressable layers.
 function renderIcon(name: MonoIconName, instanceId: string): ReactElement {
   switch (name) {
+    case "bookmark":
+      return (
+        <g data-part="bookmark">
+          <path
+            data-part="bookmark-fold"
+            d="M4 5.75A3.25 3.25 0 0 1 7.25 2.5H12V7H5.25A1.25 1.25 0 0 1 4 5.75Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="bookmark-ribbon"
+            d="M7 5.5a3 3 0 0 1 3-3h6.5a3 3 0 0 1 3 3v14.8c0 .95-1.04 1.48-1.8.94l-4.45-3.15-4.45 3.15c-.76.54-1.8.01-1.8-.94Z"
+            fill="#505050"
+          />
+          <rect
+            data-part="bookmark-stitch"
+            x="10"
+            y="6.25"
+            width="6.5"
+            height="1.65"
+            rx="0.825"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "tag":
+      return (
+        <g data-part="tag">
+          <path
+            data-part="tag-ticket"
+            d="M3 4.75A1.75 1.75 0 0 1 4.75 3h6.1c.91 0 1.78.36 2.43 1l7.6 7.6a2.35 2.35 0 0 1 0 3.32l-5.96 5.96a2.35 2.35 0 0 1-3.32 0L4 13.28a3.43 3.43 0 0 1-1-2.43ZM8.45 7.25a1.2 1.2 0 1 0-2.4 0 1.2 1.2 0 1 0 2.4 0Z"
+            fill="#505050"
+            fillRule="evenodd"
+          />
+          <path
+            data-part="tag-eyelet"
+            d="M9.8 7.25a2.55 2.55 0 1 1-5.1 0 2.55 2.55 0 1 1 5.1 0Zm-1.35 0a1.2 1.2 0 1 0-2.4 0 1.2 1.2 0 1 0 2.4 0Z"
+            fill="#A6A6A6"
+            fillRule="evenodd"
+          />
+          <path
+            data-part="tag-stripe"
+            d="m12.5 17.1 4.6-4.6"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )
+    case "clipboard":
+      return (
+        <g data-part="clipboard">
+          <rect
+            data-part="clipboard-board"
+            x="4.3"
+            y="4.3"
+            width="15.4"
+            height="17.2"
+            rx="2.6"
+            fill="#505050"
+          />
+          <path
+            data-part="clipboard-clip"
+            d="M9.5 3.7a2.58 2.58 0 0 1 5 0h1.25c.83 0 1.5.67 1.5 1.5V7a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1V5.2c0-.83.67-1.5 1.5-1.5ZM12.7 3.95a.7.7 0 1 0-1.4 0 .7.7 0 1 0 1.4 0Z"
+            fill="#A6A6A6"
+            fillRule="evenodd"
+          />
+          <rect
+            data-part="clipboard-long-line"
+            x="7.8"
+            y="11"
+            width="8.4"
+            height="1.9"
+            rx="0.95"
+            fill="#A6A6A6"
+          />
+          <rect
+            data-part="clipboard-short-line"
+            x="7.8"
+            y="15"
+            width="5.55"
+            height="1.9"
+            rx="0.95"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "archive":
+      return (
+        <g data-part="archive">
+          <path
+            data-part="archive-box"
+            d="M3.65 7.65h16.7l-.95 10.9a2.45 2.45 0 0 1-2.44 2.23H7.04a2.45 2.45 0 0 1-2.44-2.23Z"
+            fill="#505050"
+          />
+          <rect
+            data-part="archive-lid"
+            x="2"
+            y="3.8"
+            width="20"
+            height="5.25"
+            rx="1.75"
+            fill="#A6A6A6"
+          />
+          <rect
+            data-part="archive-pull"
+            x="8.6"
+            y="11.8"
+            width="6.8"
+            height="2.05"
+            rx="1.025"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "trash":
+      return (
+        <g data-part="trash">
+          <path
+            data-part="trash-pail"
+            d="M5.5 7.5h13l-.88 11.58a2.45 2.45 0 0 1-2.45 2.27H8.83a2.45 2.45 0 0 1-2.45-2.27Z"
+            fill="#505050"
+          />
+          <path
+            data-part="trash-ribs"
+            d="m9.5 10.8.4 6.75m4.6-6.75-.4 6.75"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            data-part="trash-handle"
+            d="M9 6V4.4c0-.87.7-1.57 1.57-1.57h2.86c.87 0 1.57.7 1.57 1.57V6"
+            fill="none"
+            stroke="#505050"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            data-part="trash-lid"
+            x="3.55"
+            y="5.55"
+            width="16.9"
+            height="2.6"
+            rx="1.3"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "chat":
+      return (
+        <g data-part="chat">
+          <path
+            data-part="chat-reply"
+            d="M8.35 9.2c0-2.24 1.78-4.05 4-4.05h5.35a4.5 4.5 0 0 1 4.5 4.5v7.2l.55 2.95c.13.72-.62 1.24-1.25.86l-3.35-2.01h-5.8a4 4 0 0 1-4-4Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="chat-bubble"
+            d="M1.9 7.15A4.5 4.5 0 0 1 6.4 2.65h6.1a4.5 4.5 0 0 1 4.5 4.5v4.3a4.5 4.5 0 0 1-4.5 4.5H8.1l-3.9 3c-.63.48-1.48-.09-1.28-.87l.68-2.86a4.46 4.46 0 0 1-1.7-3.52Z"
+            fill="#505050"
+          />
+          <circle
+            data-part="chat-first-dot"
+            cx="6.15"
+            cy="9.3"
+            r="1.05"
+            fill="#A6A6A6"
+          />
+          <circle
+            data-part="chat-second-dot"
+            cx="9.45"
+            cy="9.3"
+            r="1.05"
+            fill="#A6A6A6"
+          />
+          <circle
+            data-part="chat-third-dot"
+            cx="12.75"
+            cy="9.3"
+            r="1.05"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "send":
+      return (
+        <g data-part="send">
+          <path
+            data-part="send-upper-wing"
+            d="M2.7 10.05 20.55 2.8c.74-.3 1.41.29 1.23 1.06l-3.78 15.9c-.21.9-1.27 1.3-2.02.77l-4.63-3.29-2.5 3.03c-.45.55-1.33.27-1.38-.45l-.47-6.2-4.42-1.64c-.96-.36-.91-1.55.12-1.93Z"
+            fill="#505050"
+          />
+          <path
+            data-part="send-underside"
+            d="m7.02 13.62 11.9-8.06-9.7 9.9-.5 4.99c-.46.32-1.12.02-1.16-.6Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="send-lower-wing"
+            d="m9.22 15.46 11-10.95-2.94 13.15c-.17.8-1.11 1.15-1.76.68Z"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "megaphone":
+      return (
+        <g data-part="megaphone">
+          <path
+            data-part="megaphone-grip"
+            d="m6.1 12.7 3.5-.65 1.6 6.2c.24.91-.3 1.85-1.2 2.11l-.55.16c-.92.27-1.89-.29-2.1-1.22Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="megaphone-horn"
+            d="M4.75 8.45h2.7c3.35 0 6.18-1.85 9.02-4.18.67-.55 1.68-.06 1.68.81v12.38c0 .87-.99 1.36-1.67.82-2.8-2.23-5.7-3.91-9.03-3.91h-2.7a2.5 2.5 0 0 1-2.5-2.5v-.92a2.5 2.5 0 0 1 2.5-2.5Z"
+            fill="#505050"
+          />
+          <rect
+            data-part="megaphone-rim"
+            x="16.5"
+            y="3.4"
+            width="2.45"
+            height="15.8"
+            rx="1.225"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="megaphone-echo"
+            d="M21 9.05q1.35 2.2 0 4.4"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )
+    case "headphones":
+      return (
+        <g data-part="headphones">
+          <path
+            data-part="headphones-band"
+            d="M3.8 14v-2.5a8.2 8.2 0 0 1 16.4 0V14"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="2.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            data-part="headphones-left-cup"
+            d="M3.9 11.6h1.45a2.12 2.12 0 0 1 2.12 2.12v5.16A2.12 2.12 0 0 1 5.35 21H4.7a3.05 3.05 0 0 1-3.05-3.05V14a2.4 2.4 0 0 1 2.25-2.4Z"
+            fill="#505050"
+          />
+          <path
+            data-part="headphones-right-cup"
+            d="M20.1 11.6h-1.45a2.12 2.12 0 0 0-2.12 2.12v5.16A2.12 2.12 0 0 0 18.65 21h.65a3.05 3.05 0 0 0 3.05-3.05V14a2.4 2.4 0 0 0-2.25-2.4Z"
+            fill="#505050"
+          />
+        </g>
+      )
+    case "camera":
+      return (
+        <g data-part="camera">
+          <path
+            data-part="camera-top-plate"
+            d="M3 8.5v-.9a1.6 1.6 0 0 1 1.6-1.6h2.18l1.3-2a2.1 2.1 0 0 1 1.76-.95h4.02c.7 0 1.36.35 1.75.93L17 6h2.4A1.6 1.6 0 0 1 21 7.6v.9Z"
+            fill="#A6A6A6"
+          />
+          <rect
+            data-part="camera-chassis"
+            x="1.8"
+            y="7.4"
+            width="20.4"
+            height="13.25"
+            rx="2.7"
+            fill="#505050"
+          />
+          <g data-part="camera-lens">
+            <circle
+              data-part="camera-lens-rim"
+              cx="11.6"
+              cy="13.8"
+              r="4.6"
+              fill="#A6A6A6"
+            />
+            <circle
+              data-part="camera-lens-glass"
+              cx="11.6"
+              cy="13.8"
+              r="2.45"
+              fill="#505050"
+            />
+          </g>
+          <rect
+            data-part="camera-flash"
+            x="17.5"
+            y="9.35"
+            width="2.5"
+            height="1.55"
+            rx="0.775"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "terminal":
+      return (
+        <g data-part="terminal">
+          <rect
+            data-part="terminal-window"
+            x="1.8"
+            y="3.75"
+            width="20.4"
+            height="16.5"
+            rx="2.7"
+            fill="#505050"
+          />
+          <g data-part="terminal-title-bar">
+            <path
+              data-part="terminal-title-bar-strip"
+              d="M1.8 6.45a2.7 2.7 0 0 1 2.7-2.7h15a2.7 2.7 0 0 1 2.7 2.7v1.8H1.8Z"
+              fill="#A6A6A6"
+            />
+            <circle
+              data-part="terminal-title-bar-left-dot"
+              cx="4.7"
+              cy="6.05"
+              r="0.68"
+              fill="#505050"
+            />
+            <circle
+              data-part="terminal-title-bar-right-dot"
+              cx="7"
+              cy="6.05"
+              r="0.68"
+              fill="#505050"
+            />
+          </g>
+          <path
+            data-part="terminal-prompt"
+            d="m6.2 11.2 2.65 2.65L6.2 16.5"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            data-part="terminal-cursor"
+            x="11.5"
+            y="15.05"
+            width="5.2"
+            height="1.85"
+            rx="0.925"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "git-branch":
+      return (
+        <g data-part="git-branch">
+          <path
+            data-part="git-branch-stem"
+            d="M6.5 6v12.1"
+            fill="none"
+            stroke="#505050"
+            strokeWidth="2.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            data-part="git-branch-fork"
+            d="M6.6 15.7c.8-2.1 2.95-3.1 5.2-3.1 4.05 0 5.7-2.1 5.7-5.15"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <g data-part="git-branch-upper-node">
+            <circle
+              data-part="git-branch-upper-node-ring"
+              cx="6.5"
+              cy="5.15"
+              r="3.05"
+              fill="#505050"
+            />
+            <circle
+              data-part="git-branch-upper-node-core"
+              cx="6.5"
+              cy="5.15"
+              r="1.15"
+              fill="#A6A6A6"
+            />
+          </g>
+          <g data-part="git-branch-base-node">
+            <circle
+              data-part="git-branch-base-node-ring"
+              cx="6.5"
+              cy="18.6"
+              r="3.2"
+              fill="#505050"
+            />
+            <circle
+              data-part="git-branch-base-node-core"
+              cx="6.5"
+              cy="18.6"
+              r="1.15"
+              fill="#A6A6A6"
+            />
+          </g>
+          <g data-part="git-branch-tip-node">
+            <circle
+              data-part="git-branch-tip-node-ring"
+              cx="17.5"
+              cy="6.1"
+              r="3.15"
+              fill="#A6A6A6"
+            />
+            <circle
+              data-part="git-branch-tip-node-core"
+              cx="17.5"
+              cy="6.1"
+              r="1.15"
+              fill="#505050"
+            />
+          </g>
+        </g>
+      )
+    case "database":
+      return (
+        <g data-part="database">
+          <path
+            data-part="database-drum"
+            d="M3.8 6.2h16.4v11.55c0 2.1-3.67 3.8-8.2 3.8s-8.2-1.7-8.2-3.8Z"
+            fill="#505050"
+          />
+          <path
+            data-part="database-band"
+            d="M3.8 10.1c1.81 1.48 5 2.25 8.2 2.25s6.39-.77 8.2-2.25v1.95c-1.86 1.39-4.99 2.12-8.2 2.12s-6.34-.73-8.2-2.12Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="database-lower-band"
+            d="M3.8 14.55c1.81 1.48 5 2.25 8.2 2.25s6.39-.77 8.2-2.25v1.95c-1.86 1.39-4.99 2.12-8.2 2.12s-6.34-.73-8.2-2.12Z"
+            fill="#A6A6A6"
+          />
+          <ellipse
+            data-part="database-platter"
+            cx="12"
+            cy="6.05"
+            rx="8.2"
+            ry="3.6"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "package":
+      return (
+        <g data-part="package">
+          <path
+            data-part="package-carton"
+            d="m11.15 2.55-8.03 4.1a1.5 1.5 0 0 0-.82 1.34v8.35c0 .6.34 1.15.88 1.42l8.05 4.04c.49.24 1.07.24 1.56 0l8.03-4.04c.54-.27.88-.82.88-1.42V8a1.5 1.5 0 0 0-.82-1.34l-8.03-4.1a1.88 1.88 0 0 0-1.7 0Z"
+            fill="#505050"
+          />
+          <path
+            data-part="package-top"
+            d="m11.15 2.55-7.9 4.03a.63.63 0 0 0 0 1.12l8.13 4.13c.39.19.85.19 1.24 0l8.13-4.13a.63.63 0 0 0 0-1.12l-7.9-4.03a1.88 1.88 0 0 0-1.7 0Z"
+            fill="#A6A6A6"
+          />
+          <g data-part="package-tape">
+            <path
+              data-part="package-tape-top-strip"
+              d="m14.52 3.4 2.72 1.39-9 4.59-2.72-1.39Z"
+              fill="#505050"
+            />
+            <path
+              data-part="package-tape-fold"
+              d="m5.52 7.99 2.72 1.39v4.12l-1.34-1.25-1.38-.15Z"
+              fill="#A6A6A6"
+            />
+          </g>
+          <path
+            data-part="package-seam"
+            d="M12 12.1v7.65"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )
+    case "plug":
+      return (
+        <g data-part="plug">
+          <path
+            data-part="plug-cable"
+            d="M12 15.9v2.15a2.75 2.75 0 0 0 2.75 2.75h1.75"
+            fill="none"
+            stroke="#505050"
+            strokeWidth="2.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <g data-part="plug-pins">
+            <rect
+              data-part="plug-pins-left"
+              x="7.8"
+              y="2.3"
+              width="2.15"
+              height="7.05"
+              rx="1.075"
+              fill="#A6A6A6"
+            />
+            <rect
+              data-part="plug-pins-right"
+              x="14.05"
+              y="2.3"
+              width="2.15"
+              height="7.05"
+              rx="1.075"
+              fill="#A6A6A6"
+            />
+          </g>
+          <path
+            data-part="plug-housing"
+            d="M5.55 7.65h12.9v3.95a6.45 6.45 0 0 1-12.9 0Z"
+            fill="#505050"
+          />
+          <rect
+            data-part="plug-collar"
+            x="4.4"
+            y="7.15"
+            width="15.2"
+            height="2.55"
+            rx="1.275"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "compass":
+      return (
+        <g data-part="compass">
+          <circle
+            data-part="compass-case"
+            cx="12"
+            cy="12"
+            r="10"
+            fill="#505050"
+          />
+          <g data-part="compass-ticks">
+            <circle
+              data-part="compass-ticks-north"
+              cx="12"
+              cy="4.8"
+              r="0.7"
+              fill="#A6A6A6"
+            />
+            <circle
+              data-part="compass-ticks-south"
+              cx="12"
+              cy="19.2"
+              r="0.7"
+              fill="#A6A6A6"
+            />
+          </g>
+          <g data-part="compass-needle">
+            <path
+              data-part="compass-needle-tip"
+              d="m16.8 6.3-1.95 7.91-7.65 3.49 1.95-7.91Z"
+              fill="#A6A6A6"
+            />
+            <path
+              data-part="compass-needle-tail"
+              d="m8.97 15.66 1.29-4.26 2.86 2.26Z"
+              fill="#505050"
+            />
+          </g>
+          <circle
+            data-part="compass-pivot"
+            cx="12"
+            cy="12"
+            r="0.87"
+            fill="#505050"
+          />
+        </g>
+      )
+    case "flag":
+      return (
+        <g data-part="flag">
+          <path
+            data-part="flag-fly"
+            d="M12.5 6.6c2.8.7 5.15 1.2 7.85-.05.65-.3 1.23.37.86.96l-1.95 3.1 2.02 2.78c.32.45.06 1.08-.48 1.2-3.13.7-5.84-.03-8.3-.78Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="flag-cloth"
+            d="M5.7 4.6c3.64-2.23 6.75-2.25 9.87-.82.54.25.88.79.88 1.39v7.08c0 .64-.69 1.02-1.25.74-3.09-1.55-5.93-1.32-9.5.72Z"
+            fill="#505050"
+          />
+          <rect
+            data-part="flag-pole"
+            x="3.8"
+            y="2.6"
+            width="2.45"
+            height="18.8"
+            rx="1.225"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "key":
+      return (
+        <g data-part="key">
+          <path
+            data-part="key-blade"
+            d="m12.95 9.2 3.05 3.05-8.2 8.2c-.31.31-.73.48-1.17.48H3.45a.8.8 0 0 1-.8-.8v-2.05c0-.42.17-.83.47-1.13l2.09-2.09h1.95v-1.95h1.95v-1.65Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="key-bow"
+            d="M21.8 7.95a5.95 5.95 0 1 1-11.9 0 5.95 5.95 0 1 1 11.9 0Zm-2.95-1.3a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"
+            fill="#505050"
+            fillRule="evenodd"
+          />
+          <path
+            data-part="key-eyelet"
+            d="M19.7 6.65a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm-.85 0a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"
+            fill="#A6A6A6"
+            fillRule="evenodd"
+          />
+        </g>
+      )
+    case "lock":
+      return (
+        <g data-part="lock">
+          <path
+            data-part="lock-shackle"
+            d="M7.15 10.5V7.85a4.85 4.85 0 0 1 9.7 0v2.65"
+            fill="none"
+            stroke="#A6A6A6"
+            strokeWidth="2.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            data-part="lock-body"
+            x="3.75"
+            y="9.25"
+            width="16.5"
+            height="12.2"
+            rx="2.8"
+            fill="#505050"
+          />
+          <path
+            data-part="lock-keyhole"
+            d="M13.9 14.1a1.9 1.9 0 1 0-2.96 1.58l-.36 2.02c-.06.36.21.68.57.68h1.7c.36 0 .63-.32.57-.68l-.36-2.02c.51-.34.84-.92.84-1.58Z"
+            fill="#A6A6A6"
+          />
+        </g>
+      )
+    case "wallet":
+      return (
+        <g data-part="wallet">
+          <path
+            data-part="wallet-card"
+            d="M3.15 7.25c.03-1.15.71-1.94 1.83-2.16l11.96-2.37c1.12-.22 2.16.66 2.16 1.8v5.26H3.15Z"
+            fill="#A6A6A6"
+          />
+          <path
+            data-part="wallet-pocket"
+            d="M4.85 6.9h13.3a2.55 2.55 0 0 1 2.55 2.55v8.8a2.55 2.55 0 0 1-2.55 2.55H4.85a2.75 2.75 0 0 1-2.75-2.75v-8.4A2.75 2.75 0 0 1 4.85 6.9Z"
+            fill="#505050"
+          />
+          <g data-part="wallet-clasp">
+            <path
+              data-part="wallet-clasp-tab"
+              d="M16.58 11.25h4.5c.48 0 .87.39.87.87v3.46c0 .48-.39.87-.87.87h-4.5a2.6 2.6 0 0 1 0-5.2Z"
+              fill="#A6A6A6"
+            />
+            <circle
+              data-part="wallet-clasp-stud"
+              cx="17"
+              cy="13.85"
+              r="0.95"
+              fill="#505050"
+            />
+          </g>
+        </g>
+      )
     case "clock":
       return (
         <g data-part="clock">

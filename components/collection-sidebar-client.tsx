@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useRef, useState, type ReactElement } from "react"
+import { useEffect, useId, useRef, useState, type ReactElement } from "react"
 import { ChevronRight } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 import { CatalogIcon } from "@/components/catalog-icon"
 import type {
   CatalogEntry,
@@ -33,6 +34,8 @@ export function CollectionSidebarClient({
 }): ReactElement {
   const pathname = usePathname()
   const strip = useRef<HTMLElement>(null)
+  const highlightId = useId()
+  const reducedMotion = useReducedMotion()
   const [expandedGroups, setExpandedGroups] = useState<
     Partial<Record<CatalogGroupId, boolean>>
   >({})
@@ -62,8 +65,18 @@ export function CollectionSidebarClient({
       )
     }
     function centerActive(): void {
-      if (!element || window.innerWidth > 900) return
+      if (!element) return
       const active = element.querySelector<HTMLElement>('[aria-current="page"]')
+      if (window.innerWidth > 900) {
+        const row = active?.getBoundingClientRect()
+        const viewport = element.getBoundingClientRect()
+        if (row && row.bottom > viewport.bottom) {
+          element.scrollTop += row.bottom - viewport.bottom + 8
+        } else if (row && row.top < viewport.top) {
+          element.scrollTop -= viewport.top - row.top + 8
+        }
+        return
+      }
       if (active)
         element.scrollLeft =
           active.offsetLeft -
@@ -80,8 +93,9 @@ export function CollectionSidebarClient({
     }
   }, [pathname, activeEffect, activeComponent])
   return (
-    <nav
+    <motion.nav
       ref={strip}
+      layoutScroll
       aria-label="Collection"
       className="sticky top-[84px] flex max-h-[calc(100dvh-108px)] min-w-0 [scrollbar-width:none] flex-col gap-4 overflow-y-auto pb-2 max-[900px]:relative max-[900px]:top-auto max-[900px]:max-h-none max-[900px]:flex-row max-[900px]:items-center max-[900px]:gap-1.5 max-[900px]:overflow-x-auto max-[900px]:[mask-image:linear-gradient(to_right,transparent,#000_var(--fade-start,0px),#000_calc(100%_-_var(--fade-end,0px)),transparent)] max-[900px]:pb-1 [&::-webkit-scrollbar]:hidden"
     >
@@ -115,11 +129,11 @@ export function CollectionSidebarClient({
       <div
         role="group"
         aria-labelledby="sidebar-collection"
-        className="flex min-w-0 flex-col max-[900px]:flex-row max-[900px]:gap-1.5"
+        className="flex min-w-0 flex-col gap-1 max-[900px]:flex-row max-[900px]:gap-1.5"
       >
         <h2
           id="sidebar-collection"
-          className="px-3 py-[9px] text-[11px] leading-[14px] font-normal text-[#767676] max-[900px]:hidden"
+          className="px-3 pt-2 pb-1 text-[11px] leading-[14px] font-normal text-[#838383] max-[900px]:hidden"
         >
           Collection
         </h2>
@@ -136,7 +150,7 @@ export function CollectionSidebarClient({
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={contentId}
-                className="flex h-8 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-[13px] leading-4 font-medium text-[#ededed] transition-colors duration-150 hover:bg-white/[.04] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#cacaca]/70 motion-reduce:transition-none max-[900px]:hidden"
+                className="flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] px-3 text-left text-[13px] leading-4 font-medium text-[#ededed] transition-colors duration-150 hover:bg-white/[.04] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#cacaca]/70 motion-reduce:transition-none max-[900px]:hidden"
                 onClick={() =>
                   setExpandedGroups((current) => ({
                     ...current,
@@ -163,12 +177,7 @@ export function CollectionSidebarClient({
                     : "invisible grid-rows-[0fr] opacity-0"
                 )}
               >
-                <div
-                  className={cn(
-                    "flex min-h-0 flex-col gap-1 overflow-hidden max-[900px]:flex-row max-[900px]:gap-1.5",
-                    group.id === "components" && "min-[901px]:gap-0"
-                  )}
-                >
+                <div className="flex min-h-0 flex-col gap-0.5 overflow-hidden max-[900px]:flex-row max-[900px]:gap-1.5 min-[901px]:before:block min-[901px]:before:shrink-0 min-[901px]:before:content-['']">
                   {entries.map((entry) => {
                     const active = isActive(entry)
                     return (
@@ -176,21 +185,34 @@ export function CollectionSidebarClient({
                         key={entry.id}
                         href={entry.href}
                         className={cn(
-                          "flex h-10 w-full items-center gap-2 rounded-xl py-0 pr-2 pl-6 text-[13px] leading-[13px] font-medium whitespace-nowrap text-[#ededed] transition-colors duration-150 hover:bg-white/[.04] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#cacaca]/70 motion-reduce:transition-none max-[900px]:h-9 max-[900px]:w-auto max-[900px]:shrink-0 max-[900px]:bg-white/[.07] max-[900px]:px-3.5",
-                          group.id === "components" && "min-[901px]:h-8",
+                          "group/link relative isolate flex h-9 w-full items-center gap-2 rounded-[10px] py-0 pr-3 pl-5 text-[13px] leading-4 font-medium whitespace-nowrap text-[#c2c2c2] transition-colors duration-150 hover:bg-white/5 hover:text-[#f5f5f5] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#cacaca]/70 active:bg-white/8 motion-reduce:transition-none max-[900px]:w-auto max-[900px]:shrink-0 max-[900px]:rounded-full max-[900px]:bg-white/[.07] max-[900px]:px-3.5",
+                          group.id === "components" && "min-[901px]:h-[30px]",
                           active &&
-                            "bg-white/[.08] text-[#f5f5f5] max-[900px]:bg-white/[.16]"
+                            "text-[#f5f5f5] hover:bg-transparent max-[900px]:bg-white/[.16]"
                         )}
                         aria-current={active ? "page" : undefined}
                         title={entry.title}
                       >
+                        {active && (
+                          <motion.span
+                            aria-hidden="true"
+                            layoutId={reducedMotion ? undefined : highlightId}
+                            transition={{
+                              layout: {
+                                duration: 0.22,
+                                ease: [0.22, 1, 0.36, 1],
+                              },
+                            }}
+                            className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-white/[.085] shadow-[inset_0_0_0_1px_rgb(255_255_255/.08)] max-[900px]:hidden"
+                          />
+                        )}
                         {group.id !== "components" && (
                           <CatalogIcon
                             id={entry.preview}
                             className="size-6! rounded-md! max-[900px]:hidden"
                           />
                         )}
-                        <span className="min-w-0 truncate max-[900px]:overflow-visible">
+                        <span className="min-w-0 truncate max-[900px]:overflow-visible min-[901px]:motion-safe:transition-transform min-[901px]:motion-safe:duration-150 min-[901px]:motion-safe:group-hover/link:translate-x-0.5">
                           {entry.title}
                         </span>
                       </Link>
@@ -202,6 +224,6 @@ export function CollectionSidebarClient({
           )
         })}
       </div>
-    </nav>
+    </motion.nav>
   )
 }

@@ -1,12 +1,12 @@
 # Mono icons
 
-The 21 icons come from the supplied [Figma ICONS file](https://www.figma.com/design/m9uOlcLa5mlSEMbMkz2eCq/ICONS).
-They retain the original 24 × 24 viewBox, paths, primitive shapes, transforms,
-masks, clipping, and gray fills. Only the white frame backgrounds and Figma
-canvas backdrop were removed, so the SVG files have transparent backgrounds.
-Downloads and `MonoIcon` remain static. The optional `AnimatedMonoIcon` animates
-all 21 icons using internal SVG layers. No raster image, canvas,
-external asset URL, or custom stylesheet is used.
+The collection contains 41 transparent, 24 × 24 SVG icons. The first 21 preserve the
+paths, transforms, masks, clipping, and fills from the [original Figma frames](https://www.figma.com/design/m9uOlcLa5mlSEMbMkz2eCq/sen-icons?node-id=0-1).
+The next 20 use the same two grays, `#505050` and `#A6A6A6`.
+Each is an editable component on the [Set 02 specimen sheet](https://www.figma.com/design/m9uOlcLa5mlSEMbMkz2eCq/sen-icons?node-id=114-5).
+
+`MonoIcon` and the downloadable SVGs display the resting artwork.
+`AnimatedMonoIcon` adds motion to individually named parts.
 
 ## React usage
 
@@ -101,6 +101,26 @@ and references a unique prefix. The React wrapper does this automatically.
 | Touch       | `70:68`    |
 | Layers      | `70:96`    |
 | Motion path | `70:124`   |
+| Bookmark    | `114:12`  |
+| Tag         | `114:19`  |
+| Clipboard   | `114:27`  |
+| Archive     | `114:34`  |
+| Trash       | `114:42`  |
+| Chat        | `114:52`  |
+| Send        | `114:59`  |
+| Megaphone   | `114:67`  |
+| Headphones  | `114:74`  |
+| Camera      | `114:84`  |
+| Terminal    | `114:96`  |
+| Git branch  | `114:111`  |
+| Database    | `114:119`  |
+| Package     | `114:129`  |
+| Plug        | `114:139`  |
+| Compass     | `114:152`  |
+| Flag        | `114:159`  |
+| Key         | `114:166`  |
+| Lock        | `114:173`  |
+| Wallet      | `114:182`  |
 
 The location pin is labelled **Location** here; its Figma frame was named
 “Coffee / Cup.” All supplied designs are included exactly once.

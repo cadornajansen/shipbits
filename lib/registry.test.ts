@@ -16,9 +16,17 @@ const normalizeTarget = (target: string): string => target
   .replace(/^@lib\//, "/lib/")
   .replace(/^@hooks\//, "/hooks/")
 
+test("the installable Shipbits agent contains the original brand mark", () => {
+  const item = JSON.parse(readFileSync("public/r/shipbits-agent.json", "utf8")) as RegistryItem
+  const mark = item.files.find((file) => file.target === "@lib/shipbits-agent-mark.ts")
+  const png = readFileSync("public/brand/mark-light-512.png")
+  assert.ok(mark?.content.includes(`data:image/png;base64,${png.toString("base64")}`))
+})
+
 test("every published registry item includes its local imports and dependencies", () => {
-  assert.equal(index.items.length, 25)
+  assert.equal(index.items.length, 26)
   assert.ok(index.items.some(({ name }) => name === "graphite"))
+  assert.ok(index.items.every(({ name }) => name !== "bento-cards" && name !== "mono-skeleton-cards"))
   for (const { name } of index.items) {
     const item = JSON.parse(readFileSync(`public/r/${name}.json`, "utf8")) as RegistryItem
     assert.equal(item.name, name)

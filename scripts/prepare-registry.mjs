@@ -11,6 +11,12 @@ const property = (node, key) => node?.properties?.find((item) =>
 )?.initializer
 const packageJson = JSON.parse(read("package.json"))
 const baseRegistry = JSON.parse(read("registry.json"))
+// Registry files are text. Embed the original PNG so an installed agent keeps its badge.
+const agentMark = fs.readFileSync(path.join(root, "public/brand/mark-light-512.png"))
+fs.writeFileSync(
+  path.join(root, "lib/shipbits-agent-mark.ts"),
+  `// Generated from public/brand/mark-light-512.png by scripts/prepare-registry.mjs.\nexport const shipbitsAgentMark = "data:image/png;base64,${agentMark.toString("base64")}"\n`
+)
 const materialFiles = [
   "components/ui/material-surface.tsx",
   ...walkDirectory("lib/materials"),

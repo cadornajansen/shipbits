@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="chat-reply" d="M8.35 9.2c0-2.24 1.78-4.05 4-4.05h5.35a4.5 4.5 0 0 1 4.5 4.5v7.2l.55 2.95c.13.72-.62 1.24-1.25.86l-3.35-2.01h-5.8a4 4 0 0 1-4-4Z" fill="#A6A6A6" />
+  <path data-part="chat-bubble" d="M1.9 7.15A4.5 4.5 0 0 1 6.4 2.65h6.1a4.5 4.5 0 0 1 4.5 4.5v4.3a4.5 4.5 0 0 1-4.5 4.5H8.1l-3.9 3c-.63.48-1.48-.09-1.28-.87l.68-2.86a4.46 4.46 0 0 1-1.7-3.52Z" fill="#505050" />
+  <circle data-part="chat-first-dot" cx="6.15" cy="9.3" r="1.05" fill="#A6A6A6" />
+  <circle data-part="chat-second-dot" cx="9.45" cy="9.3" r="1.05" fill="#A6A6A6" />
+  <circle data-part="chat-third-dot" cx="12.75" cy="9.3" r="1.05" fill="#A6A6A6" />
+</svg>

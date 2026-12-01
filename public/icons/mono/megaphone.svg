@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="megaphone-grip" d="m6.1 12.7 3.5-.65 1.6 6.2c.24.91-.3 1.85-1.2 2.11l-.55.16c-.92.27-1.89-.29-2.1-1.22Z" fill="#A6A6A6" />
+  <path data-part="megaphone-horn" d="M4.75 8.45h2.7c3.35 0 6.18-1.85 9.02-4.18.67-.55 1.68-.06 1.68.81v12.38c0 .87-.99 1.36-1.67.82-2.8-2.23-5.7-3.91-9.03-3.91h-2.7a2.5 2.5 0 0 1-2.5-2.5v-.92a2.5 2.5 0 0 1 2.5-2.5Z" fill="#505050" />
+  <rect data-part="megaphone-rim" x="16.5" y="3.4" width="2.45" height="15.8" rx="1.225" fill="#A6A6A6" />
+  <path data-part="megaphone-echo" d="M21 9.05q1.35 2.2 0 4.4" fill="none" stroke="#A6A6A6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

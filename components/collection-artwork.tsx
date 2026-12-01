@@ -16,6 +16,7 @@ import dynamic from "next/dynamic"
 import type { ReactElement } from "react"
 import type { CollectionId } from "@/lib/collection-additions"
 import { AgentCompanion } from "@/components/ui/agent-companion"
+import { ShipbitsAgent } from "@/components/ui/shipbits-agent"
 
 const GraphiteArtwork = dynamic(() =>
   import("@/components/graphite/artwork").then(
@@ -38,6 +39,8 @@ export function CollectionArtwork({ id }: { id: CollectionId }): ReactElement {
           />
         </div>
       )
+    case "shipbits-agent":
+      return <ShipbitsAgent size={112} animated={false} decorative />
     case "activity-capsule":
       return (
         <div

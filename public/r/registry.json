@@ -644,6 +644,42 @@
       ]
     },
     {
+      "name": "shipbits-agent",
+      "type": "registry:ui",
+      "title": "shipbits-agent",
+      "description": "Editable Shipbits shipbits-agent source and its local imports.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shipbits-agent-face.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/shipbits-agent-face.tsx"
+        },
+        {
+          "path": "components/ui/shipbits-agent.tsx",
+          "type": "registry:ui",
+          "target": "@components/ui/shipbits-agent.tsx"
+        },
+        {
+          "path": "lib/collection-media.ts",
+          "type": "registry:lib",
+          "target": "@lib/collection-media.ts"
+        },
+        {
+          "path": "lib/shipbits-agent-mark.ts",
+          "type": "registry:lib",
+          "target": "@lib/shipbits-agent-mark.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/shipbits/LICENSE"
+        }
+      ]
+    },
+    {
       "name": "activity-capsule",
       "type": "registry:ui",
       "title": "activity-capsule",

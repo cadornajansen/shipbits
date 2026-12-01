@@ -96,6 +96,11 @@ export function ComponentShowcase({
     : `/r/${entry.id}.json`
   const setup = `pnpm dlx shadcn@latest add ${origin || "https://shipbits.dev"}${registryPath}`
   const prompt = `Add Shipbits' ${entry.title} to my React project.\n\nReference: ${origin || "https://shipbits.dev"}${entry.href}\n${entry.description}\n\n${installation.requirements}\n\n${setup}\n\nUsage:\n${installation.usage}\n\nPreserve keyboard accessibility and reduced-motion support. Use the registry's actual component exports.`
+  const panelMotion = {
+    initial: reduceMotion ? false : { opacity: 0.55, y: 4 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduceMotion ? 0 : 0.18, ease: "easeOut" as const },
+  }
 
   function navigateTabs(event: KeyboardEvent<HTMLDivElement>): void {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
@@ -116,14 +121,19 @@ export function ComponentShowcase({
 
   return (
     <>
-      <div className="mt-6 mb-[18px] flex flex-wrap items-center justify-between gap-4 max-sm:items-start">
+      <div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
         <div
           ref={tabs}
           role="tablist"
           aria-label="View"
-          className="inline-flex h-9 items-center gap-[3px] rounded-[48px] p-[3px] [&_button]:h-[30px] [&_button]:rounded-[36px] [&_button]:px-3 [&_button]:text-[13px] [&_button]:font-medium [&_button]:text-[#969696] [&_button]:transition-colors [&_button]:duration-250 [&_button]:ease-[cubic-bezier(.22,1,.36,1)] [&_button]:focus-visible:outline-2 [&_button]:focus-visible:-outline-offset-2 [&_button]:focus-visible:outline-[#ededed] [&_button]:motion-reduce:transition-none [&_button[aria-selected=true]]:bg-[#303030] [&_button[aria-selected=true]]:text-[#ededed]"
+          data-active-view={view}
+          className="group/view relative isolate inline-grid grid-cols-2 rounded-full bg-[#1b1b1b] p-0.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/.06)]"
           onKeyDown={navigateTabs}
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-[#303030] shadow-[inset_0_1px_rgb(255_255_255/.1),0_1px_3px_#0005] group-data-[active-view=install]/view:translate-x-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.22,1,.36,1)]"
+          />
           {(["preview", "install"] as const).map((tab) => (
             <button
               key={tab}
@@ -134,14 +144,15 @@ export function ComponentShowcase({
               aria-selected={view === tab}
               aria-controls={`${entry.id}-${tab}`}
               tabIndex={view === tab ? 0 : -1}
+              className="relative h-8 cursor-pointer rounded-full px-3 text-[13px] font-medium text-[#acacac] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ededed] aria-selected:text-white motion-safe:transition-colors motion-safe:duration-150"
               onClick={() => setView(tab)}
             >
               {tab === "preview" ? "Preview" : "Install"}
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
-          <span className="mr-3 text-[13px] font-medium max-sm:mb-1 max-sm:w-full">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <span className="mr-1 text-xs font-medium text-[#a6a6a6]">
             {entry.id === "mono-icons" ? "SVG" : "React"}
           </span>
           {entry.studio && (
@@ -156,24 +167,14 @@ export function ComponentShowcase({
           <CopyButton key={entry.id} text={prompt} label="Copy prompt" />
         </div>
       </div>
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence initial={false}>
         {view === "preview" ? (
           <motion.div
             key="preview"
             role="tabpanel"
             id={`${entry.id}-preview`}
             aria-labelledby={`${entry.id}-tab-preview`}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{
-              opacity: 0,
-              y: reduceMotion ? 0 : -4,
-              transition: { duration: reduceMotion ? 0 : 0.12 },
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.18,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            {...panelMotion}
           >
             {isCollectionId(entry.id) ? (
               <CollectionExample id={entry.id} />
@@ -209,17 +210,7 @@ export function ComponentShowcase({
             role="tabpanel"
             id={`${entry.id}-install`}
             aria-labelledby={`${entry.id}-tab-install`}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{
-              opacity: 0,
-              y: reduceMotion ? 0 : -4,
-              transition: { duration: reduceMotion ? 0 : 0.12 },
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.18,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            {...panelMotion}
             className="rounded-[20px] bg-[#171717] p-5 text-sm leading-[22px] max-sm:p-4 [&_a]:text-[#ededed] [&_a]:underline [&_a]:underline-offset-[3px] [&_h2]:mb-2 [&_h2]:text-[13px] [&_h2]:leading-[18px] [&_h2]:font-medium [&_p]:mt-2 [&_p]:mb-3 [&_p]:text-[13px] [&_p]:leading-[21px] [&_p]:text-[#cacaca]/70 [&_section+section]:mt-4 [&[hidden]]:hidden"
           >
             <section>
@@ -253,7 +244,8 @@ export function ComponentShowcase({
                 <h2>Optional React animation</h2>
                 <p>
                   MonoIcon and the SVG downloads stay static. The registry also
-                  installs AnimatedMonoIcon and Motion for all {monoIcons.length}
+                  installs AnimatedMonoIcon and Motion for all{" "}
+                  {monoIcons.length}
                   icons.
                 </p>
                 <CodeSample

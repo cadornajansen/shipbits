@@ -40,17 +40,17 @@ export function MorphingActionMenuExample() {
   const [archived, setArchived] = useState(false)
   const [message, setMessage] = useState("")
   return (
-    <div className="flex w-full max-w-sm flex-col items-center gap-5">
-      <div className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
-          <FileText aria-hidden className="size-5 text-muted-foreground" />
+    <div className="flex w-full max-w-[320px] flex-col items-center gap-3">
+      <div className="flex w-full items-center gap-3 rounded-2xl border border-white/8 bg-linear-to-b from-[#242424] to-[#1d1d1d] p-3 shadow-[inset_0_1px_rgb(255_255_255/.035),0_8px_24px_#0003]">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-white/7 bg-[#171717]">
+          <FileText aria-hidden className="size-4 text-[#b6b6b6]" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-sm font-medium">
+          <p className="flex items-center gap-2 text-sm leading-5 font-medium">
             Design brief{" "}
             {pinned && <Pin aria-label="Pinned" className="size-3" />}
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-xs leading-4 text-muted-foreground">
             {archived
               ? "In your archive"
               : copies
@@ -104,7 +104,10 @@ export function MorphingActionMenuExample() {
           ]}
         />
       )}
-      <p role="status" className="h-4 text-xs text-muted-foreground">
+      <p
+        role="status"
+        className="min-h-4 text-center text-xs leading-4 text-muted-foreground"
+      >
         {message}
       </p>
     </div>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="archive-box" d="M3.65 7.65h16.7l-.95 10.9a2.45 2.45 0 0 1-2.44 2.23H7.04a2.45 2.45 0 0 1-2.44-2.23Z" fill="#505050" />
+  <rect data-part="archive-lid" x="2" y="3.8" width="20" height="5.25" rx="1.75" fill="#A6A6A6" />
+  <rect data-part="archive-pull" x="8.6" y="11.8" width="6.8" height="2.05" rx="1.025" fill="#A6A6A6" />
+</svg>

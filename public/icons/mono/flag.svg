@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path data-part="flag-fly" d="M12.5 6.6c2.8.7 5.15 1.2 7.85-.05.65-.3 1.23.37.86.96l-1.95 3.1 2.02 2.78c.32.45.06 1.08-.48 1.2-3.13.7-5.84-.03-8.3-.78Z" fill="#A6A6A6" />
+  <path data-part="flag-cloth" d="M5.7 4.6c3.64-2.23 6.75-2.25 9.87-.82.54.25.88.79.88 1.39v7.08c0 .64-.69 1.02-1.25.74-3.09-1.55-5.93-1.32-9.5.72Z" fill="#505050" />
+  <rect data-part="flag-pole" x="3.8" y="2.6" width="2.45" height="18.8" rx="1.225" fill="#A6A6A6" />
+</svg>

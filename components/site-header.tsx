@@ -8,8 +8,10 @@ import { SiteBrand } from "@/components/site-brand"
 import { cn } from "@/lib/utils"
 import { site } from "@/lib/site"
 
+const collectionHref = "/introduction"
+
 const navigation = [
-  { title: "Collection", href: "/#experiments" },
+  { title: "Collection", href: collectionHref },
   { title: "How to use", href: "/how-to-use" },
   { title: "Skill", href: "/skill" },
   { title: "Studio", href: "/studio" },
@@ -64,9 +66,11 @@ export function SiteHeader({
   }, [mobileOpen])
 
   function active(href: string): boolean {
-    return href === "/#experiments"
-      ? componentPaths.includes(pathname)
-      : pathname === href || pathname.startsWith(href + "/")
+    return (
+      pathname === href ||
+      pathname.startsWith(href + "/") ||
+      (href === collectionHref && componentPaths.includes(pathname))
+    )
   }
 
   return (

@@ -17,9 +17,13 @@ import {
 } from "lucide-react"
 import type { ReactElement } from "react"
 import type { CollectionId } from "@/lib/collection-additions"
+import { ShipbitsAgent } from "@/components/ui/shipbits-agent"
 import Image from "next/image"
 
-const glyphs: Record<Exclude<CollectionId, "agent-companions">, LucideIcon> = {
+const glyphs: Record<
+  Exclude<CollectionId, "agent-companions" | "shipbits-agent">,
+  LucideIcon
+> = {
   "activity-capsule": Layers,
   "morphing-action-menu": MoreHorizontal,
   "image-generation-reveal": ImageIcon,
@@ -37,6 +41,9 @@ const glyphs: Record<Exclude<CollectionId, "agent-companions">, LucideIcon> = {
   graphite: LayoutGrid,
 }
 export function CollectionGlyph({ id }: { id: CollectionId }): ReactElement {
+  if (id === "shipbits-agent") {
+    return <ShipbitsAgent animated={false} decorative className="size-[62%]" />
+  }
   if (id === "agent-companions") {
     return (
       <Image

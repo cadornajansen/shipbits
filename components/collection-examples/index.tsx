@@ -15,6 +15,9 @@ const ActivityCapsuleExample = dynamic(() =>
 const AgentCompanionsExample = dynamic(() =>
   import("./agent-media").then((module) => module.AgentCompanionsExample)
 )
+const ShipbitsAgentExample = dynamic(() =>
+  import("./agent-media").then((module) => module.ShipbitsAgentExample)
+)
 const VoiceCapsuleExample = dynamic(() =>
   import("./agent-media").then((module) => module.VoiceCapsuleExample)
 )
@@ -57,6 +60,7 @@ const HoldToConfirmExample = dynamic(() =>
 
 const examples: Record<CollectionId, ComponentType> = {
   "agent-companions": AgentCompanionsExample,
+  "shipbits-agent": ShipbitsAgentExample,
   "activity-capsule": ActivityCapsuleExample,
   "morphing-action-menu": MorphingActionMenuExample,
   "image-generation-reveal": ImageGenerationRevealExample,
@@ -80,9 +84,13 @@ export function CollectionExample({ id }: { id: CollectionId }): ReactElement {
     <div
       data-collection-example={id}
       className={
-        id === "agent-companions" || id === "graphite"
+        id === "agent-companions" ||
+        id === "shipbits-agent" ||
+        id === "graphite"
           ? "min-w-0 text-foreground"
-          : "flex min-h-[440px] min-w-0 items-center justify-center rounded-[20px] bg-[#171717] px-4 py-10 text-foreground sm:px-8"
+          : id === "morphing-action-menu"
+            ? "flex min-h-[380px] min-w-0 items-center justify-center rounded-[20px] bg-[#171717] px-4 py-8 text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255/.05)] sm:px-8"
+            : "flex min-h-[440px] min-w-0 items-center justify-center rounded-[20px] bg-[#171717] px-4 py-10 text-foreground sm:px-8"
       }
     >
       <Example />

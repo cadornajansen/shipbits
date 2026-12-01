@@ -92,10 +92,14 @@ test("source-copy instructions include existing files and their local imports", 
 })
 
 test("every new catalog destination is unique, complete, and routable", () => {
-  assert.equal(entries.length, 16)
+  assert.equal(entries.length, 17)
   assert.deepEqual(
     entries.filter(({ group }) => group === "bento-cards").map(({ id }) => id),
     ["graphite"]
+  )
+  assert.equal(
+    entries.find((entry) => entry.id === "shipbits-agent")?.group,
+    "ai-agents"
   )
   assert.deepEqual(
     new Set(entries.map((entry) => entry.id)),
@@ -106,7 +110,9 @@ test("every new catalog destination is unique, complete, and routable", () => {
     assert.equal(entry.href, `/components/${entry.id}`)
     assert.equal(entry.preview, entry.id)
     assert.ok(
-      ["effects", "ai-agents", "components", "bento-cards"].includes(entry.group)
+      ["effects", "ai-agents", "components", "bento-cards"].includes(
+        entry.group
+      )
     )
     assert.ok(entry.description && entry.summary && entry.installation.usage)
   }

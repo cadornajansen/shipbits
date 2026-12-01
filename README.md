@@ -16,7 +16,7 @@
 ## Inside the collection
 
 - **Materials:** glass, liquid metal, holographic foil, titanium, and distressed textures, with browser-based Studio editors.
-- **AI artifacts:** thinking orbs, four animated agents, voice interactions, and a complete chat interface.
+- **AI artifacts:** the Shipbits agent mascot, thinking orbs, four animated companions, voice interactions, and a complete chat interface.
 - **Everyday interfaces:** a precision dial, command palette, activity capsule, and more working interactions.
 - **Mono icons:** layered SVGs with optional React animations and framework-independent downloads.
 

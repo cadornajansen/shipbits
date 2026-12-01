@@ -2,6 +2,7 @@ import type { CatalogEntry } from "./catalog"
 
 export const collectionIds = [
   "agent-companions",
+  "shipbits-agent",
   "activity-capsule",
   "morphing-action-menu",
   "image-generation-reveal",
@@ -51,6 +52,33 @@ export function Example() {
   return <div data-agent-trigger tabIndex={0} aria-label="Lavender bot preview">
     <AgentCompanion shape="lavender-bot" state="working" size={112} label="Lavender bot is researching" />
   </div>
+}`,
+    },
+  },
+  {
+    id: "shipbits-agent",
+    group: "ai-agents",
+    title: "Shipbits agent",
+    summary: "A silver mascot with pixel eyes",
+    description:
+      "A silver desktop mascot with a glass display and nine pixel expressions, from a focused stare to a steaming coffee break.",
+    href: "/components/shipbits-agent",
+    preview: "shipbits-agent",
+    installation: {
+      kind: "source",
+      files: [
+        "components/ui/shipbits-agent.tsx",
+        "components/ui/shipbits-agent-face.tsx",
+        "lib/collection-media.ts",
+        "lib/shipbits-agent-mark.ts",
+      ],
+      command: "pnpm add motion",
+      requirements:
+        "React 19 and Motion. Set state to ready, working, happy, delighted, coffee, sleepy, angry, sad, teary, or standby. Size sets the device width in pixels. Motion stops offscreen and respects reduced motion. The Shipbits mark is bundled.",
+      usage: `import { ShipbitsAgent } from "@/components/ui/shipbits-agent"
+
+export function Example() {
+  return <ShipbitsAgent state="coffee" size={208} />
 }`,
     },
   },

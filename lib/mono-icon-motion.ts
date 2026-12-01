@@ -107,6 +107,13 @@ function cycle(
   return (progress) => draw(progress >= 1 ? 0 : clamp(progress))
 }
 
+function gesture(
+  duration: number,
+  draw: (amount: number) => IconPose
+): IconAnimation {
+  return { duration, pose: cycle((t) => draw(pulse(t, 0.04, 0.4, 0.53, 0.96))) }
+}
+
 function workPose(t: number): IconPose {
   const lift = pulse(t, 0.05, 0.24, 0.48, 0.8)
   const left = pulse(t, 0.16, 0.34, 0.4, 0.7)
@@ -500,6 +507,117 @@ export const iconAnimations: Record<AnimatedMonoIconName, IconAnimation> = {
   touch: { duration: 0.95, pose: cycle(touchPose) },
   layers: { duration: 1.25, pose: cycle(layersPose) },
   "motion-path": { duration: 1.4, pose: cycle(motionPathPose) },
+  bookmark: gesture(0.8, (amount) => ({
+    "bookmark-ribbon": { transform: scaleAt(13.25, 3, 1, 1 + 0.06 * amount) },
+    "bookmark-stitch": { transform: move(0, 0.22 * amount) },
+  })),
+  tag: gesture(0.9, (amount) => ({
+    "tag-ticket": { transform: turn(-8 * amount, 7.25, 7.25) },
+    "tag-stripe": { transform: turn(-8 * amount, 7.25, 7.25) },
+  })),
+  clipboard: gesture(0.85, (amount) => ({
+    "clipboard-clip": { transform: move(0, -0.7 * amount) },
+    "clipboard-short-line": {
+      transform: scaleAt(7.8, 15.95, 1 + 0.27 * amount, 1),
+    },
+  })),
+  archive: gesture(0.9, (amount) => ({
+    "archive-lid": {
+      transform: `${move(0, -amount)} ${turn(-3.5 * amount, 4.2, 8.7)}`,
+    },
+    "archive-pull": { transform: move(0, 0.65 * amount) },
+  })),
+  trash: gesture(0.85, (amount) => ({
+    "trash-handle": { transform: turn(-10 * amount, 4.5, 7.3) },
+    "trash-lid": { transform: turn(-10 * amount, 4.5, 7.3) },
+  })),
+  chat: {
+    duration: 1.05,
+    pose: cycle((t) => ({
+      "chat-first-dot": {
+        transform: move(0, -1.25 * pulse(t, 0.04, 0.2, 0.24, 0.42)),
+      },
+      "chat-second-dot": {
+        transform: move(0, -1.25 * pulse(t, 0.25, 0.41, 0.45, 0.63)),
+      },
+      "chat-third-dot": {
+        transform: move(0, -1.25 * pulse(t, 0.46, 0.62, 0.66, 0.84)),
+      },
+    })),
+  },
+  send: gesture(0.85, (amount) => ({
+    "send-underside": { transform: turn(-3 * amount, 18.92, 5.56) },
+    "send-lower-wing": { transform: turn(4 * amount, 20.22, 4.51) },
+  })),
+  megaphone: gesture(0.9, (amount) => ({
+    "megaphone-rim": { transform: scaleAt(17.73, 11.3, 1, 1 + 0.06 * amount) },
+    "megaphone-echo": {
+      transform: move(0.75 * amount),
+      opacity: 1 - 0.4 * amount,
+    },
+  })),
+  headphones: gesture(0.85, (amount) => ({
+    "headphones-left-cup": { transform: move(0.85 * amount, -0.35 * amount) },
+    "headphones-right-cup": { transform: move(-0.85 * amount, -0.35 * amount) },
+  })),
+  camera: gesture(0.8, (amount) => ({
+    "camera-top-plate": { transform: move(0, 0.7 * amount) },
+    "camera-lens": {
+      transform: scaleAt(11.6, 13.8, 1 - 0.17 * amount, 1 - 0.17 * amount),
+    },
+  })),
+  terminal: gesture(0.95, (amount) => ({
+    "terminal-prompt": { transform: move(0.85 * amount) },
+    "terminal-cursor": { opacity: 1 - 0.9 * amount },
+  })),
+  "git-branch": {
+    duration: 1,
+    pose: cycle((t) => {
+      const base = 1 + 0.17 * pulse(t, 0.02, 0.24, 0.29, 0.53)
+      const tip = 1 + 0.21 * pulse(t, 0.4, 0.62, 0.67, 0.94)
+      return {
+        "git-branch-base-node": { transform: scaleAt(6.5, 18.6, base, base) },
+        "git-branch-tip-node": { transform: scaleAt(17.5, 6.1, tip, tip) },
+      }
+    }),
+  },
+  database: gesture(0.95, (amount) => ({
+    "database-platter": { transform: move(0, -0.95 * amount) },
+    "database-band": { transform: move(0, -0.6 * amount) },
+    "database-lower-band": { transform: move(0, -0.3 * amount) },
+  })),
+  package: gesture(0.95, (amount) => ({
+    "package-top": { transform: turn(-3.5 * amount, 3.4, 7.2) },
+    "package-tape": { transform: turn(-3.5 * amount, 3.4, 7.2) },
+  })),
+  plug: gesture(0.8, (amount) => ({
+    "plug-pins": { transform: move(0, -0.85 * amount) },
+    "plug-collar": { transform: move(0, 0.5 * amount) },
+  })),
+  compass: gesture(1.05, (amount) => ({
+    "compass-needle": { transform: turn(-26 * amount, 12, 12) },
+    "compass-ticks": { opacity: 1 - 0.35 * amount },
+  })),
+  flag: gesture(0.9, (amount) => ({
+    "flag-cloth": {
+      transform: scaleAt(5.7, 4.6, 1 + 0.05 * amount, 1 - 0.07 * amount),
+    },
+    "flag-fly": { transform: turn(-6 * amount, 13, 8) },
+  })),
+  key: gesture(0.85, (amount) => ({
+    "key-blade": { transform: move(-0.9 * amount, 0.9 * amount) },
+    "key-bow": { transform: turn(4 * amount, 17.2, 6.65) },
+  })),
+  lock: gesture(0.9, (amount) => ({
+    "lock-shackle": {
+      transform: `${move(0, -1.15 * amount)} ${turn(-4 * amount, 7.15, 10.5)}`,
+    },
+    "lock-keyhole": { transform: turn(15 * amount, 12, 14.1) },
+  })),
+  wallet: gesture(0.85, (amount) => ({
+    "wallet-card": { transform: move(0, -amount) },
+    "wallet-clasp": { transform: move(0.75 * amount) },
+  })),
 }
 
 export function createIconPainter(
