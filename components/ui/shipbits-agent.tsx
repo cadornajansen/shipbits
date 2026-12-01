@@ -1,11 +1,17 @@
 "use client"
 
-import { useId, useRef, type ReactElement, type RefObject } from "react"
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ReactElement,
+  type RefObject,
+} from "react"
 import {
   ShipbitsAgentFace,
   type ShipbitsAgentState,
 } from "@/components/ui/shipbits-agent-face"
-import { useVisibleMediaMotion } from "@/lib/collection-media"
+import { clampMediaValue, useVisibleMediaMotion } from "@/lib/collection-media"
 import { shipbitsAgentMark } from "@/lib/shipbits-agent-mark"
 
 export type { ShipbitsAgentState } from "@/components/ui/shipbits-agent-face"
@@ -25,8 +31,40 @@ function LiveFace({
   state: ShipbitsAgentState
   screen: RefObject<SVGSVGElement | null>
 }): ReactElement {
+  const eyes = useRef<SVGGElement>(null)
   const moving = useVisibleMediaMotion(screen)
-  return <ShipbitsAgentFace state={state} moving={moving} />
+
+  useEffect(() => {
+    const device = screen.current
+    const eyeGroup = eyes.current
+    if (!moving || !device || !eyeGroup) return
+
+    const resetGaze = (): void => eyeGroup.removeAttribute("transform")
+    const trackPointer = (event: PointerEvent): void => {
+      if (event.pointerType === "touch") return
+      const { left, top, width, height } = device.getBoundingClientRect()
+      const size = Math.min(width, height)
+      if (size === 0) return
+
+      const centerX = left + width / 2
+      const centerY = top + height / 2 - size / 6
+      const x = clampMediaValue(((event.clientX - centerX) / size) * 7, -3.5, 3.5)
+      const y = clampMediaValue(((event.clientY - centerY) / size) * 4, -2, 2)
+      eyeGroup.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`)
+    }
+
+    window.addEventListener("pointermove", trackPointer, { passive: true })
+    window.addEventListener("blur", resetGaze)
+    document.documentElement.addEventListener("pointerleave", resetGaze)
+    return () => {
+      window.removeEventListener("pointermove", trackPointer)
+      window.removeEventListener("blur", resetGaze)
+      document.documentElement.removeEventListener("pointerleave", resetGaze)
+      resetGaze()
+    }
+  }, [moving, screen, state])
+
+  return <ShipbitsAgentFace state={state} moving={moving} eyesRef={eyes} />
 }
 
 export function ShipbitsAgent({

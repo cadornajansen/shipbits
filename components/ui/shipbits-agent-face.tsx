@@ -1,4 +1,4 @@
-import type { ReactElement } from "react"
+import type { ReactElement, Ref } from "react"
 
 export const shipbitsAgentStates = [
   "ready",
@@ -55,9 +55,11 @@ const faces: Record<
 export function ShipbitsAgentFace({
   state,
   moving = false,
+  eyesRef,
 }: {
   state: ShipbitsAgentState
   moving?: boolean
+  eyesRef?: Ref<SVGGElement>
 }): ReactElement | null {
   if (state === "standby") return null
   if (state === "coffee") {
@@ -93,33 +95,39 @@ export function ShipbitsAgentFace({
   return (
     <g>
       {details && <path d={details} />}
-      <g>
-        {moving && state === "working" && (
-          <animateTransform
-            attributeName="transform"
-            type="translate"
-            values="0 0;1 0;0 0;-1 0;0 0"
-            dur="2.8s"
-            calcMode="discrete"
-            repeatCount="indefinite"
-          />
-        )}
-        {moving &&
-          state !== "working" &&
-          state !== "sleepy" &&
-          state !== "delighted" && (
+      <g
+        ref={eyesRef}
+        className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out"
+      >
+        {/* The inner group keeps blink and glance transforms separate from cursor tracking. */}
+        <g>
+          {moving && state === "working" && (
             <animateTransform
               attributeName="transform"
-              type="scale"
-              values="1 1;1 .55;1 .14;1 .55;1 1;1 1"
-              keyTimes="0;.92;.935;.955;.97;1"
-              dur="4.6s"
+              type="translate"
+              values="0 0;1 0;0 0;-1 0;0 0"
+              dur="2.8s"
               calcMode="discrete"
               repeatCount="indefinite"
             />
           )}
-        <path d={eye} transform="translate(-8.5 0)" />
-        <path d={eye} transform="translate(8.5 0) scale(-1 1)" />
+          {moving &&
+            state !== "working" &&
+            state !== "sleepy" &&
+            state !== "delighted" && (
+              <animateTransform
+                attributeName="transform"
+                type="scale"
+                values="1 1;1 .55;1 .14;1 .55;1 1;1 1"
+                keyTimes="0;.92;.935;.955;.97;1"
+                dur="4.6s"
+                calcMode="discrete"
+                repeatCount="indefinite"
+              />
+            )}
+          <path d={eye} transform="translate(-8.5 0)" />
+          <path d={eye} transform="translate(8.5 0) scale(-1 1)" />
+        </g>
       </g>
     </g>
   )

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactElement } from "react"
 import { ArrowRight } from "lucide-react"
@@ -6,6 +7,7 @@ import { HeroTextReveal } from "@/components/hero-text-reveal"
 import { DeferredFeaturedPreview } from "@/components/deferred-featured-preview"
 import { CatalogIcon } from "@/components/catalog-icon"
 import { SiteFAQ } from "@/components/site-faq"
+import { ShipbitsAgent } from "@/components/ui/shipbits-agent"
 import { catalog, type CatalogId } from "@/lib/catalog"
 import {
   homeTitle,
@@ -23,18 +25,21 @@ export const metadata = pageMetadata({
 })
 
 const featuredIds = [
-  "glass",
+  "graphite",
   "metal",
   "thinking-orbs",
   "agent-companions",
   "mono-icons",
-  "precision-dial",
+  "shipbits-agent",
   "command-palette",
 ] as const satisfies readonly CatalogId[]
 
 const featuredEntries = featuredIds
   .map((id) => catalog.find((entry) => entry.id === id))
   .filter((entry) => entry !== undefined)
+  .map((entry) =>
+    entry.id === "graphite" ? { ...entry, title: "Bento cards" } : entry
+  )
 
 const steps = [
   {
@@ -133,7 +138,20 @@ export default function Page(): ReactElement {
               className="absolute top-3 right-3 left-3 flex h-[254px] items-center justify-center overflow-hidden rounded-[14px] bg-[#131313] shadow-[inset_0_0_0_1px_rgb(255_255_255/.02),inset_0_0_0_1px_rgb(191_192_203/.1)] max-[740px]:h-[200px]"
               aria-hidden="true"
             >
-              <DeferredFeaturedPreview id={entry.preview} />
+              {entry.id === "graphite" ? (
+                <Image
+                  src="/previews/graphite.webp"
+                  alt=""
+                  width={736}
+                  height={352}
+                  unoptimized
+                  className="h-auto w-[86%] max-w-[368px]"
+                />
+              ) : entry.id === "shipbits-agent" ? (
+                <ShipbitsAgent decorative className="size-[136px] sm:size-40" />
+              ) : (
+                <DeferredFeaturedPreview id={entry.preview} />
+              )}
             </div>
             <div className="absolute right-4 bottom-4 left-4 flex min-w-0 items-center gap-3 [&_h2]:text-sm [&_h2]:leading-[15px] [&_h2]:font-medium [&_h2]:text-[#ededed] [&_p]:mt-[9px] [&_p]:truncate [&_p]:text-sm [&_p]:leading-[15px] [&_p]:text-[#767676] [&>div]:min-w-0">
               <CatalogIcon id={entry.preview} />
