@@ -1,10 +1,12 @@
+export const publicSiteOrigin = "https://shipbits.dev"
+
 export const site = {
   name: "Shipbits",
   owner: "Jansen Cadorna",
   repository: "https://github.com/cadornajansen/shipbits",
   issues: "https://github.com/cadornajansen/shipbits/issues",
   profile: "https://github.com/cadornajansen",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://shipbits.dev").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || publicSiteOrigin).replace(
     /\/$/,
     ""
   ),

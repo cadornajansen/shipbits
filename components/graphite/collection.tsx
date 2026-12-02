@@ -56,7 +56,11 @@ const sorts = [
 
 type Sort = (typeof sorts)[number]["id"]
 
-export function GraphiteCollection(): ReactElement {
+export function GraphiteCollection({
+  onUseCardAction,
+}: {
+  onUseCardAction?: (card: GraphiteGalleryCard, trigger: HTMLButtonElement) => void
+} = {}): ReactElement {
   const [topic, setTopic] = useState<TopicSlug | "all">("all")
   const [query, setQuery] = useState("")
   const [sort, setSort] = useState<Sort>("curated")
@@ -204,6 +208,19 @@ export function GraphiteCollection(): ReactElement {
                       card={card}
                       composition={wide ? "panorama" : "object"}
                     />
+                  )}
+                  {onUseCardAction && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      aria-label={`Use card: ${card.name}`}
+                      aria-haspopup="dialog"
+                      onClick={(event) => onUseCardAction(card, event.currentTarget)}
+                      className="absolute top-2 right-11 z-10 h-8 cursor-pointer rounded-full border-white/10 bg-[#252525] px-3 text-xs text-foreground group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 focus-visible:opacity-100 motion-safe:transition-opacity pointer-coarse:right-14 pointer-coarse:min-h-11 pointer-fine:opacity-0"
+                    >
+                      Use card
+                    </Button>
                   )}
                   <Button
                     type="button"

@@ -79,13 +79,13 @@ export function GraphiteCardContent({
       >
         <h2
           className={cn(
-            "text-xs/4 font-medium tracking-tight text-foreground",
+            "text-xs/4 font-medium tracking-tight text-neutral-50",
             composition === "panorama" && "@md/tile:text-sm/[18px]"
           )}
         >
           {card.name}
         </h2>
-        <p className="mt-1 max-w-[44ch] text-[11px]/4 text-muted-foreground">
+        <p className="mt-1 max-w-[44ch] text-[11px]/4 text-neutral-400">
           {card.description}
         </p>
       </div>

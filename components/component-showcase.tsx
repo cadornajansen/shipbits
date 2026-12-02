@@ -5,7 +5,6 @@ import dynamic from "next/dynamic"
 import {
   useRef,
   useState,
-  useSyncExternalStore,
   type ReactElement,
   type KeyboardEvent,
 } from "react"
@@ -16,7 +15,7 @@ import { GlassLink } from "@/components/ui/glass-link"
 import { isCollectionId } from "@/lib/collection-additions"
 import type { CatalogEntry } from "@/lib/catalog"
 import { monoIcons } from "@/lib/mono-icons"
-import { site } from "@/lib/site"
+import { publicSiteOrigin, site } from "@/lib/site"
 
 const GlassFolderExamples = dynamic(
   () =>
@@ -58,8 +57,6 @@ const ComponentArtwork = dynamic(
   { loading: () => <div className="min-h-[370px]" /> }
 )
 
-const subscribeOrigin = (): (() => void) => () => {}
-
 function CodeSample({
   text,
   label,
@@ -85,17 +82,12 @@ export function ComponentShowcase({
   const [view, setView] = useState<"preview" | "install">("preview")
   const reduceMotion = useReducedMotion()
   const tabs = useRef<HTMLDivElement>(null)
-  const origin = useSyncExternalStore(
-    subscribeOrigin,
-    () => window.location.origin,
-    () => ""
-  )
   const installation = entry.installation
   const registryPath = installation.kind === "registry"
     ? installation.path
     : `/r/${entry.id}.json`
-  const setup = `pnpm dlx shadcn@latest add ${origin || "https://shipbits.dev"}${registryPath}`
-  const prompt = `Add Shipbits' ${entry.title} to my React project.\n\nReference: ${origin || "https://shipbits.dev"}${entry.href}\n${entry.description}\n\n${installation.requirements}\n\n${setup}\n\nUsage:\n${installation.usage}\n\nPreserve keyboard accessibility and reduced-motion support. Use the registry's actual component exports.`
+  const setup = `pnpm dlx shadcn@latest add ${publicSiteOrigin}${registryPath}`
+  const prompt = `Add Shipbits' ${entry.title} to my React project.\n\nReference: ${publicSiteOrigin}${entry.href}\n${entry.description}\n\n${installation.requirements}\n\n${setup}\n\nUsage:\n${installation.usage}\n\nPreserve keyboard accessibility and reduced-motion support. Use the registry's actual component exports.`
   const panelMotion = {
     initial: reduceMotion ? false : { opacity: 0.55, y: 4 },
     animate: { opacity: 1, y: 0 },

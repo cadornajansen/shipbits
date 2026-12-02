@@ -1349,6 +1349,1757 @@
           "target": "@components/shipbits/LICENSE"
         }
       ]
+    },
+    {
+      "name": "graphite-dependency-map",
+      "type": "registry:component",
+      "title": "Dependency map",
+      "description": "The animated Dependency map card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/dependency-map.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/dependency-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-build-artifact",
+      "type": "registry:component",
+      "title": "Build artifact",
+      "description": "The animated Build artifact card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/build-artifact.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/build-artifact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-access-check",
+      "type": "registry:component",
+      "title": "Access check",
+      "description": "The animated Access check card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/access-check.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/access-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-branch-history",
+      "type": "registry:component",
+      "title": "Branch history",
+      "description": "The animated Branch history card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/branch-history.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/branch-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-runtime-signal",
+      "type": "registry:component",
+      "title": "Runtime signal",
+      "description": "The animated Runtime signal card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/runtime-signal.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/runtime-signal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-deploy-target",
+      "type": "registry:component",
+      "title": "Deploy target",
+      "description": "The animated Deploy target card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/deploy-target.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/deploy-target.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-cache-layers",
+      "type": "registry:component",
+      "title": "Cache layers",
+      "description": "The animated Cache layers card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/cache-layers.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/cache-layers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-review-queue",
+      "type": "registry:component",
+      "title": "Review queue",
+      "description": "The animated Review queue card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/review-queue.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/review-queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-release-timeline",
+      "type": "registry:component",
+      "title": "Release timeline",
+      "description": "The animated Release timeline card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/release-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/release-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-api-gateway",
+      "type": "registry:component",
+      "title": "API gateway",
+      "description": "The animated API gateway card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/api-gateway.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/api-gateway.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-webhook-relay",
+      "type": "registry:component",
+      "title": "Webhook relay",
+      "description": "The animated Webhook relay card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/webhook-relay.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/webhook-relay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-adapter-plug",
+      "type": "registry:component",
+      "title": "Adapter plug",
+      "description": "The animated Adapter plug card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/adapter-plug.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/adapter-plug.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-queue-buffer",
+      "type": "registry:component",
+      "title": "Queue buffer",
+      "description": "The animated Queue buffer card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/queue-buffer.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/queue-buffer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-traffic-splitter",
+      "type": "registry:component",
+      "title": "Traffic splitter",
+      "description": "The animated Traffic splitter card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/traffic-splitter.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/traffic-splitter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-edge-region",
+      "type": "registry:component",
+      "title": "Edge region",
+      "description": "The animated Edge region card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/edge-region.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/edge-region.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-object-storage",
+      "type": "registry:component",
+      "title": "Object storage",
+      "description": "The animated Object storage card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/object-storage.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/object-storage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-retry-window",
+      "type": "registry:component",
+      "title": "Retry window",
+      "description": "The animated Retry window card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/retry-window.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/retry-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-service-mesh",
+      "type": "registry:component",
+      "title": "Service mesh",
+      "description": "The animated Service mesh card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/service-mesh.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/service-mesh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-stream-pipeline",
+      "type": "registry:component",
+      "title": "Stream pipeline",
+      "description": "The animated Stream pipeline card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/stream-pipeline.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/stream-pipeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-package-registry",
+      "type": "registry:component",
+      "title": "Package registry",
+      "description": "The animated Package registry card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/package-registry.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/package-registry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-job-scheduler",
+      "type": "registry:component",
+      "title": "Job scheduler",
+      "description": "The animated Job scheduler card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/job-scheduler.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/job-scheduler.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-schema-diff",
+      "type": "registry:component",
+      "title": "Schema diff",
+      "description": "The animated Schema diff card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/schema-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/schema-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-replica-sync",
+      "type": "registry:component",
+      "title": "Replica sync",
+      "description": "The animated Replica sync card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/replica-sync.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/replica-sync.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-keyboard-shortcut",
+      "type": "registry:component",
+      "title": "Keyboard shortcut",
+      "description": "The animated Keyboard shortcut card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/keyboard-shortcut.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/keyboard-shortcut.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "The animated Command palette card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-shared-cursor",
+      "type": "registry:component",
+      "title": "Shared cursor",
+      "description": "The animated Shared cursor card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/shared-cursor.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/shared-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-team-directory",
+      "type": "registry:component",
+      "title": "Team directory",
+      "description": "The animated Team directory card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/team-directory.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/team-directory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-version-stack",
+      "type": "registry:component",
+      "title": "Version stack",
+      "description": "The animated Version stack card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/version-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/version-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-comment-thread",
+      "type": "registry:component",
+      "title": "Comment thread",
+      "description": "The animated Comment thread card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/comment-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/comment-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-invite-link",
+      "type": "registry:component",
+      "title": "Invite link",
+      "description": "The animated Invite link card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/invite-link.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/invite-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-draft-autosave",
+      "type": "registry:component",
+      "title": "Draft autosave",
+      "description": "The animated Draft autosave card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/draft-autosave.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/draft-autosave.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-approval-flow",
+      "type": "registry:component",
+      "title": "Approval flow",
+      "description": "The animated Approval flow card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/approval-flow.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/approval-flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-attachment-tray",
+      "type": "registry:component",
+      "title": "Attachment tray",
+      "description": "The animated Attachment tray card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/attachment-tray.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/attachment-tray.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-calendar-slot",
+      "type": "registry:component",
+      "title": "Calendar slot",
+      "description": "The animated Calendar slot card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/calendar-slot.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/calendar-slot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-notification-bell",
+      "type": "registry:component",
+      "title": "Notification bell",
+      "description": "The animated Notification bell card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/notification-bell.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/notification-bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-task-board",
+      "type": "registry:component",
+      "title": "Task board",
+      "description": "The animated Task board card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/task-board.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/task-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-workspace-search",
+      "type": "registry:component",
+      "title": "Workspace search",
+      "description": "The animated Workspace search card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/workspace-search.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/workspace-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-session-key",
+      "type": "registry:component",
+      "title": "Session key",
+      "description": "The animated Session key card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/session-key.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/session-key.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-passkey-vault",
+      "type": "registry:component",
+      "title": "Passkey vault",
+      "description": "The animated Passkey vault card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/passkey-vault.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/passkey-vault.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-audit-trail",
+      "type": "registry:component",
+      "title": "Audit trail",
+      "description": "The animated Audit trail card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/audit-trail.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/audit-trail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-usage-meter",
+      "type": "registry:component",
+      "title": "Usage meter",
+      "description": "The animated Usage meter card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/usage-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-latency-gauge",
+      "type": "registry:component",
+      "title": "Latency gauge",
+      "description": "The animated Latency gauge card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/latency-gauge.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/latency-gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-cohort-matrix",
+      "type": "registry:component",
+      "title": "Cohort matrix",
+      "description": "The animated Cohort matrix card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/cohort-matrix.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/cohort-matrix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-error-budget",
+      "type": "registry:component",
+      "title": "Error budget",
+      "description": "The animated Error budget card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/error-budget.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/error-budget.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-event-funnel",
+      "type": "registry:component",
+      "title": "Event funnel",
+      "description": "The animated Event funnel card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/event-funnel.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/event-funnel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-metric-history",
+      "type": "registry:component",
+      "title": "Metric history",
+      "description": "The animated Metric history card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/metric-history.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/metric-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-billing-cycle",
+      "type": "registry:component",
+      "title": "Billing cycle",
+      "description": "The animated Billing cycle card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/billing-cycle.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/billing-cycle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-receipt-roll",
+      "type": "registry:component",
+      "title": "Receipt roll",
+      "description": "The animated Receipt roll card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/receipt-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/receipt-roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-activity-radar",
+      "type": "registry:component",
+      "title": "Activity radar",
+      "description": "The animated Activity radar card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/activity-radar.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/activity-radar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-backup-snapshot",
+      "type": "registry:component",
+      "title": "Backup snapshot",
+      "description": "The animated Backup snapshot card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/backup-snapshot.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/backup-snapshot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-plan-ladder",
+      "type": "registry:component",
+      "title": "Plan ladder",
+      "description": "The animated Plan ladder card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/plan-ladder.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/plan-ladder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-seat-bundle",
+      "type": "registry:component",
+      "title": "Seat bundle",
+      "description": "The animated Seat bundle card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/seat-bundle.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/seat-bundle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-annual-savings",
+      "type": "registry:component",
+      "title": "Annual savings",
+      "description": "The animated Annual savings card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/annual-savings.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/annual-savings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-credit-wallet",
+      "type": "registry:component",
+      "title": "Credit wallet",
+      "description": "The animated Credit wallet card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/credit-wallet.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/credit-wallet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-volume-breaks",
+      "type": "registry:component",
+      "title": "Volume discounts",
+      "description": "The animated Volume discounts card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/volume-breaks.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/volume-breaks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-trial-period",
+      "type": "registry:component",
+      "title": "Trial period",
+      "description": "The animated Trial period card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/trial-period.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/trial-period.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-prepaid-balance",
+      "type": "registry:component",
+      "title": "Prepaid balance",
+      "description": "The animated Prepaid balance card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/prepaid-balance.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/prepaid-balance.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-price-quote",
+      "type": "registry:component",
+      "title": "Price quote",
+      "description": "The animated Price quote card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/price-quote.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/price-quote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-plan-comparison",
+      "type": "registry:component",
+      "title": "Plan comparison",
+      "description": "The animated Plan comparison card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/plan-comparison.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/plan-comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-invoice-split",
+      "type": "registry:component",
+      "title": "Invoice split",
+      "description": "The animated Invoice split card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/invoice-split.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/invoice-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-spend-cap",
+      "type": "registry:component",
+      "title": "Spend cap",
+      "description": "The animated Spend cap card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/spend-cap.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/spend-cap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-overage-rate",
+      "type": "registry:component",
+      "title": "Overage rate",
+      "description": "The animated Overage rate card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/overage-rate.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/overage-rate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-addon-menu",
+      "type": "registry:component",
+      "title": "Add-on menu",
+      "description": "The animated Add-on menu card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/addon-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/addon-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-start-sandbox",
+      "type": "registry:component",
+      "title": "Start a sandbox",
+      "description": "The animated Start a sandbox card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/start-sandbox.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/start-sandbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-join-waitlist",
+      "type": "registry:component",
+      "title": "Join the waitlist",
+      "description": "The animated Join the waitlist card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/join-waitlist.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/join-waitlist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-download-kit",
+      "type": "registry:component",
+      "title": "Download the kit",
+      "description": "The animated Download the kit card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/download-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/download-kit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-book-walkthrough",
+      "type": "registry:component",
+      "title": "Book a walkthrough",
+      "description": "The animated Book a walkthrough card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/book-walkthrough.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/book-walkthrough.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-claim-pass",
+      "type": "registry:component",
+      "title": "Claim a pass",
+      "description": "The animated Claim a pass card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/claim-pass.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/claim-pass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-request-access",
+      "type": "registry:component",
+      "title": "Request access",
+      "description": "The animated Request access card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/request-access.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/request-access.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-import-project",
+      "type": "registry:component",
+      "title": "Import a project",
+      "description": "The animated Import a project card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/import-project.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/import-project.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-subscribe-updates",
+      "type": "registry:component",
+      "title": "Subscribe to updates",
+      "description": "The animated Subscribe to updates card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/subscribe-updates.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/subscribe-updates.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-launch-template",
+      "type": "registry:component",
+      "title": "Launch a template",
+      "description": "The animated Launch a template card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/launch-template.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/launch-template.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-redeem-voucher",
+      "type": "registry:component",
+      "title": "Redeem a voucher",
+      "description": "The animated Redeem a voucher card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/redeem-voucher.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/redeem-voucher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-send-feedback",
+      "type": "registry:component",
+      "title": "Send feedback",
+      "description": "The animated Send feedback card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/send-feedback.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/send-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-share-preview",
+      "type": "registry:component",
+      "title": "Share a preview",
+      "description": "The animated Share a preview card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/share-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/share-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-curve-editor",
+      "type": "registry:component",
+      "title": "Curve editor",
+      "description": "The animated Curve editor card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/curve-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/curve-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-scrub-preview",
+      "type": "registry:component",
+      "title": "Scrub preview",
+      "description": "The animated Scrub preview card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/scrub-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/scrub-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-crop-handles",
+      "type": "registry:component",
+      "title": "Crop handles",
+      "description": "The animated Crop handles card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/crop-handles.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/crop-handles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-threshold-slider",
+      "type": "registry:component",
+      "title": "Threshold slider",
+      "description": "The animated Threshold slider card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/threshold-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/threshold-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-live-diff",
+      "type": "registry:component",
+      "title": "Live diff",
+      "description": "The animated Live diff card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/live-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/live-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-snap-guides",
+      "type": "registry:component",
+      "title": "Snap guides",
+      "description": "The animated Snap guides card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/snap-guides.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/snap-guides.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-layer-blend",
+      "type": "registry:component",
+      "title": "Layer blend",
+      "description": "The animated Layer blend card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/layer-blend.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/layer-blend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-status-legend",
+      "type": "registry:component",
+      "title": "Status legend",
+      "description": "The animated Status legend card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/status-legend.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/status-legend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-time-zones",
+      "type": "registry:component",
+      "title": "Time zones",
+      "description": "The animated Time zones card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/time-zones.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/time-zones.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-format-key",
+      "type": "registry:component",
+      "title": "Format key",
+      "description": "The animated Format key card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/format-key.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/format-key.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-data-retention",
+      "type": "registry:component",
+      "title": "Data retention",
+      "description": "The animated Data retention card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/data-retention.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/data-retention.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-compatibility-table",
+      "type": "registry:component",
+      "title": "Compatibility table",
+      "description": "The animated Compatibility table card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/compatibility-table.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/compatibility-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-bookmark-ribbon",
+      "type": "registry:component",
+      "title": "Bookmark ribbon",
+      "description": "The animated Bookmark ribbon card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/bookmark-ribbon.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/bookmark-ribbon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-cable-reel",
+      "type": "registry:component",
+      "title": "Cable reel",
+      "description": "The animated Cable reel card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/cable-reel.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/cable-reel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-calibration-weight",
+      "type": "registry:component",
+      "title": "Calibration weight",
+      "description": "The animated Calibration weight card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/calibration-weight.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/calibration-weight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-compass-rose",
+      "type": "registry:component",
+      "title": "Compass rose",
+      "description": "The animated Compass rose card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/compass-rose.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/compass-rose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-index-tabs",
+      "type": "registry:component",
+      "title": "Index tabs",
+      "description": "The animated Index tabs card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/index-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/index-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-divider-rule",
+      "type": "registry:component",
+      "title": "Divider rule",
+      "description": "The animated Divider rule card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/divider-rule.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/divider-rule.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-paper-clip",
+      "type": "registry:component",
+      "title": "Paper clip",
+      "description": "The animated Paper clip card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/paper-clip.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/paper-clip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-registration-marks",
+      "type": "registry:component",
+      "title": "Registration marks",
+      "description": "The animated Registration marks card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/registration-marks.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/registration-marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-specimen-case",
+      "type": "registry:component",
+      "title": "Specimen case",
+      "description": "The animated Specimen case card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/specimen-case.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/specimen-case.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-listing-studio",
+      "type": "registry:component",
+      "title": "Comprehensive Property Listings",
+      "description": "The animated Comprehensive Property Listings card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/listing-studio.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/listing-studio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-viewing-activity",
+      "type": "registry:component",
+      "title": "Advanced Analytics",
+      "description": "The animated Advanced Analytics card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/viewing-activity.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/viewing-activity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-solar-orbit",
+      "type": "registry:component",
+      "title": "Marketplace Synergy",
+      "description": "The animated Marketplace Synergy card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/solar-orbit.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/solar-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-access-hub",
+      "type": "registry:component",
+      "title": "Integrated Management Tools",
+      "description": "The animated Integrated Management Tools card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/access-hub.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/access-hub.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-viewing-slots",
+      "type": "registry:component",
+      "title": "List Your Property",
+      "description": "The animated List Your Property card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/viewing-slots.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/viewing-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-buyer-match",
+      "type": "registry:component",
+      "title": "Connect with Buyers",
+      "description": "The animated Connect with Buyers card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/buyer-match.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/buyer-match.tsx"
+        }
+      ]
+    },
+    {
+      "name": "graphite-offer-accepted",
+      "type": "registry:component",
+      "title": "Close the Deal",
+      "description": "The animated Close the Deal card from Shipbits Graphite.",
+      "dependencies": [
+        "cn@^0.4.0",
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/graphite/cards/offer-accepted.tsx",
+          "type": "registry:component",
+          "target": "@components/graphite/cards/offer-accepted.tsx"
+        }
+      ]
     }
   ],
   "$schema": "https://ui.shadcn.com/schema/registry.json",

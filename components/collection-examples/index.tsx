@@ -5,8 +5,8 @@ import dynamic from "next/dynamic"
 import type { CollectionId } from "@/lib/collection-additions"
 
 const GraphiteCollection = dynamic(() =>
-  import("@/components/graphite/collection").then(
-    (module) => module.GraphiteCollection
+  import("@/components/graphite/use-card-dialog").then(
+    (module) => module.GraphiteSiteCollection
   )
 )
 const ActivityCapsuleExample = dynamic(() =>
