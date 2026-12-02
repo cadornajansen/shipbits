@@ -14,7 +14,7 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "next typegen && tsc --noEmit",
-    "registry:build": "node scripts/embed-metal-masks.mjs && node scripts/prepare-registry.mjs && shadcn build registry.generated.json && node scripts/build-graphite-items.mjs",
+    "registry:build": "node scripts/embed-metal-masks.mjs && node scripts/prepare-registry.mjs && shadcn build registry.generated.json && node scripts/build-individual-items.mjs",
     "test": "node scripts/test.mjs",
     "test:chat": "node --experimental-strip-types --test components/ai-chat/state.test.ts"
   },

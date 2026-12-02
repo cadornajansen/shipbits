@@ -38,6 +38,7 @@ export type CatalogEntry = {
   href: string
   preview: CatalogId
   installation: Installation
+  archived?: boolean
   studio?: `/studio/${MaterialId | "thinking-orbs"}`
 }
 
@@ -49,7 +50,7 @@ const materialFiles = [
 ] as const
 
 // Only working, reviewed components belong here. Array order is the public navigation order.
-export const catalog: readonly CatalogEntry[] = [
+const allEntries: readonly CatalogEntry[] = [
   {
     id: "glass",
     group: "effects",
@@ -247,8 +248,12 @@ export const catalog: readonly CatalogEntry[] = [
   },
 ]
 
+export const catalog: readonly CatalogEntry[] = allEntries.filter(
+  (entry) => !entry.archived
+)
+
 export function getCatalogEntry(id: string): CatalogEntry | undefined {
-  return catalog.find((entry) => entry.id === id)
+  return allEntries.find((entry) => entry.id === id)
 }
 
 export const gettingStarted = [

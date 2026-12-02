@@ -42,25 +42,27 @@ export function ComponentPageContent({ id }: { id: CatalogId }): ReactElement {
         className="relative min-w-0 outline-none"
         tabIndex={-1}
       >
-        <nav
-          className="absolute top-0.5 right-0 flex gap-[15px] max-[900px]:hidden"
-          aria-label="Component pages"
-        >
-          <Link
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-0 bg-white/[.07] p-0 text-[#cacaca]/70 transition-colors duration-150 hover:bg-white/10 hover:text-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ededed] motion-reduce:transition-none"
-            href={previous.href}
-            aria-label={`Previous — ${previous.title}`}
+        {index >= 0 && (
+          <nav
+            className="absolute top-0.5 right-0 flex gap-[15px] max-[900px]:hidden"
+            aria-label="Component pages"
           >
-            <ArrowLeft size={16} />
-          </Link>
-          <Link
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-0 bg-white/[.07] p-0 text-[#cacaca]/70 transition-colors duration-150 hover:bg-white/10 hover:text-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ededed] motion-reduce:transition-none"
-            href={next.href}
-            aria-label={`Next — ${next.title}`}
-          >
-            <ArrowRight size={16} />
-          </Link>
-        </nav>
+            <Link
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-0 bg-white/[.07] p-0 text-[#cacaca]/70 transition-colors duration-150 hover:bg-white/10 hover:text-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ededed] motion-reduce:transition-none"
+              href={previous.href}
+              aria-label={`Previous — ${previous.title}`}
+            >
+              <ArrowLeft size={16} />
+            </Link>
+            <Link
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-0 bg-white/[.07] p-0 text-[#cacaca]/70 transition-colors duration-150 hover:bg-white/10 hover:text-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ededed] motion-reduce:transition-none"
+              href={next.href}
+              aria-label={`Next — ${next.title}`}
+            >
+              <ArrowRight size={16} />
+            </Link>
+          </nav>
+        )}
         <div className="flex flex-col gap-[21px] pt-1">
           <CatalogIcon id={entry.preview} />
           <div className="flex flex-col gap-3">

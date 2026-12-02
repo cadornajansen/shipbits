@@ -139,6 +139,7 @@ export function Example() {
   },
   {
     id: "image-generation-reveal",
+    archived: true,
     group: "effects",
     title: "Image generation reveal",
     summary: "From first impression to final image",

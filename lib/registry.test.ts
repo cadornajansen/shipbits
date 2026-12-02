@@ -7,13 +7,13 @@ import ts from "typescript"
 type RegistryFile = { content: string; target: string }
 type RegistryItem = { name: string; files: RegistryFile[]; dependencies: string[]; registryDependencies?: string[] }
 
-function declaredIds(file: string, requiredProperty: string): string[] {
+function declaredIds(file: string, requiredProperty: string, idProperty = "id"): string[] {
   const tree = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true)
   const ids: string[] = []
   function visit(node: ts.Node): void {
     if (ts.isObjectLiteralExpression(node)) {
       const fields = node.properties.filter(ts.isPropertyAssignment)
-      const id = fields.find((field) => field.name.getText() === "id")?.initializer
+      const id = fields.find((field) => field.name.getText() === idProperty)?.initializer
       if (id && ts.isStringLiteral(id) && fields.some((field) => field.name.getText() === requiredProperty)) {
         ids.push(id.text)
       }
@@ -29,6 +29,7 @@ const cardIds = [
   ...declaredIds("lib/graphite-cards.ts", "topics"),
   ...declaredIds("components/graphite/property/cards.tsx", "topics"),
 ]
+const iconNames = declaredIds("lib/mono-icons.ts", "figmaNodeId", "name")
 
 function publishedItem(name: string): RegistryItem {
   return JSON.parse(readFileSync(`public/r/${name}.json`, "utf8")) as RegistryItem
@@ -55,6 +56,7 @@ test("every published registry item includes its local imports and dependencies"
     ...declaredIds("lib/catalog.ts", "installation"),
     ...declaredIds("lib/collection-additions.ts", "installation"),
     ...cardIds.map((id) => `graphite-${id}`),
+    ...iconNames.map((name) => `mono-icon-${name}`),
   ]
   assert.equal(new Set(expected).size, expected.length, "Catalog IDs must be unique")
   assert.deepEqual(index.items.map(({ name }) => name).sort(), expected.sort())
@@ -104,6 +106,10 @@ test("each Graphite card installs and typechecks as one independently usable com
   }
   sources.set(path.resolve("public/r", "__consumer.tsx"), imports.join("\n"))
 
+  typecheckConsumer(sources)
+})
+
+function typecheckConsumer(sources: Map<string, string>): void {
   // Resolve external types from node_modules while compiling the exact TSX consumers receive.
   const options: ts.CompilerOptions = {
     strict: true, noEmit: true, skipLibCheck: true, target: ts.ScriptTarget.ES2022,
@@ -116,4 +122,54 @@ test("each Graphite card installs and typechecks as one independently usable com
   const program = ts.createProgram([...sources.keys()], options, host)
   const diagnostics = ts.getPreEmitDiagnostics(program)
   assert.equal(diagnostics.length, 0, ts.formatDiagnostics(diagnostics, host))
+}
+
+function svgShapes(node: ts.Node): string[] {
+  const shapes: string[] = []
+  function visit(child: ts.Node): void {
+    if (ts.isJsxOpeningElement(child) || ts.isJsxSelfClosingElement(child)) {
+      const tag = child.tagName.getText()
+      if (tag !== "svg" && /^[a-z]/.test(tag)) {
+        const attributes = child.attributes.properties.filter(ts.isJsxAttribute)
+          .flatMap(({ name, initializer }) =>
+            initializer && ts.isStringLiteral(initializer) ? [`${name.getText()}=${initializer.text}`] : []
+          )
+        shapes.push([tag, ...attributes.sort()].join(" "))
+      }
+    }
+    ts.forEachChild(child, visit)
+  }
+  visit(node)
+  return shapes
+}
+
+test("each Mono item compiles independently and contains only its original icon's artwork", () => {
+  const originalPath = "components/ui/mono-icon.tsx"
+  const original = ts.createSourceFile(originalPath, readFileSync(originalPath, "utf8"), ts.ScriptTarget.Latest, true)
+  const artwork = new Map<string, string[]>()
+  function collect(node: ts.Node): void {
+    if (ts.isCaseClause(node) && ts.isStringLiteral(node.expression)) {
+      artwork.set(node.expression.text, svgShapes(node))
+    }
+    ts.forEachChild(node, collect)
+  }
+  collect(original)
+  assert.deepEqual([...artwork.keys()].sort(), [...iconNames].sort())
+
+  const sources = new Map<string, string>()
+  const imports: string[] = []
+  for (const name of iconNames) {
+    const item = publishedItem(`mono-icon-${name}`)
+    assert.equal(item.files.length, 1, name)
+    assert.deepEqual(item.registryDependencies ?? [], [], name)
+    const [file] = item.files
+    assert.equal(file.target, `@components/mono-icons/${name}.tsx`)
+    const tree = ts.createSourceFile(file.target, file.content, ts.ScriptTarget.Latest, true)
+    assert.deepEqual(svgShapes(tree), artwork.get(name), name)
+    const component = "Mono" + name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("") + "Icon"
+    sources.set(path.resolve("public/r", `${name}.tsx`), file.content)
+    imports.push(`import { ${component} } from "./${name}";\nconst icon${imports.length} = <${component} aria-label="${name}" width={32} height={32} />;`)
+  }
+  sources.set(path.resolve("public/r", "__consumer.tsx"), imports.join("\n"))
+  typecheckConsumer(sources)
 })

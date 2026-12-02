@@ -28,7 +28,13 @@ without React or Tailwind. Each file is available at `/icons/mono/<name>.svg`.
 
 ## Optional animated React usage
 
-Install `motion` (`pnpm add motion`) and copy these additional files:
+Choose **Use icon** in the [Mono gallery](https://shipbits.dev/icons/mono-icons) to copy one animated React component, its install command, or an AI prompt. For example, this installs the Home icon and its Motion dependency in a shadcn project:
+
+```sh
+npx shadcn@latest add https://shipbits.dev/r/mono-icon-home.json
+```
+
+To copy the full collection’s animated wrapper manually, install `motion` (`pnpm add motion`) and copy these additional files:
 
 - `components/ui/animated-mono-icon.tsx`
 - `lib/mono-icon-playback.ts`

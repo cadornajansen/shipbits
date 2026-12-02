@@ -210,10 +210,9 @@ export function ComponentShowcase({
               <p>{installation.requirements}</p>
               {entry.id === "mono-icons" ? (
                 <p>
-                  Download any SVG from Preview to use it in any framework. For
-                  inline React SVGs with editable layers, copy the two source
-                  files below. No icon package or animation dependency is
-                  needed.
+                  Choose Use icon in Preview to install or copy one animated
+                  icon. The download button saves its static SVG. The command
+                  below installs the full collection.
                 </p>
               ) : null}
               <p>

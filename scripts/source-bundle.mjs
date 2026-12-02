@@ -1,8 +1,42 @@
+import path from "node:path"
 import ts from "typescript"
 
+export function sourceProgram(files) {
+  const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile)
+  const { options } = ts.parseJsonConfigFileContent(
+    config.config,
+    ts.sys,
+    process.cwd()
+  )
+  const program = ts.createProgram(Object.values(files), options)
+  function get(file, name) {
+    const source = program.getSourceFile(path.resolve(files[file]))
+    const found = source.statements.find((statement) =>
+      ts.isVariableStatement(statement)
+        ? statement.declarationList.declarations.some(
+            (item) => item.name.getText() === name
+          )
+        : statement.name?.getText() === name
+    )
+    if (!found) throw new Error(`Missing ${name} in ${source.fileName}`)
+    return found
+  }
+  return { get, checker: program.getTypeChecker() }
+}
+
+export function initializer(statement) {
+  const declarations = statement.declarationList.declarations
+  if (declarations.length !== 1)
+    throw new Error(`Expected one declaration in ${statement.getText()}`)
+  let node = declarations[0].initializer
+  while (ts.isSatisfiesExpression(node) || ts.isAsExpression(node))
+    node = node.expression
+  return node
+}
+
 // Inline reachable local declarations, retaining their original TSX and types.
-// A replacement can narrow a collection-wide lookup to the selected card.
-export function createGraphiteBundle(checker, replacements) {
+// A replacement can narrow a collection-wide lookup to the selected component.
+export function createSourceBundle(checker, replacements) {
   const emitted = new Map()
   const visited = new Set()
   const imports = new Map()
@@ -48,7 +82,7 @@ export function createGraphiteBundle(checker, replacements) {
       declaration = checker.getAliasedSymbol(symbol).declarations?.[0]
       if (!declaration)
         throw new Error(
-          `Unresolved Graphite import: ${moduleName} (${node.text})`
+          `Unresolved component import: ${moduleName} (${node.text})`
         )
     }
     if (declaration.getSourceFile().isDeclarationFile) return
@@ -76,7 +110,7 @@ export function createGraphiteBundle(checker, replacements) {
       ? statement.declarationList.declarations[0].name.getText()
       : statement.name?.getText()
     if (!name || emitted.has(name))
-      throw new Error(`Conflicting Graphite declaration: ${name}`)
+      throw new Error(`Conflicting component declaration: ${name}`)
     emitted.set(
       name,
       replacement?.text ?? statement.getText().replace(/^export\s+/, "")

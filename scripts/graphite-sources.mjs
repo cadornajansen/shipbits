@@ -1,29 +1,10 @@
 import fs from "node:fs"
-import path from "node:path"
 import ts from "typescript"
-import { createGraphiteBundle } from "./graphite-source-bundle.mjs"
-
-function namedStatement(file, name) {
-  const found = file.statements.find((statement) =>
-    ts.isVariableStatement(statement)
-      ? statement.declarationList.declarations.some(
-          (item) => item.name.getText() === name
-        )
-      : statement.name?.getText() === name
-  )
-  if (!found) throw new Error(`Missing ${name} in ${file.fileName}`)
-  return found
-}
-
-function initializer(statement) {
-  const declaration = statement.declarationList.declarations[0]
-  if (statement.declarationList.declarations.length !== 1)
-    throw new Error(`Expected one declaration in ${statement.getText()}`)
-  let node = declaration.initializer
-  while (ts.isSatisfiesExpression(node) || ts.isAsExpression(node))
-    node = node.expression
-  return node
-}
+import {
+  createSourceBundle,
+  initializer,
+  sourceProgram,
+} from "./source-bundle.mjs"
 
 function entriesOf(node, checker) {
   const children = ts.isArrayLiteralExpression(node)
@@ -85,23 +66,13 @@ function cardComponent({ exportName, property, wide, id, name, description }) {
 
 /** Build one self-contained, editable TSX file per card from its gallery sources. */
 export function generateGraphiteSources() {
-  const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile)
-  const { options } = ts.parseJsonConfigFileContent(
-    config.config,
-    ts.sys,
-    process.cwd()
-  )
-  const files = {
+  const { checker, get } = sourceProgram({
     artwork: "components/graphite/artwork.tsx",
     layout: "components/graphite/card-layout.tsx",
     scenes: "components/graphite/property/cards.tsx",
     cards: "lib/graphite-cards.ts",
     catalog: "lib/graphite-catalog.ts",
-  }
-  const program = ts.createProgram(Object.values(files), options)
-  const checker = program.getTypeChecker()
-  const get = (file, name) =>
-    namedStatement(program.getSourceFile(path.resolve(files[file])), name)
+  })
   const versions = JSON.parse(
     fs.readFileSync("package.json", "utf8")
   ).dependencies
@@ -157,7 +128,7 @@ export function generateGraphiteSources() {
         references: [],
       })
     }
-    const bundle = createGraphiteBundle(checker, replacements)
+    const bundle = createSourceBundle(checker, replacements)
     bundle.include(surface)
     if (property) {
       bundle.include(scenePreview)

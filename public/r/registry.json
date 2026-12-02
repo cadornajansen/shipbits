@@ -3100,6 +3100,662 @@
           "target": "@components/graphite/cards/offer-accepted.tsx"
         }
       ]
+    },
+    {
+      "name": "mono-icon-home",
+      "type": "registry:component",
+      "title": "Home",
+      "description": "The animated Home icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/home.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-pen",
+      "type": "registry:component",
+      "title": "Pen",
+      "description": "The animated Pen icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/pen.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/pen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-folder",
+      "type": "registry:component",
+      "title": "Folder",
+      "description": "The animated Folder icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/folder.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/folder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-work",
+      "type": "registry:component",
+      "title": "Work",
+      "description": "The animated Work icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/work.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-user",
+      "type": "registry:component",
+      "title": "User",
+      "description": "The animated User icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/user.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/user.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-mic",
+      "type": "registry:component",
+      "title": "Mic",
+      "description": "The animated Mic icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/mic.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/mic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-search",
+      "type": "registry:component",
+      "title": "Search",
+      "description": "The animated Search icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/search.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-settings",
+      "type": "registry:component",
+      "title": "Settings",
+      "description": "The animated Settings icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-bell",
+      "type": "registry:component",
+      "title": "Bell",
+      "description": "The animated Bell icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/bell.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-mail",
+      "type": "registry:component",
+      "title": "Mail",
+      "description": "The animated Mail icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/mail.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/mail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "The animated Calendar icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-coffee",
+      "type": "registry:component",
+      "title": "Coffee",
+      "description": "The animated Coffee icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/coffee.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/coffee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-location",
+      "type": "registry:component",
+      "title": "Location",
+      "description": "The animated Location icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/location.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/location.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-image",
+      "type": "registry:component",
+      "title": "Image",
+      "description": "The animated Image icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/image.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-book",
+      "type": "registry:component",
+      "title": "Book",
+      "description": "The animated Book icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/book.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/book.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-agents",
+      "type": "registry:component",
+      "title": "Agents",
+      "description": "The animated Agents icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/agents.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/agents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-clock",
+      "type": "registry:component",
+      "title": "Clock",
+      "description": "The animated Clock icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/clock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-light",
+      "type": "registry:component",
+      "title": "Light",
+      "description": "The animated Light icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/light.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/light.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-touch",
+      "type": "registry:component",
+      "title": "Touch",
+      "description": "The animated Touch icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/touch.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/touch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-layers",
+      "type": "registry:component",
+      "title": "Layers",
+      "description": "The animated Layers icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/layers.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/layers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-motion-path",
+      "type": "registry:component",
+      "title": "Motion path",
+      "description": "The animated Motion path icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/motion-path.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/motion-path.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-bookmark",
+      "type": "registry:component",
+      "title": "Bookmark",
+      "description": "The animated Bookmark icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/bookmark.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/bookmark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-tag",
+      "type": "registry:component",
+      "title": "Tag",
+      "description": "The animated Tag icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/tag.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-clipboard",
+      "type": "registry:component",
+      "title": "Clipboard",
+      "description": "The animated Clipboard icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/clipboard.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/clipboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-archive",
+      "type": "registry:component",
+      "title": "Archive",
+      "description": "The animated Archive icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/archive.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/archive.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-trash",
+      "type": "registry:component",
+      "title": "Trash",
+      "description": "The animated Trash icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/trash.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/trash.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-chat",
+      "type": "registry:component",
+      "title": "Chat",
+      "description": "The animated Chat icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/chat.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-send",
+      "type": "registry:component",
+      "title": "Send",
+      "description": "The animated Send icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/send.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/send.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-megaphone",
+      "type": "registry:component",
+      "title": "Megaphone",
+      "description": "The animated Megaphone icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/megaphone.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/megaphone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-headphones",
+      "type": "registry:component",
+      "title": "Headphones",
+      "description": "The animated Headphones icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/headphones.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/headphones.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-camera",
+      "type": "registry:component",
+      "title": "Camera",
+      "description": "The animated Camera icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/camera.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "The animated Terminal icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-git-branch",
+      "type": "registry:component",
+      "title": "Git branch",
+      "description": "The animated Git branch icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/git-branch.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/git-branch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-database",
+      "type": "registry:component",
+      "title": "Database",
+      "description": "The animated Database icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/database.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/database.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-package",
+      "type": "registry:component",
+      "title": "Package",
+      "description": "The animated Package icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/package.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/package.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-plug",
+      "type": "registry:component",
+      "title": "Plug",
+      "description": "The animated Plug icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/plug.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/plug.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-compass",
+      "type": "registry:component",
+      "title": "Compass",
+      "description": "The animated Compass icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/compass.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/compass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-flag",
+      "type": "registry:component",
+      "title": "Flag",
+      "description": "The animated Flag icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/flag.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-key",
+      "type": "registry:component",
+      "title": "Key",
+      "description": "The animated Key icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/key.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/key.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-lock",
+      "type": "registry:component",
+      "title": "Lock",
+      "description": "The animated Lock icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/lock.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mono-icon-wallet",
+      "type": "registry:component",
+      "title": "Wallet",
+      "description": "The animated Wallet icon from Shipbits Mono.",
+      "dependencies": [
+        "motion@^14.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/mono-icons/wallet.tsx",
+          "type": "registry:component",
+          "target": "@components/mono-icons/wallet.tsx"
+        }
+      ]
     }
   ],
   "$schema": "https://ui.shadcn.com/schema/registry.json",

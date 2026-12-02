@@ -77,6 +77,7 @@ export function componentMetadata(entry: CatalogEntry): Metadata {
         : `${entry.title} — React component`,
     description: `${entry.description} Explore the live preview and copy the source from Shipbits.`,
     path: entry.href,
+    noIndex: entry.archived,
   })
 }
 
