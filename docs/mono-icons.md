@@ -28,7 +28,9 @@ without React or Tailwind. Each file is available at `/icons/mono/<name>.svg`.
 
 ## Optional animated React usage
 
-Choose **Use icon** in the [Mono gallery](https://shipbits.dev/icons/mono-icons) to copy one animated React component, its install command, or an AI prompt. For example, this installs the Home icon and its Motion dependency in a shadcn project:
+Select an icon tile to open its dialog. From there, you can copy the animated React component, its install command, or an AI prompt, or download the static SVG. [Open the Mono gallery](https://shipbits.dev/icons/mono-icons).
+
+This command installs the Home icon and its Motion dependency in a shadcn project.
 
 ```sh
 npx shadcn@latest add https://shipbits.dev/r/mono-icon-home.json
@@ -185,7 +187,7 @@ Modified:
 Created:
 
 - `app/icons/mono-icons/page.tsx` — public route and metadata.
-- `components/mono-icons-gallery.tsx` — responsive gallery and download links.
+- `components/mono-icons-gallery.tsx` — responsive icon tiles that open the install and download dialog.
 - `components/ui/mono-icon.tsx` — all 15 editable React SVGs.
 - `lib/mono-icons.ts` — typed icon names, labels, Figma nodes, and download URLs.
 - `docs/mono-icons.md` — this usage guide, source mapping, and verification record.

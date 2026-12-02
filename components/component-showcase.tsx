@@ -210,9 +210,9 @@ export function ComponentShowcase({
               <p>{installation.requirements}</p>
               {entry.id === "mono-icons" ? (
                 <p>
-                  Choose Use icon in Preview to install or copy one animated
-                  icon. The download button saves its static SVG. The command
-                  below installs the full collection.
+                  Select an icon in Preview. Its dialog lets you install the
+                  animated component, copy its code, or download its static SVG.
+                  The command below installs the full collection.
                 </p>
               ) : null}
               <p>

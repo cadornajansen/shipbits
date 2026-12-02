@@ -1,8 +1,10 @@
 "use client"
 
+import { Tabs as BaseTabs } from "@base-ui/react/tabs"
+import { Download } from "lucide-react"
 import { useEffect, useRef, useState, type ReactElement } from "react"
 import { CopyButton } from "@/components/copy-button"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -10,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs"
 import { publicSiteOrigin } from "@/lib/site"
 
 const runners: Record<string, string> = {
@@ -21,7 +23,12 @@ const runners: Record<string, string> = {
 }
 
 type ItemKind = "card" | "icon"
-type SelectedItem = { id: string; name: string; description?: string }
+type SelectedItem = {
+  id: string
+  name: string
+  description?: string
+  svgHref?: string
+}
 type ItemManifest = {
   name: string
   dependencies: string[]
@@ -128,22 +135,31 @@ function ItemInstructions({
           }}
           className="min-w-0 gap-2"
         >
-          <TabsList aria-label="Package manager">
-            {Object.keys(runners).map((manager) => (
-              <TabsTrigger key={manager} value={manager}>
-                {manager}
-              </TabsTrigger>
+          <TabsList
+            aria-label="Package manager"
+            activateOnFocus
+            className="relative isolate"
+          >
+            <BaseTabs.Indicator className="pointer-events-none absolute top-(--active-tab-top) left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) rounded-md bg-[#444] motion-safe:transition-[translate,width] motion-safe:duration-200 motion-safe:ease-out" />
+            {Object.keys(runners).map((name) => (
+              <BaseTabs.Tab
+                key={name}
+                value={name}
+                className="relative h-full cursor-pointer rounded-md px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground motion-safe:transition-colors data-active:text-foreground"
+              >
+                {name}
+              </BaseTabs.Tab>
             ))}
           </TabsList>
           <TabsContent
             key={manager}
             value={manager}
-            className="relative min-w-0 rounded-xl bg-muted"
+            className="relative min-w-0 rounded-xl bg-muted pr-10"
           >
             <pre
               tabIndex={0}
               aria-label={`${manager} install command`}
-              className="overflow-auto rounded-xl py-3 pr-12 pl-3 text-xs leading-5"
+              className="overflow-auto rounded-xl p-3 text-xs leading-5"
             >
               <code>{command}</code>
             </pre>
@@ -206,12 +222,27 @@ export function useRegistryItemDialog(kind: ItemKind): {
             finalFocus={trigger}
             className="max-h-[90dvh] min-w-0 overflow-y-auto rounded-2xl p-5 sm:max-w-lg"
           >
-            <DialogHeader className="pr-8">
-              <DialogTitle>{item.name}</DialogTitle>
-              <DialogDescription>
-                {item.description ?? "Animated Mono icon"}
-              </DialogDescription>
-            </DialogHeader>
+            <div className="flex flex-wrap items-center justify-between gap-3 pr-8">
+              <DialogHeader>
+                <DialogTitle>{item.name}</DialogTitle>
+                <DialogDescription>
+                  {item.description ?? "Animated Mono icon"}
+                </DialogDescription>
+              </DialogHeader>
+              {item.svgHref && (
+                <a
+                  href={item.svgHref}
+                  download={`shipbits-${item.id}.svg`}
+                  className={buttonVariants({
+                    variant: "secondary",
+                    size: "sm",
+                  })}
+                >
+                  <Download aria-hidden="true" />
+                  Download SVG
+                </a>
+              )}
+            </div>
             <ItemInstructions key={item.id} item={item} kind={kind} />
           </DialogContent>
         )}
