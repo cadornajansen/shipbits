@@ -1,0 +1,32 @@
+{
+  "name": "shipbits",
+  "version": "0.1.0",
+  "description": "Install Shipbits design skills for your coding agents.",
+  "license": "MIT",
+  "homepage": "https://shipbits.dev/skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadornajansen/shipbits.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "shipbits": "shipbits.mjs"
+  },
+  "files": [
+    "shipbits.mjs"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "dependencies": {
+    "skills": "1.10.1"
+  },
+  "overrides": {
+    "skills": {
+      "tar": "8.0.2"
+    }
+  },
+  "bundleDependencies": [
+    "skills"
+  ]
+}
