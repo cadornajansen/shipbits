@@ -93,7 +93,7 @@ function CopyButton({
 }
 
 function Command({ value }: { value: string }): ReactElement {
-  // Keep flags like -g together even on narrow screens.
+  // Wrap between arguments so a skill name stays together.
   return (
     <code className="block font-mono text-[13px] leading-relaxed text-balance text-[#eee]">
       {value.split(" ").map((token, index) => (
@@ -239,10 +239,10 @@ export function SkillHub({
     <>
       <section
         aria-label="Install skills"
-        className="mx-auto mt-8 max-w-[672px]"
+        className="mx-auto mt-8 max-w-[480px]"
       >
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-[22px] bg-[#1b1b1b] p-3 sm:pl-5">
-          <div className="flex min-w-0 flex-1 basis-[404px] items-center justify-center gap-3 px-1 py-1.5 sm:px-0 min-[710px]:justify-start">
+          <div className="flex min-w-0 flex-1 basis-[204px] items-center justify-center gap-3 px-1 py-1.5 min-[520px]:justify-start sm:px-0">
             <Terminal aria-hidden size={17} className="shrink-0 text-[#888]" />
             <Command value={command} />
           </div>
