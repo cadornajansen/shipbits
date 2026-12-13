@@ -8,7 +8,7 @@ import { skillInstallCommand, skillKickoff } from "./skill-install.ts"
 test("the bundle, kickoff prompt and GitHub wildcard select the same skills", () => {
   const names = designSkills.map(({ name }) => name).sort()
   const folders = readdirSync("skills", { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name.startsWith("better-"))
+    .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
   assert.deepEqual(folders.sort(), names)
   assert.deepEqual(
@@ -72,22 +72,17 @@ for (const skill of designSkills) {
   })
 }
 
-for (const source of ["github", "local"] as const) {
-  for (const scope of ["global", "project"] as const) {
-    test(`${source} ${scope} commands install the bundle or one named skill`, () => {
-      const path = source === "github" ? "cadornajansen/shipbits" : "./skills"
-      const prefix = `npx skills add ${path} --skill `
-      const suffix = scope === "global" ? " -g" : ""
-      assert.equal(
-        skillInstallCommand(source, scope),
-        prefix + '"better-*"' + suffix
-      )
-      for (const { name } of designSkills) {
-        assert.equal(
-          skillInstallCommand(source, scope, name),
-          prefix + name + suffix
-        )
-      }
-    })
-  }
+test("the global install command selects every skill and matches the README", () => {
+  const command = skillInstallCommand()
+  assert.equal(command, 'npx skills add cadornajansen/shipbits -s "*" -g')
+  assert.ok(readFileSync("README.md", "utf8").split(/\r?\n/).includes(command))
+})
+
+for (const { name } of designSkills) {
+  test(`the ${name} command installs only that skill globally`, () => {
+    assert.equal(
+      skillInstallCommand(name),
+      `npx skills add cadornajansen/shipbits -s ${name} -g`
+    )
+  })
 }

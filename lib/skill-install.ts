@@ -1,19 +1,10 @@
 import type { DesignSkill } from "./design-skills.ts"
 import { site } from "./site.ts"
 
-export type SkillSource = "github" | "local"
-
-export function skillInstallCommand(
-  source: SkillSource,
-  scope: "global" | "project",
-  name?: DesignSkill["name"]
-): string {
-  const path =
-    source === "local"
-      ? "./skills"
-      : site.repository.replace("https://github.com/", "")
-  // Quote the wildcard so the skills CLI, rather than the shell, expands it.
-  return `npx skills add ${path} --skill ${name ?? '"better-*"'}${scope === "global" ? " -g" : ""}`
+export function skillInstallCommand(name?: DesignSkill["name"]): string {
+  const repo = site.repository.replace("https://github.com/", "")
+  // Pass the wildcard to the installer without expanding shell filenames.
+  return `npx skills add ${repo} -s ${name ?? '"*"'} -g`
 }
 
 export const skillKickoff =

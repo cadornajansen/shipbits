@@ -213,15 +213,10 @@ export function HomeLink() {
               feedback, and recovery. Run this command in a terminal with
               Node.js and npm to use all three across projects.
             </p>
-            {codeExample(
-              "skill install command",
-              skillInstallCommand("github", "global")
-            )}
+            {codeExample("skill install command", skillInstallCommand())}
             <p>
-              For one project, remove <code>-g</code> and run the command from
-              its root. To target Codex and Claude Code together, append{" "}
-              <code>-a codex -a claude-code</code>. For other agents, choose
-              yours when prompted.
+              Choose your agents when prompted. To target Codex and Claude Code
+              together, append <code>-a codex -a claude-code</code>.
             </p>
           </>
         ),
@@ -233,22 +228,20 @@ export function HomeLink() {
             <p>
               Open a folder on <Link href="/skill">Skills</Link> to copy a
               command for just that skill. For example, install Better
-              Animations in the current project.
+              Animations for all your projects.
             </p>
             {codeExample(
               "single skill command",
-              skillInstallCommand("github", "project", "better-animations")
+              skillInstallCommand("better-animations")
             )}
             <p>
-              To use a download, extract the ZIP into <code>./skills</code>.
-              Check for{" "}
-              <code className="wrap-anywhere">
-                skills/better-animations/SKILL.md
-              </code>{" "}
-              alongside its <code>agents</code> and <code>references</code>{" "}
-              folders. Choose <strong>Local folder</strong> on the Skills page
-              and run the matching command from the directory containing{" "}
-              <code>skills</code>.
+              For manual setup, download the ZIP from{" "}
+              <Link href="/skill">Skills</Link> and extract it. Copy each skill
+              folder, including its <code>SKILL.md</code>, <code>agents</code>{" "}
+              and <code>references</code>, into{" "}
+              <code>~/.agents/skills/</code> for Codex or{" "}
+              <code>~/.claude/skills/</code> for Claude Code. For other agents,
+              use their global skills directory.
             </p>
           </>
         ),
@@ -258,9 +251,8 @@ export function HomeLink() {
         content: (
           <>
             <p>
-              Run <code>npx skills list -g</code> for your account or{" "}
-              <code>npx skills list</code> for your project. Check the skill
-              names and target agents, then open a fresh session in the project.
+              Run <code>npx skills list -g</code> to check the skill names and
+              target agents, then open a fresh session in the project.
               Select <code>$better-animations</code> in{" "}
               <a href="https://developers.openai.com/codex/skills/">Codex</a> or
               type <code>/better-animations</code> in{" "}
@@ -301,15 +293,13 @@ export function HomeLink() {
           <>
             <p>
               Check for changes with <code>npx skills check</code>. For a GitHub
-              installation, update one skill in your project with{" "}
-              <code>npx skills update better-animations -p</code> or replace{" "}
-              <code>-p</code> with <code>-g</code> for your account. For ZIP
-              installs, download the new files and repeat the local
-              installation.
+              installation, update a skill with{" "}
+              <code>npx skills update better-animations -g</code>. For ZIP
+              installs, download the latest archive and replace the matching
+              skill folder.
             </p>
             <p>
               To remove just that skill, run{" "}
-              <code>npx skills remove better-animations</code> in the project or{" "}
               <code>npx skills remove -g better-animations</code> for your
               account. Review the selected agents before confirming. See the{" "}
               <a href="https://github.com/vercel-labs/skills/blob/main/docs/commands.md">

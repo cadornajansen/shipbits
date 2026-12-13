@@ -12,5 +12,7 @@ export const site = {
   ),
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ship@jansencadorna.com",
-  coffeeUrl: process.env.NEXT_PUBLIC_COFFEE_URL,
+  coffeeUrl:
+    process.env.NEXT_PUBLIC_COFFEE_URL?.trim() ||
+    "https://github.com/sponsors/cadornajansen",
 } as const
