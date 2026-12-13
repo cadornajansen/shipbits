@@ -1,6 +1,22 @@
 # Shipbits
 
-Install [Better Interface, Better Animations, and Better Interactions](https://shipbits.dev/skill) for all your projects. Requires Node.js 22.20 or later.
+Install [components](https://shipbits.dev/library), [animated icons](https://shipbits.dev/icons), and [design skills](https://shipbits.dev/skill). Requires Node.js 22.20 or later.
+
+## Components and icons
+
+Run these from the root of a [configured shadcn project](https://shipbits.dev/docs/installation).
+
+```sh
+npx shipbits add wallet
+npx shipbits add icon/home
+npx shipbits add icons
+```
+
+Use `icon/wallet` for the Wallet icon and `wallet` for the component. Combine items with `npx shipbits add wallet icon/home`. Shipbits passes registry URLs to shadcn, which uses your project's paths and dependencies. Use `--yes` to skip confirmation and `--overwrite` to replace existing files.
+
+## Global skills
+
+Install Better Interface, Better Animations, and Better Interactions for all your projects.
 
 ```sh
 npx shipbits skills
