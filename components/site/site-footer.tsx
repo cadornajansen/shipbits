@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { ReactElement } from "react"
 import { SiteBrand } from "@/components/site/site-brand"
+import { resourceLinks } from "@/lib/browse-navigation"
 import { site } from "@/lib/site"
 
 const groups = [
@@ -18,6 +19,7 @@ const groups = [
     links: [
       { title: "Docs", href: "/docs" },
       { title: "Skills", href: "/skill" },
+      ...resourceLinks,
       { title: "GitHub", href: site.repository },
     ],
   },

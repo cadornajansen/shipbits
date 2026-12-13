@@ -3,14 +3,12 @@
 import type { ReactElement } from "react"
 import { CopyButton } from "@/components/site/copy-button"
 import type { CatalogId } from "@/registry/catalog/catalog"
-import { publicSiteOrigin } from "@/lib/site"
+import { getRegistryInstallCommand } from "@/lib/registry-command"
 import { recordUsage } from "@/lib/usage-client"
 
-type RegistryItem = CatalogId | `mono-icon-${string}` | `graphite-${string}`
+export { getRegistryInstallCommand }
 
-export function getRegistryInstallCommand(item: RegistryItem): string {
-  return `npx shadcn@latest add ${publicSiteOrigin}/r/${item}.json`
-}
+type RegistryItem = CatalogId | `mono-icon-${string}` | `graphite-${string}`
 
 export function RegistryInstallCommand({
   item,

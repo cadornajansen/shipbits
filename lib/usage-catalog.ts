@@ -1,5 +1,6 @@
 import { catalog, studioEntries } from "../registry/catalog/catalog"
-import { guideLinks, primaryLinks } from "./browse-navigation"
+import { guideLinks, primaryLinks, resourceLinks } from "./browse-navigation"
+import { blogPosts } from "./blog"
 import registry from "../public/r/registry.json"
 import { informationPages } from "./information-pages"
 import { plannedPages } from "./planned-pages"
@@ -10,6 +11,8 @@ for (const path of [
   "/",
   "/studio",
   ...primaryLinks.map((link) => link.href),
+  ...resourceLinks.map((link) => link.href),
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
   ...guideLinks.map((link) => link.href),
 ])
   pages.set(path, null)

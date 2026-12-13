@@ -29,12 +29,15 @@ Use Node.js 22.20 or later and choose your agents when prompted. See the [agent 
 
 ## Components and icons
 
-Try [Wallet](https://shipbits.dev/library/wallet) or the animated Home icon in a [configured shadcn project](https://shipbits.dev/docs/installation).
+Add [Wallet](https://shipbits.dev/library/wallet), a single [Mono icon](https://shipbits.dev/icons), or the full icon set to a [configured shadcn project](https://shipbits.dev/docs/installation).
 
 ```sh
-npx shadcn@latest add https://shipbits.dev/r/wallet.json
-npx shadcn@latest add https://shipbits.dev/r/mono-icon-home.json
+npx shipbits add wallet
+npx shipbits add icon/home
+npx shipbits add icons
 ```
+
+Combine items in one command with `npx shipbits add wallet icon/home`.
 
 ## Local development
 

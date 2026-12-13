@@ -8,6 +8,7 @@ import { HeroAurora } from "@/components/site/hero-aurora"
 import { HeroTextReveal } from "@/components/site/hero-text-reveal"
 import { ComponentGrid } from "@/components/catalog/component-grid"
 import { SiteFAQ } from "@/components/site/site-faq"
+import { getRegistryInstallCommand } from "@/lib/registry-command"
 import { site } from "@/lib/site"
 import {
   homeTitle,
@@ -31,8 +32,7 @@ const steps = [
   },
   {
     title: "Install the source",
-    description:
-      "Copy the shadcn command from the component page and run it in your project.",
+    description: `Run ${getRegistryInstallCommand("wallet")} in your project.`,
   },
   {
     title: "Make it yours",

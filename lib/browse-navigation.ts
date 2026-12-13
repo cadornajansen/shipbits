@@ -7,6 +7,11 @@ export const primaryLinks = [
   { title: "Docs", href: "/docs" },
 ] as const
 
+export const resourceLinks = [
+  { title: "Blog", href: "/blog" },
+  { title: "Changelog", href: "/changelog" },
+] as const
+
 export const guideLinks = [
   { title: "Installation", href: "/docs/installation" },
   { title: "Accessibility", href: "/docs/accessibility" },

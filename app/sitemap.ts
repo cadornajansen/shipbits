@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { catalog, studioEntries } from "@/registry/catalog/catalog"
-import { primaryLinks, guideLinks } from "@/lib/browse-navigation"
+import { primaryLinks, guideLinks, resourceLinks } from "@/lib/browse-navigation"
+import { blogPosts } from "@/lib/blog"
 import { informationPages } from "@/lib/information-pages"
 import { site } from "@/lib/site"
 import { libraryItems } from "@/components/catalog/library-items"
@@ -9,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = new Set([
     "/",
     ...primaryLinks.map((link) => link.href),
+    ...resourceLinks.map((link) => link.href),
+    ...blogPosts.map((post) => `/blog/${post.slug}`),
     ...guideLinks.map((link) => link.href),
     ...(studioEntries.length ? ["/studio"] : []),
     ...catalog.map((entry) => entry.href),

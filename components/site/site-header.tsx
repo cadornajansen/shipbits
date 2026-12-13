@@ -6,6 +6,12 @@ import { useState, type ReactElement } from "react"
 import { ChevronDown, Coffee, Menu } from "lucide-react"
 import { GlassLayer } from "@/components/liquid-glass/glass-layer"
 import { SiteBrand } from "@/components/site/site-brand"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import {
   Dialog,
@@ -16,15 +22,15 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { primaryLinks } from "@/lib/browse-navigation"
+import { primaryLinks, resourceLinks } from "@/lib/browse-navigation"
 import { cn } from "@/lib/utils"
 import { site } from "@/lib/site"
 
-const upcoming = ["Blog", "Changelog"] as const
 const navStyle =
   "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-[13px] font-medium text-[#aaa] hover:bg-white/[.05] hover:text-white focus-visible:outline-2 motion-safe:transition-colors"
 const activeStyle = "bg-[#202020] text-white hover:bg-[#262626]"
@@ -32,16 +38,20 @@ const activeStyle = "bg-[#202020] text-white hover:bg-[#262626]"
 export function SiteHeader(): ReactElement {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  function current(href: string): "page" | "location" | undefined {
+    if (pathname === href) return "page"
+    if (pathname.startsWith(href + "/")) return "location"
+  }
+  const onResource = resourceLinks.some(({ href }) => current(href))
+
   function links(mobile: boolean): ReactElement[] {
     return primaryLinks.map(({ href, title }) => {
-      const active = pathname === href || pathname.startsWith(href + "/")
+      const active = current(href)
       return (
         <Link
           key={href}
           href={href}
-          aria-current={
-            active ? (pathname === href ? "page" : "location") : undefined
-          }
+          aria-current={active}
           onClick={mobile ? () => setOpen(false) : undefined}
           className={cn(
             navStyle,
@@ -82,25 +92,32 @@ export function SiteHeader(): ReactElement {
               <DropdownMenuTrigger
                 className={cn(
                   navStyle,
-                  "cursor-pointer data-popup-open:bg-white/[.075]"
+                  "group cursor-pointer data-popup-open:bg-white/[.075]",
+                  onResource && activeStyle
                 )}
               >
-                Resources <ChevronDown size={13} aria-hidden="true" />
+                Resources
+                <ChevronDown
+                  size={13}
+                  aria-hidden="true"
+                  className="group-data-popup-open:rotate-180 motion-safe:transition-transform"
+                />
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="min-w-48 rounded-xl bg-[#202020] p-1.5 text-[#ddd]"
+                className="min-w-44 rounded-2xl bg-[#202020] p-1.5 text-[#ddd] motion-reduce:animate-none!"
                 sideOffset={7}
               >
-                {upcoming.map((title) => (
-                  <DropdownMenuItem
-                    disabled
-                    key={title}
-                    className="flex h-9 justify-between px-2"
-                  >
-                    {title}
-                    <span className="text-[10px]">Upcoming</span>
-                  </DropdownMenuItem>
-                ))}
+                <DropdownMenuGroup>
+                  {resourceLinks.map(({ title, href }) => (
+                    <DropdownMenuItem
+                      key={href}
+                      render={<Link href={href} aria-current={current(href)} />}
+                      className="h-10 cursor-pointer rounded-[10px] px-3 text-[13px] aria-[current]:text-white data-highlighted:bg-white/10 data-highlighted:text-white"
+                    >
+                      {title}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           </nav>
@@ -131,32 +148,35 @@ export function SiteHeader(): ReactElement {
               <DialogTitle>Navigation</DialogTitle>
               <nav aria-label="Mobile" className="flex flex-col gap-1">
                 {links(true)}
-                <details className="group/resources">
-                  <summary
-                    className={cn(
-                      navStyle,
-                      "flex h-10 cursor-pointer list-none justify-between text-base [&::-webkit-details-marker]:hidden"
-                    )}
-                  >
-                    Resources{" "}
-                    <ChevronDown
-                      size={15}
-                      className="group-open/resources:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <div className="mt-1 ml-3 grid border-l border-white/10 pl-2">
-                    {upcoming.map((title) => (
-                      <span
-                        key={title}
-                        className="flex h-8 items-center justify-between px-3 text-[13px] text-[#888]"
-                      >
-                        {title}
-                        <span className="text-[10px]">Upcoming</span>
-                      </span>
-                    ))}
-                  </div>
-                </details>
+                <Accordion defaultValue={onResource ? ["resources"] : []}>
+                  <AccordionItem value="resources">
+                    <AccordionTrigger
+                      className={cn(
+                        navStyle,
+                        "h-10 cursor-pointer border-0 py-0 text-base hover:no-underline motion-reduce:transition-none"
+                      )}
+                    >
+                      Resources
+                    </AccordionTrigger>
+                    <AccordionContent className="mt-1 ml-3 grid gap-1 border-l border-white/10 pb-0 pl-2 [&_a]:no-underline">
+                      {resourceLinks.map(({ title, href }) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          aria-current={current(href)}
+                          onClick={() => setOpen(false)}
+                          className={cn(
+                            navStyle,
+                            "h-10 text-sm",
+                            current(href) && activeStyle
+                          )}
+                        >
+                          {title}
+                        </Link>
+                      ))}
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </nav>
             </DialogContent>
           </Dialog>

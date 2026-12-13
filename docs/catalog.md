@@ -5,9 +5,9 @@ The [catalog](../registry/catalog) holds item names, descriptions, routes, and i
 1. Put the implementation under `registry/components/`, `registry/effects/`, or `registry/icons/`. Keep helpers and tests with the item they support. Use the actual implementation in website previews.
 2. Add the item to the catalog with a stable ID, a description, its source files, and a runnable usage example. The example uses the import path after installation. Keep the same ID and install paths when moving an existing item.
 3. Add a preview and controls at `/library/<id>`. Check that the **Code** tab and install command use the correct registry item. For example, `/library/wallet` installs `wallet`. Keep Library presentation in `components/catalog/` and standalone editors in `components/studio/`.
-4. Run `pnpm registry:build`, review the output and include it in your changes. Run `pnpm verify:release`. Check the preview, keyboard and touch interaction, reduced motion, and copy actions. Try the install command in a separate React project with shadcn configured. During development, substitute your local server origin for `https://shipbits.dev` when testing an unpublished JSON file.
+4. Run `pnpm registry:build`, review the output and include it in your changes. Run `pnpm verify:release`. Check the preview, keyboard and touch interaction, reduced motion, and copy actions. Test unpublished registry JSON using your local server URL with shadcn in a separate React project. After deployment, test the copied Shipbits command in a clean project.
 
-Each [Mono icon](../registry/icons/mono) has its own `/r/mono-icon-<name>.json` URL. The whole set installs from `/r/mono-icons.json`. Test both paths when changing shared artwork or animation helpers.
+Each [Mono icon](../registry/icons/mono) installs with `npx shipbits add icon/<name>` from `/r/mono-icon-<name>.json`. The whole set installs with `npx shipbits add icons` from `/r/mono-icons.json`. Test both paths when changing shared artwork or animation helpers.
 
 ## Archived sections
 
