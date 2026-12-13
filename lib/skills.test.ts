@@ -74,15 +74,12 @@ for (const skill of designSkills) {
 
 test("the global install command selects every skill and matches the README", () => {
   const command = skillInstallCommand()
-  assert.equal(command, 'npx skills add cadornajansen/shipbits -s "*" -g')
+  assert.equal(command, "npx shipbits skills")
   assert.ok(readFileSync("README.md", "utf8").split(/\r?\n/).includes(command))
 })
 
 for (const { name } of designSkills) {
   test(`the ${name} command installs only that skill globally`, () => {
-    assert.equal(
-      skillInstallCommand(name),
-      `npx skills add cadornajansen/shipbits -s ${name} -g`
-    )
+    assert.equal(skillInstallCommand(name), `npx shipbits skills ${name}`)
   })
 }

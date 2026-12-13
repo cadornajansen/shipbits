@@ -211,7 +211,7 @@ export function HomeLink() {
               Better Interface covers layout and hierarchy. Better Animations
               covers timing and movement. Better Interactions covers input,
               feedback, and recovery. Run this command in a terminal with
-              Node.js and npm to use all three across projects.
+              Node.js 22.20 or later and npm to use all three across projects.
             </p>
             {codeExample("skill install command", skillInstallCommand())}
             <p>
