@@ -179,6 +179,7 @@ async function verifyRegistry() {
   write("package.json", {
     name: "shipbits-consumer",
     private: true,
+    packageManager: pkg.packageManager,
     dependencies: {
       react: pkg.dependencies.react,
       "react-dom": pkg.dependencies["react-dom"],
@@ -190,11 +191,7 @@ async function verifyRegistry() {
       ])
     ),
   })
-  write("package-lock.json", {
-    name: "shipbits-consumer",
-    lockfileVersion: 3,
-    packages: {},
-  })
+  writeFileSync(join(fixture, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
   write("tsconfig.json", {
     compilerOptions: {
       target: "ES2022",
@@ -208,10 +205,15 @@ async function verifyRegistry() {
     },
   })
   writeFileSync(join(fixture, config.tailwind.css), '@import "tailwindcss";\n')
+  // A Windows drive letter in an absolute path looks like a URI scheme to shadcn.
+  if (!production) {
+    mkdirSync(join(fixture, "registry"))
+    for (const id of ids) {
+      write("registry/" + id + ".json", readJson("public/r/" + id + ".json"))
+    }
+  }
   const url = (id) =>
-    production
-      ? origin + "/r/" + id + ".json"
-      : resolve("public/r/" + id + ".json")
+    (production ? origin + "/r/" : "./registry/") + id + ".json"
   const install = (items) =>
     run("shadcn", ["add", ...items.map(url), "--yes", "--silent"], fixture, {
       CI: "true",
