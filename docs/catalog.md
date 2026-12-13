@@ -1,69 +1,33 @@
-# Publishing a Shipbits component
+# Publishing a Shipbits item
 
-The public catalog is `lib/catalog.ts`. Only complete, working entries belong in it.
-Its order drives homepage cards, sidebar links, the real component count, footer links,
-and previous/next navigation. Do not add an unfinished component as a catalog placeholder.
+The [catalog](../registry/catalog) holds item names, descriptions, routes, and installation details. The [Library](../app/library) and [Icons](../app/icons) showcase active items. The registry also serves archived downloads.
 
-The interactive additions are declared in `lib/collection-additions.ts` and
-merged into those groups by `lib/catalog.ts`. Their `/components/[id]` route is
-generated from that list. Add a matching demo to the exhaustive map in
-`components/collection-examples/index.tsx`, a thumbnail in
-`components/collection-glyph.tsx`, live artwork in
-`components/collection-artwork.tsx`, and the editable source in `components/ui/`.
-The integration test compiles every published usage example and checks that source
-instructions include every local import: `node --experimental-strip-types --test lib/collection-additions.test.ts`.
+1. Put the implementation under `registry/components/`, `registry/effects/`, or `registry/icons/`. Keep helpers and tests with the item they support. Use the actual implementation in website previews.
+2. Add the item to the catalog with a stable ID, a description, its source files, and a runnable usage example. The example uses the import path after installation. Keep the same ID and install paths when moving an existing item.
+3. Add a preview and controls at `/library/<id>`. Check that the **Code** tab and install command use the correct registry item. For example, `/library/wallet` installs `wallet`. Keep Library presentation in `components/catalog/` and standalone editors in `components/studio/`.
+4. Run `pnpm registry:build`, review the output and include it in your changes. Run `pnpm verify:release`. Check the preview, keyboard and touch interaction, reduced motion, and copy actions. Try the install command in a separate React project with shadcn configured. During development, substitute your local server origin for `https://shipbits.dev` when testing an unpublished JSON file.
 
-1. Implement and verify the component in `components/ui/`, including keyboard behavior,
-   responsive sizing, motion preferences, and any fallback. Preserve existing exports.
-2. Add its ID to `CatalogId` and an entry to `catalog`. Supply a title, description,
-   card summary, public URL, preview key, group, and truthful installation information.
-   Choose `effects` for visual materials/effects, `ai-agents` for AI interfaces,
-   `components` for reusable UI, `bento-cards` for dashboard grids and card
-   layouts, or `icons` for SVG icon sets. The sidebar uses these groups under
-   Collection.
-   Use `registry` only when a real registry item exists. Otherwise list the source
-   files, their dependencies, and a runnable usage example using `source`.
-3. Implement the matching icon in `components/catalog-icon.tsx` and artwork in
-   `components/component-artwork.tsx`. Use the real component for a live preview;
-   do not add fake data implying a live backend.
-4. Add the working preview in `components/component-showcase.tsx`. Create a route
-   that renders `<ComponentPage id="your-id" />`. This supplies the shared heading,
-   navigation, Preview/Install tabs, and copy actions.
-5. If the component has an editor, add its Studio destination to the catalog and
-   add its lazy editor mapping in `components/studio-editor.tsx`. The route is
-   `app/studio/[id]/page.tsx`. Keep editor state in the editor:
-   settings feed both the live component and exported code.
-6. Verify the public page, Install tab, keyboard tabs, clipboard failure fallback,
-   homepage card, sidebar, previous/next ordering, and Studio at desktop and phone sizes.
-   Run `pnpm lint`, `pnpm typecheck`, `pnpm test:chat`, and `pnpm build`.
+Each [Mono icon](../registry/icons/mono) has its own `/r/mono-icon-<name>.json` URL. The whole set installs from `/r/mono-icons.json`. Test both paths when changing shared artwork or animation helpers.
+
+## Archived sections
+
+Thinking Orbs and Studio temporarily redirect to `/library`. Keep the [component source](../registry/components/thinking-orbs/) and [registry download](../public/r/thinking-orbs.json) available.
+
+The Graphite collection and all 103 card pages temporarily redirect to `/library`. The collection and individual cards remain installable through the registry. Keep the Graphite artwork and JSON downloads available while the pages are archived.
+
+Effects is archived. [Icons](../app/icons) is active at `/icons`, and the previous `/icons/mono-icons` URL redirects there. Keep `/icons/mono/*.svg` and `/r/*.json` accessible when changing navigation.
+
+## Registry files
+
+- [`registry.json`](../registry.json) is the authored shadcn manifest.
+- [`scripts/`](../scripts) prepares the manifest and packages individual Graphite and Mono items from the collection source.
+- [`public/r/`](../public/r) contains generated items and their index. It also holds 20 older downloads saved for existing installation commands. Keep those JSON files available at their original URLs even though they are absent from the active catalog.
+- [`public/icons/mono/`](../public/icons/mono) contains standalone SVGs. Keep the shapes and masks editable so people can use the files without React.
 
 ## Planned destinations
 
-Product, account, and documentation placeholders live in `lib/planned-pages.ts`.
-`app/[slug]/page.tsx` renders known information pages and those planned slugs. Unknown slugs return 404.
-Each planned page is marked “Not available yet” and excluded from search indexing.
-Replace a placeholder with an explicit route when its real behavior is ready, then
-remove that slug from `plannedPages`. Static routes take priority over the dynamic route.
+Product and account placeholders live in [`lib/planned-pages.ts`](../lib/planned-pages.ts). The root slug route renders known information pages and planned destinations. It excludes placeholders from search indexing and returns 404 for unknown slugs. When a real page is ready, give it an explicit route and remove the matching placeholder.
 
-## Current distribution
+## Styling and attribution
 
-AI Chat uses the existing `/r/ai-chat.json` shadcn registry, built from `registry.json`.
-The five materials and Glass folder are source-copy components in this project.
-Their editable source is available at https://github.com/cadornajansen/shipbits.
-Copy prompt links the repository and lists the required files. There is no standalone npm package for them.
-
-Mono icons uses `components/ui/mono-icon.tsx` and `lib/mono-icons.ts` for its React
-wrapper. The files in `public/icons/mono/` are standalone SVGs that need no framework.
-Keep their individual shapes and masks editable; do not rasterize or animate them.
-
-## Reference and styling
-
-The public shell and interaction measurements are adapted from Libraries.dev at
-`d923333ae4fc9bf82e2f4e708c8458a4c64983da`. Its MIT notice is retained in
-`docs/libraries-dev-license.txt`. Saans is the font asset supplied in that repository;
-Inter and Roboto Mono are self-hosted by Next.js at build time.
-
-Use inline Tailwind utilities for styling. Do not add custom CSS files; use
-`app/globals.css` only when necessary for shared tokens or keyframes. Component
-and page styles live directly in their Tailwind `className` values.
-Keep `--radius` and the existing shared tokens. The website is permanently dark.
+Use inline Tailwind utilities for styling and `app/globals.css` for shared tokens and keyframes. Keep preview canvases focused on the interaction, and preserve reduced-motion and offscreen handling. The public shell adapts Libraries.dev. Keep applicable license notices with reused code. [Third-party notices](../THIRD_PARTY_NOTICES.md)

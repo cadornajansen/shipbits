@@ -3,13 +3,13 @@ import { Inter, Roboto_Mono } from "next/font/google"
 import localFont from "next/font/local"
 
 import "./globals.css"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
 import { cn } from "@/lib/utils"
 import { site } from "@/lib/site"
-import { catalog } from "@/lib/catalog"
-import { SiteMeasurement } from "@/components/site-measurement"
+import { SiteMeasurement } from "@/components/site/site-measurement"
 import { measurementEnabled } from "@/lib/measurement"
+import { usageCatalog } from "@/lib/usage-catalog"
 import { homeTitle, pageMetadata, siteDescription } from "@/lib/seo"
 
 const inter = Inter({
@@ -59,6 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={cn(
         "dark",
         "antialiased",
@@ -69,11 +70,19 @@ export default function RootLayout({
         saans.variable
       )}
     >
-      <body className="min-h-dvh bg-[#121212] text-foreground">
-        <SiteHeader componentPaths={catalog.map((entry) => entry.href)} />
+      <body className="min-h-dvh bg-[#121212] text-foreground has-[[data-library]]:bg-[#0b0b0b] [&:has(>main[data-library-page])>header]:hidden [&:has(>main[data-library-page])>footer]:hidden">
+        <SiteHeader />
         {children}
         <SiteFooter />
-        {measurementEnabled(process.env.VERCEL_ENV) && <SiteMeasurement />}
+        {measurementEnabled(process.env.VERCEL_ENV) && (
+          <SiteMeasurement
+            usagePages={
+              process.env.SHIPBITS_USAGE_WRITE_URL
+                ? Array.from(usageCatalog.pages.keys())
+                : undefined
+            }
+          />
+        )}
       </body>
     </html>
   )

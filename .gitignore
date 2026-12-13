@@ -36,6 +36,13 @@ pnpm-debug.log*
 # vercel
 .vercel
 
+# Local production tools and database administration
+/tools/analytics/
+/supabase/
+/docs/usage-analytics.md
+/video/
+/remotion.config.ts
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

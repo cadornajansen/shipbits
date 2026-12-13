@@ -1,10 +1,26 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { generateGraphiteSources } from "./graphite-sources.mjs"
 import { generateMonoIconSources } from "./mono-icon-sources.mjs"
+import { installedPath, installedSource } from "./registry-paths.mjs"
 
 const registry = JSON.parse(readFileSync("registry.generated.json", "utf8"))
 const names = new Set(registry.items.map((item) => item.name))
 const license = readFileSync("LICENSE", "utf8").trim().replaceAll("\r\n", "\n")
+
+// shadcn reads repository files. Translate imports in each published bundle to
+// the locations that the CLI will write in the consumer project.
+for (const item of registry.items) {
+  const output = `public/r/${item.name}.json`
+  const payload = JSON.parse(readFileSync(output, "utf8"))
+  for (const file of payload.files) {
+    file.content = file.content.replaceAll("\r\n", "\n")
+    if (/\.tsx?$/.test(file.path)) file.content = installedSource(file.path, file.content)
+    file.path = installedPath(file.path)
+  }
+  for (const file of item.files) file.path = installedPath(file.path)
+  writeFileSync(output, JSON.stringify(payload, null, 2))
+}
+
 function publish(component, name, directory, description) {
   if (names.has(name)) throw new Error(`Duplicate registry item: ${name}`)
   names.add(name)

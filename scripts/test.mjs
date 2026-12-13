@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs"
 import { join } from "node:path"
 import { spawnSync } from "node:child_process"
 
-const files = ["components", "lib"]
+const files = ["components", "lib", "registry"]
   .flatMap((directory) =>
     readdirSync(directory, { recursive: true })
       .filter((file) => file.endsWith(".test.ts"))

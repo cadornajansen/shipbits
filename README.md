@@ -5,7 +5,7 @@
 </p>
 
 <h1 align="center">Shipbits</h1>
-<p align="center">Free React components, animated SVG icons, and material effects.<br />Preview the details. Make them yours. Ship them.</p>
+<p align="center">Open-source React components, animated icons, and design skills for coding agents.</p>
 <p align="center">
   <a href="https://shipbits.dev">Website</a> ·
   <a href="https://github.com/cadornajansen/shipbits">Source</a> ·
@@ -13,20 +13,33 @@
   <a href="LICENSE">MIT license</a>
 </p>
 
-## Inside the collection
+## Install the design skills
 
-- **Materials:** glass, liquid metal, holographic foil, titanium, and distressed textures, with browser-based Studio editors.
-- **AI artifacts:** the Shipbits agent mascot, thinking orbs, four animated companions, voice interactions, and a complete chat interface.
-- **Everyday interfaces:** a precision dial, command palette, activity capsule, and more working interactions.
-- **Mono icons:** layered SVGs with optional React animations and framework-independent downloads.
+Use [Better Interface](skills/better-interface/SKILL.md) for layout and hierarchy, [Better Animations](skills/better-animations/SKILL.md) for motion, and [Better Interactions](skills/better-interactions/SKILL.md) for feedback and recovery.
 
-Built with Next.js, React, TypeScript, Tailwind CSS, Motion, and shadcn/Base UI primitives. Demos run without accounts, a database, or AI API keys. AI Chat demonstrates a conversation; connect your own backend for real responses.
+Install all three for your user account and list them.
 
-## Use a component
+```bash
+npx skills add cadornajansen/shipbits --skill "better-*" -g
+npx skills list -g
+```
 
-Open a component's **Install** tab for its shadcn command and usage example. Run it in a React 19, Tailwind CSS 4 project with shadcn configured. Each registry item includes editable source, its local imports, package dependencies, and the MIT license. For example: `pnpm dlx shadcn@latest add https://shipbits.dev/r/glass.json`. There is no standalone Shipbits npm package.
+For one project, run both commands from its root without `-g`. To install one skill, replace `"better-*"` with its exact name, such as `better-animations`. To target Codex and Claude Code together, append `-a codex -a claude-code` to the install command.
 
-The registry items are generated from the catalog and [registry.json](registry.json) by [prepare-registry.mjs](scripts/prepare-registry.mjs). [Standalone Mono SVGs](public/icons/mono) work without React. Liquid metal requires WebGL; its preprocessed masks are bundled in the registry source. Studio exports settings for source components, not a hosted service.
+The [Skills page](https://shipbits.dev/skill) includes ZIP downloads and example requests. The [agent guide](https://shipbits.dev/docs/skill) covers local installation, invocation, updates, and removal.
+
+## Install a component or icon
+
+Browse the [Library](https://shipbits.dev/library) and [Mono icons](https://shipbits.dev/icons). Choose **Copy install command** on the item you want. In a React 19 project with TypeScript, Tailwind CSS 4, and shadcn configured, run the command from the project root.
+
+For example, these commands add [Wallet](https://shipbits.dev/library/wallet) and the animated Home icon.
+
+```bash
+npx shadcn@latest add https://shipbits.dev/r/wallet.json
+npx shadcn@latest add https://shipbits.dev/r/mono-icon-home.json
+```
+
+See the [installation guide](https://shipbits.dev/docs/installation) for import examples and the full Mono collection. [Standalone SVGs](public/icons/mono) work without React. Archived items keep their existing [download URLs](public/r).
 
 ## Run locally
 
@@ -40,20 +53,15 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Environment variables are optional for local development; [`.env.example`](.env.example) documents public site settings and search-verification tokens.
+Open [localhost:3000](http://localhost:3000). Environment variables are optional for local development. [`.env.example`](.env.example) documents public site settings and search-verification tokens.
 
 ## Verify changes
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+pnpm verify:release
 ```
 
-`pnpm test` discovers every `*.test.ts` under `components/` and `lib/` and runs them with Node's test runner. `pnpm test:chat` runs only the chat state tests. The GitHub Actions workflow runs the complete checks on pull requests and pushes to the main branches.
-
-`pnpm build` rebuilds the shadcn registry in `public/r/` before producing the Next.js production build. Development dependencies are required during the build, including the shadcn CLI and Tailwind compiler.
+`pnpm verify:release` runs the release checks used in CI, including the build, lint, type checks, tests and installation checks. After editing registry source, run `pnpm registry:build` and review the generated files in `public/r/` alongside the source changes.
 
 ## Production build
 
@@ -63,31 +71,19 @@ pnpm build
 pnpm start
 ```
 
-Use a host that supports a Node.js Next.js application. The start command serves the production build on port 3000 by default; the host can set `PORT`. Configure HTTPS on the host so microphone and clipboard features can work. Do not use `pnpm dev` as the production server.
+Use a host that supports a Node.js Next.js application. The start command serves the production build on port 3000 by default. The host can set `PORT`. Enable HTTPS for clipboard access.
 
-[Branding, SEO, and measurement setup](docs/launch.md) covers asset exports, metadata, environment variables, and later Vercel dashboard activation. [Launch QA](docs/launch-qa.md) records verification and measured performance.
-
-The repository is prepared for `https://shipbits.dev`. This preparation does **not** deploy the website, configure DNS, or activate Vercel products. Analytics and Speed Insights only mount when Vercel sets `VERCEL_ENV=production`; local development and preview deployments do not collect. Donation links stay hidden until their URL is configured.
+[Launch notes](docs/launch.md) cover assets, metadata, environment variables, and production checks. Vercel Analytics and Speed Insights mount only when `VERCEL_ENV=production`. The coffee button opens GitHub until a dedicated URL is configured.
 
 ## Project structure
 
-- `app/`: routes, metadata, and shared theme tokens.
-- `components/ui/`: reusable component source and shadcn/Base UI primitives.
-- `components/collection-examples/`: interactive demonstrations.
-- `lib/catalog.ts`: published catalog, navigation order, and install instructions.
-- `lib/`: animation geometry, state logic, and colocated tests.
-- `public/icons/mono/`: static, standalone SVG downloads.
-- `registry.json`, `scripts/prepare-registry.mjs`, and `public/r/`: AI Chat registry source, generated collection items, and downloadable output.
+Start in [the registry source](registry) to change a building block. The [codebase map](docs/codebase-map.md) shows where components, effects, icons, and their website previews live. The [catalog guide](docs/catalog.md) explains how to build and verify an installable item.
 
 Use inline Tailwind utilities for UI styling and Motion for animation. Preserve keyboard and touch controls, reduced motion, offscreen cleanup, and static navigation thumbnails. Keep preview canvases focused on the actual interaction, without explanatory filler or playback controls.
 
-See [the catalog guide](docs/catalog.md) before adding a component. Keep incomplete work out of the public catalog. Verify the source-copy instructions as well as the demo.
-
 ## Attribution
 
-Original Shipbits code is [MIT licensed](LICENSE), allowing commercial use and redistribution with the required notice. The interface adapts [Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) by Jakub Antalik under MIT. Original animation geometry uses separately credited rendering engines.
-
-Keep [third-party notices](THIRD_PARTY_NOTICES.md) with reused portions. Fonts and dependencies retain their own licenses; the included Saans font is not relicensed by Shipbits' MIT license.
+Original Shipbits code is [MIT licensed](LICENSE). Keep [third-party notices](THIRD_PARTY_NOTICES.md) with reused portions, including the [Libraries.dev notice](docs/libraries-dev-license.txt) for the adapted interface and runtime. Fonts and dependencies retain their own licenses, including Saans.
 
 ## Issues
 

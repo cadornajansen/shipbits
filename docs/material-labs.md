@@ -1,36 +1,26 @@
-# Material labs
+# Titanium lab
 
-Shipbits has two new GPU materials: Holographic foil and Titanium. Prismatic crystal and Woven silk were removed following design review. These use the existing lab layout, with examples beneath the preview and sticky desktop settings.
+The Titanium lab puts examples beneath the preview and keeps settings visible as you scroll on desktop.
 
 ## What to edit
 
-| Material | Settings and presets | Rendering | Public component | Route |
+| Material | Settings and presets | Rendering | Public component | Editor |
 | --- | --- | --- | --- | --- |
-| Foil | `lib/materials/foil.ts` | `lib/shaders/foil.ts` | `components/ui/holographic-foil.tsx` | `app/foil/page.tsx` |
-| Titanium | `lib/materials/titanium.ts` | `lib/shaders/titanium.ts` | `components/ui/titanium.tsx` | `app/titanium/page.tsx` |
+| Titanium | `registry/effects/titanium/titanium-settings.ts` | `registry/effects/titanium/shader.ts` | `registry/effects/titanium/titanium.tsx` | `/studio/titanium` |
 
-These eight files are new in this implementation. The Titanium component is now named `Titanium`; its earlier `MachinedTitanium` name/file was replaced.
+Use Preview and Install at `/effects/titanium`. **Tune in Studio** opens the editor through `app/studio/[id]/page.tsx`.
 
-Other new files:
+- `registry/effects/shared/material-surface.tsx` handles the GPU lifecycle, live uniforms, pointer input, lazy mounting, reduced motion, and recovery.
+- `components/studio/material-lab.tsx` owns settings, numeric entry, presets, render quality, and copyable component code.
+- `components/studio/material-examples.tsx` supplies interactive examples and copyable markup.
+- `registry/effects/shared/types.ts` defines the shared settings descriptors and conversion to shader uniforms.
+- `registry/effects/shared/registry.ts` connects material IDs to their definitions.
+- `registry/effects/shared/text-mask.ts` caches textures for programmatic text masks.
+- `registry/effects/shared/materials.test.ts` checks settings and shader compatibility.
 
-- `components/ui/material-surface.tsx`: shared GPU lifecycle, live uniforms, pointer input, lazy mounting, pause, reduced motion, and recovery.
-- `components/material-page.tsx`: compact page title, sidebar, and lab composition.
-- `components/material-lab.tsx`: settings, exact numeric entry, presets, preview backgrounds, pause, quality, and copyable component code.
-- `components/material-examples.tsx`: practical examples, ordinary HTML controls, and copyable example markup.
-- `lib/materials/types.ts`: shared settings descriptors, validation, and conversion to shader uniforms.
-- `lib/materials/registry.ts`: titles, public component names, shapes, and material definitions.
-- `lib/materials/text-mask.ts`: bounded font-ready texture cache for optional programmatic text masks. The labs do not offer material text demonstrations.
-- `lib/materials/materials.test.ts`: settings validation and shader/installed-Paper interface regression tests.
-- `docs/material-labs.md`: this file inventory, walkthrough, and verification notes.
+## Historical design review
 
-Existing files modified:
-
-- `components/effect-icon.tsx`: small animated material thumbnails.
-- `components/collection-sidebar.tsx`: effect navigation, including Titanium's shorter name.
-- `app/page.tsx`: collection entries for the two materials.
-- `app/how-to-use/page.tsx`: exact numeric entry and the dependencies required by copied snippets.
-
-Removed during design review:
+These earlier material implementations were removed during design review.
 
 - `app/crystal/page.tsx`
 - `lib/materials/crystal.ts`
@@ -46,7 +36,7 @@ No new packages were added. Existing Glass, Liquid metal, and Distressed rendere
 
 ## Follow one setting through the code
 
-1. Open `lib/materials/titanium.ts`. A descriptor such as `brushDirection` defines its label, numeric bounds, step, and unit. The same descriptor feeds both the slider and numeric field.
+1. Open `registry/effects/titanium/titanium-settings.ts`. A descriptor such as `brushDirection` defines its label, numeric bounds, step, and unit. The same descriptor feeds both the slider and numeric field.
 2. `MaterialLab` keeps the selected settings in React state. Inputs are checked for finite numbers and clamped to the descriptor's bounds.
 3. The preview and all examples receive the same settings object. Each example keeps its own small interaction state, such as selected mode or playback state.
 4. `materialUniforms` converts a setting into a GPU uniform: `brushDirection` becomes `u_brushDirection`; colors become three numeric channels; choices become numeric indexes.
@@ -55,12 +45,9 @@ No new packages were added. Existing Glass, Liquid metal, and Distressed rendere
 
 A **uniform** is a value shared by all pixels in a shader draw. A **fragment shader** is the GPU program that computes each pixel's color. React owns user settings; the GPU owns the material image. Labels and interactive controls remain ordinary HTML above that image.
 
-## Material choices
+## Titanium finish
 
-- **Foil:** directional etched grooves and angle-dependent spectral reflections. Credentials and seals use a localized foil area instead of covering every label with the effect.
-- **Titanium:** directional brushing, silver reflections, and a separately polished edge. Hardware-style controls give the material a useful purpose.
-
-The renderer is an artistic approximation. The diffraction treatment is informed by [NVIDIA GPU Gems](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-8-simulating-diffraction), and Titanium's directional reflection model by [Filament's anisotropic material model](https://google.github.io/filament/main/filament.html). The host uses the installed [Paper ShaderMount API](https://github.com/paper-design/shaders/blob/main/_autodocs/api-reference/shader-mount.md).
+Titanium uses directional brushing, silver reflections, and a polished edge. The reflection is an artistic approximation informed by Filament's anisotropic material model. The host uses Paper's `ShaderMount` API. [Filament](https://google.github.io/filament/main/filament.html) · [Paper ShaderMount](https://github.com/paper-design/shaders/blob/main/_autodocs/api-reference/shader-mount.md)
 
 ## Rendering lifecycle
 
@@ -70,14 +57,14 @@ The canvas stays transparent until a linked shader has produced its first frames
 
 Microscopic patterns use screen-space derivatives to soften detail that falls below pixel resolution. This prevents thin grooves and fibers from flashing as they move. Auto and High have bounded rendering resolution; thumbnails use a smaller budget and a 15 fps ceiling.
 
-Copied code imports project components. It is not a standalone package: retain the shared host, settings, shaders, utilities, and installed Paper dependency. Example copy buttons include their surrounding HTML and local state.
+Copied examples import the components installed by the shadcn registry. The Titanium install includes the shader host, settings, shader, utilities, and Paper dependency. Example copy buttons include their surrounding HTML and local state.
 
 ## Test the result
 
-With the existing development server running, open `/titanium`, select **Natural**, and change **Brush direction**. The main material and examples should change together. Scroll through the examples: settings remain pinned on desktop and flow normally at mobile widths.
+With the local development server running, open `/studio/titanium`, select **Natural**, and change **Brush direction**. The main material and examples should change together. Scroll through the examples and check the settings stay pinned on desktop and flow normally at mobile widths.
 
 ```sh
-node --experimental-strip-types --test lib/materials/materials.test.ts lib/glass-optics.test.ts
+node --experimental-strip-types --test registry/effects/shared/materials.test.ts registry/effects/glass/glass-optics.test.ts
 pnpm lint
 pnpm typecheck
 pnpm build

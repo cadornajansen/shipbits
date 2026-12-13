@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import type { CatalogEntry } from "./catalog"
+import type { CatalogEntry } from "../registry/catalog/catalog"
 import { site } from "./site"
 
-export const homeTitle = "Shipbits — Free React Components, Icons & Effects"
+export const homeTitle = "Shipbits — Open-source React UI components"
 export const siteDescription =
-  "Free, open-source React components, animated SVG icons, and material effects. Preview the details, customize in Studio, and copy the source into your project."
+  "Preview and install open-source React components and animated icons. Give your coding agent design skills for layout, motion, and interactions."
 export const socialImage = {
   url: "/og-image-shipbits.png",
   width: 1200,
@@ -69,7 +69,11 @@ export function pageMetadata({
   }
 }
 
-export function componentMetadata(entry: CatalogEntry): Metadata {
+type ComponentInfo = Pick<CatalogEntry, "title" | "description" | "href" | "archived"> & {
+  id: string
+}
+
+export function componentMetadata(entry: ComponentInfo): Metadata {
   return pageMetadata({
     title:
       entry.id === "mono-icons"
@@ -97,7 +101,7 @@ export function websiteStructuredData(): Record<string, unknown> {
 }
 
 export function componentStructuredData(
-  entry: CatalogEntry
+  entry: ComponentInfo
 ): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
