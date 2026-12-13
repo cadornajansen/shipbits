@@ -1,6 +1,5 @@
 # Shipbits Thinking orbs
 
-The gallery shows nine distinct states, with one default example per state.
 Studio includes all 15 state/variant looks from the supplied 21st.dev reference
 and Shipbits' **Orchestrating** choreography. The original `idle`,
 `thinking`, `streaming`, and `error` API also remains supported.
@@ -13,12 +12,12 @@ There are no visible playback buttons or descriptive text inside the stage.
 ## Installation and API
 
 ```sh
-pnpm add thinking-orbs@0.3.2
+npx shadcn@latest add https://shipbits.dev/r/thinking-orbs.json
 ```
 
-Copy `components/ui/ai-orb.tsx`, `lib/ai-orb-frames.ts`, and `lib/utils.ts`.
-An external project also needs React, Tailwind, `motion`, and `cn`, plus the `@/`
-alias or adjusted imports. This is editable source, not a Shipbits npm package.
+The install copies the editable component and dependencies, including the
+`thinking-orbs` canvas renderer. The component and particle geometry live in
+[the Thinking Orbs source directory](../registry/components/thinking-orbs).
 
 ```tsx
 import { AiOrb } from "@/components/ui/ai-orb"
@@ -97,16 +96,8 @@ same result, regardless of dropped frames.
 
 ## Execution flow and performance
 
-The public page presents nine badge examples in an equal-size two-column grid,
-stacking on phones. All orbs are 64px; badges share a 288px width and 82px height,
-with width constrained to the card on narrow screens. Orchestrating comes first.
-Cards have no captions; each is a keyboard-accessible link named for its look.
-The functional status text is part of the badge, with a decorative orb to avoid
-duplicate screen-reader labels.
-
-The editor lives at `/studio/thinking-orbs`, linked from every example,
-**Tune in Studio**, and the Studio index. Example links carry `state` and
-`variant` query parameters. `orbStudioLook` validates both before initializing
+Open `/studio/thinking-orbs` from the Studio index. The editor accepts `state`
+and `variant` query parameters. `orbStudioLook` validates both before initializing
 the editor; unsupported variants fall back to the state's default. The editor
 key changes with the URL selection so client navigation opens the requested
 look. A Suspense boundary keeps the outer route prerendered while the editor
@@ -131,7 +122,6 @@ navigation thumbnails serialize coordinates to four decimals to avoid server/
 browser floating-point hydration differences. Media-query subscriptions update
 reduced motion live; unmount clears timers and the engine's observers/loops.
 
-The homepage remains a live Thinking preview; navigation thumbnails remain static.
 The original four states remain selectable in Studio for existing users.
 
 ## Attribution and checks
@@ -142,7 +132,7 @@ MIT-licensed [thinking-orbs renderer by Jakub Antalik](https://github.com/Jakuba
 Its retained notice is [thinking-orbs-engine-license.txt](thinking-orbs-engine-license.txt).
 No dependencies or custom stylesheets were added for this expansion.
 
-Run `node --experimental-strip-types --test lib/ai-orb-frames.test.ts` for geometry,
+Run `node --experimental-strip-types --test registry/components/thinking-orbs/ai-orb-frames.test.ts` for geometry,
 variant completeness, independent grouping, continuity, appearance bounds,
 Studio exports, SSR, and hydration tests.
 See [full-collection QA](visual-qa/thinking-orbs-variants.md) for browser evidence.

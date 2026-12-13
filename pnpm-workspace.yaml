@@ -1,5 +1,9 @@
 packages: []
 
+overrides:
+  cross-spawn@^7.0.0: 7.1.1
+  skills>tar: 8.0.2
+
 allowBuilds:
   sharp: true
   unrs-resolver: true

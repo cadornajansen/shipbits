@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next"
+import { siteDescription } from "@/lib/seo"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Shipbits",
     short_name: "Shipbits",
-    description:
-      "Free React components, animated SVG icons, and material effects.",
+    description: siteDescription,
     start_url: "/",
     display: "browser",
     background_color: "#121212",

@@ -17,10 +17,10 @@ function catalogString(entry, key) {
 /** Build an editable component from one icon's SVG, animation and shared player. */
 export function generateMonoIconSources() {
   const { get, checker } = sourceProgram({
-    catalog: "lib/mono-icons.ts",
-    artwork: "components/ui/mono-icon.tsx",
-    animation: "lib/mono-icon-motion.ts",
-    component: "components/ui/animated-mono-icon.tsx",
+    catalog: "registry/icons/mono/mono-icons.ts",
+    artwork: "registry/icons/mono/mono-icon.tsx",
+    animation: "registry/icons/mono/mono-icon-motion.ts",
+    component: "registry/icons/mono/animated-mono-icon.tsx",
   })
   const icons = initializer(get("catalog", "monoIcons"))
   const nameType = get("catalog", "MonoIconName")

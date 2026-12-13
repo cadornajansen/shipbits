@@ -67,11 +67,11 @@ function cardComponent({ exportName, property, wide, id, name, description }) {
 /** Build one self-contained, editable TSX file per card from its gallery sources. */
 export function generateGraphiteSources() {
   const { checker, get } = sourceProgram({
-    artwork: "components/graphite/artwork.tsx",
-    layout: "components/graphite/card-layout.tsx",
-    scenes: "components/graphite/property/cards.tsx",
-    cards: "lib/graphite-cards.ts",
-    catalog: "lib/graphite-catalog.ts",
+    artwork: "registry/components/graphite/artwork.tsx",
+    layout: "registry/components/graphite/card-layout.tsx",
+    scenes: "registry/components/graphite/property/cards.tsx",
+    cards: "registry/components/graphite/graphite-cards.ts",
+    catalog: "registry/components/graphite/graphite-catalog.ts",
   })
   const versions = JSON.parse(
     fs.readFileSync("package.json", "utf8")

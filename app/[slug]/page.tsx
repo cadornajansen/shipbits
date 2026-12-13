@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { ReactElement } from "react"
 import { ArrowLeft } from "lucide-react"
-import { CollectionSidebar } from "@/components/collection-sidebar"
+import { ComponentPageFrame } from "@/components/catalog/component-page"
 import { getPlannedPage, plannedPages } from "@/lib/planned-pages"
 import { getInformationPage, informationPages } from "@/lib/information-pages"
 import { pageMetadata } from "@/lib/seo"
@@ -34,8 +34,7 @@ export default async function PlannedDestination({
   const page = information ?? getPlannedPage(slug)
   if (!page) notFound()
   return (
-    <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[200px_minmax(0,1fr)] items-start gap-x-14 px-3 pt-8 pb-24 max-[900px]:grid-cols-1 max-[900px]:gap-y-6 max-[900px]:pt-4 sm:px-6">
-      <CollectionSidebar />
+    <ComponentPageFrame section="docs">
       <main
         id="main-content"
         className="relative max-w-[686px] min-w-0 text-base leading-[25px] outline-none [&_a:not([class])]:underline [&_a:not([class])]:underline-offset-[3px] [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:leading-[25px] [&_h2]:font-medium [&_section_p]:text-[#c5c5c5] [&_section+section]:mt-8 [&>a]:mt-7 [&>p]:mt-4 [&>p]:text-[#c5c5c5]"
@@ -75,12 +74,12 @@ export default async function PlannedDestination({
         )}
         <Link
           className="inline-flex h-8 items-center justify-center gap-2 rounded-3xl border-0 bg-[#2a2a2a] px-3 text-[13px] leading-[13px] font-medium whitespace-nowrap text-white shadow-(--site-ring) transition-colors duration-150 hover:bg-[#323232] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ededed] active:bg-[#262626] motion-reduce:transition-none"
-          href="/#experiments"
+          href="/library"
         >
           <ArrowLeft size={14} />
-          Browse components
+          Browse library
         </Link>
       </main>
-    </div>
+    </ComponentPageFrame>
   )
 }

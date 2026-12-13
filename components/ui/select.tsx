@@ -48,7 +48,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded/select:rotate-180" />
         }
       />
     </SelectPrimitive.Trigger>
@@ -58,6 +58,7 @@ function SelectTrigger({
 function SelectContent({
   className,
   children,
+  container,
   side = "bottom",
   sideOffset = 4,
   align = "center",
@@ -65,13 +66,15 @@ function SelectContent({
   alignItemWithTrigger = true,
   ...props
 }: SelectPrimitive.Popup.Props &
+  Pick<SelectPrimitive.Portal.Props, "container"> &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Positioner
+        positionMethod={container ? "fixed" : "absolute"}
         side={side}
         sideOffset={sideOffset}
         align={align}

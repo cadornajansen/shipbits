@@ -1,0 +1,77 @@
+{
+  "components/catalog/collection-sidebar-client.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  },
+  "components/catalog/glass-gallery.tsx": {
+    "react/forbid-elements": {
+      "count": 9
+    }
+  },
+  "components/catalog/glass-scene.tsx": {
+    "react/forbid-elements": {
+      "count": 2
+    }
+  },
+  "components/catalog/glass-sound-button.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  },
+  "components/catalog/glass-utilities.tsx": {
+    "react/forbid-elements": {
+      "count": 5
+    }
+  },
+  "components/catalog/library-overlay.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  },
+  "components/site/site-faq.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  },
+  "components/studio/distressed-lab.tsx": {
+    "react/forbid-elements": {
+      "count": 9
+    }
+  },
+  "components/studio/glass-controls.tsx": {
+    "react/forbid-elements": {
+      "count": 2
+    }
+  },
+  "components/studio/glass-examples.tsx": {
+    "react/forbid-elements": {
+      "count": 2
+    }
+  },
+  "components/studio/glass-presets.tsx": {
+    "react/forbid-elements": {
+      "count": 2
+    }
+  },
+  "components/studio/material-examples.tsx": {
+    "react/forbid-elements": {
+      "count": 6
+    }
+  },
+  "components/studio/material-lab.tsx": {
+    "react/forbid-elements": {
+      "count": 9
+    }
+  },
+  "registry/components/graphite/details-switch.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  },
+  "registry/effects/shared/material-surface.tsx": {
+    "react/forbid-elements": {
+      "count": 1
+    }
+  }
+}

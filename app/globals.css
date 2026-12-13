@@ -2,102 +2,38 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@property --sb-chat-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes sb-chat-beam {
-  to {
-    --sb-chat-angle: 360deg;
-  }
-}
-@keyframes sb-chat-pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-@keyframes sb-chat-sweep {
-  0%,
-  100% {
-    transform: translateX(-16px);
-  }
-  50% {
-    transform: translateX(44px);
-  }
-}
-@keyframes sb-chat-avatar {
-  50% {
-    filter: hue-rotate(35deg);
-  }
-}
-@keyframes sb-chat-thumbnail {
-  50% {
-    filter: hue-rotate(30deg);
-  }
-}
-
-@keyframes folder-file-drop {
-  0% {
-    translate: 0 -190px;
-    rotate: -9deg;
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  72% {
-    translate: 0 10px;
-    rotate: 1deg;
-  }
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-    opacity: 1;
-  }
-}
-
-@keyframes folder-pocket-bump {
-  0%,
-  100% {
-    scale: 1;
-  }
-  35% {
-    scale: 1.018 0.975;
-  }
-  70% {
-    scale: 0.996 1.006;
-  }
-}
-
-@keyframes folder-count-roll {
-  from {
-    opacity: 0;
-    translate: 0 7px;
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    filter: blur(0);
-  }
-}
-
-@keyframes folder-plus-turn {
-  from {
-    rotate: -90deg;
-  }
-  to {
-    rotate: 0deg;
-  }
-}
-
 @custom-variant dark (&:is(.dark *));
+
+@keyframes featured-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(var(--travel));
+  }
+}
+
+@keyframes shelf-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes shelf-construction {
+  0%, 65% {
+    opacity: 1;
+  }
+}
+
+@keyframes shelf-bind {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
 
 @property --effect-icon-angle {
   syntax: "<angle>";

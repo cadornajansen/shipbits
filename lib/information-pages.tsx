@@ -1,7 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { site } from "@/lib/site"
-import { gettingStartedPages } from "@/lib/getting-started-pages"
 
 type InformationSection = { title: string; content: ReactNode }
 export type InformationPage = {
@@ -21,7 +20,6 @@ function ContactLink(): ReactNode {
 }
 
 export const informationPages: readonly InformationPage[] = [
-  ...gettingStartedPages,
   {
     slug: "contact",
     title: "Contact",
@@ -53,7 +51,7 @@ export const informationPages: readonly InformationPage[] = [
         title: "Find an answer",
         content: (
           <p>
-            The <Link href="/how-to-use">usage guide</Link> covers setup, source
+            The <Link href="/docs/installation">installation guide</Link> covers setup, source
             files, and Studio. For common problems, start with{" "}
             <Link href="/support">Support</Link>. This is an independently
             maintained project, so response times can vary.
@@ -69,14 +67,12 @@ export const informationPages: readonly InformationPage[] = [
       "Help getting a component from the collection into your project.",
     sections: [
       {
-        title: "Start with the Install tab",
+        title: "Start with the install command",
         content: (
           <p>
-            Every component lists its files, dependencies, and an example. AI
-            Chat has a shadcn registry command; other components use editable
-            source from <a href={site.repository}>GitHub</a>. Mono icons also
-            provides individual SVG downloads. There is no separate Shipbits npm
-            package.
+            Choose a component in the <Link href="/library">Library</Link>,
+            select <strong>Copy install command</strong>, and run the command
+            in your project. Open <strong>Code</strong> to inspect the source.
           </p>
         ),
       },
@@ -87,31 +83,28 @@ export const informationPages: readonly InformationPage[] = [
             Use React 19, TypeScript, and Tailwind CSS 4. Copy the listed
             dependencies together, configure the <code>@/</code> import alias,
             and include the shared tokens in <code>app/globals.css</code>. The
-            Install tab lists any additional packages. See{" "}
-            <Link href="/how-to-use">How to use</Link> for the full flow.
+            component page lists any additional packages. See{" "}
+            <Link href="/docs/installation">Installation</Link> for the full flow.
           </p>
         ),
       },
       {
-        title: "Motion or materials are still",
+        title: "An animation is still",
         content: (
           <p>
             Animations respect your device’s reduced-motion preference and may
-            stop outside the viewport or in a hidden tab. Live materials need
-            WebGL support; a fallback can appear when it is unavailable. Try a
-            current browser with hardware acceleration enabled.
+            stop outside the viewport or in a hidden tab. Bring the component
+            into view and check your device’s motion settings.
           </p>
         ),
       },
       {
-        title: "Clipboard, microphone, and files",
+        title: "Copying code and commands",
         content: (
           <p>
-            Clipboard and microphone features need a secure context (HTTPS or
-            localhost) and browser permission. If copying is blocked, select the
-            code manually. Microphone recordings and selected files in the demos
-            stay in your browser; upload and AI responses are demonstrations,
-            not connected services.
+            Copy actions need a secure context (HTTPS or localhost) and may
+            require browser permission. If copying is blocked, select the
+            command or source code manually.
           </p>
         ),
       },
@@ -149,7 +142,7 @@ export const informationPages: readonly InformationPage[] = [
     slug: "privacy",
     title: "Privacy",
     description: "What happens to your information when you use Shipbits.",
-    updated: "November 2, 2026",
+    updated: "December 9, 2026",
     sections: [
       {
         title: "Who runs this site",
@@ -166,24 +159,18 @@ export const informationPages: readonly InformationPage[] = [
         title: "Browser-only demonstrations",
         content: (
           <p>
-            Chat messages, selected files, image previews, editor settings, and
-            local assignments are held in browser memory. Shipbits does not
-            upload this content to a server or send it to an AI provider.
-            Reloading the page clears this temporary demo state. A file you
-            explicitly download remains on your device until you delete it.
+            Studio previews run in your browser. When you bookmark a component,
+            the Library stores its ID in your browser’s local storage. Files you
+            download stay on your device until you delete them.
           </p>
         ),
       },
       {
-        title: "Microphone and clipboard",
+        title: "Clipboard",
         content: (
           <p>
-            The AI Chat demo requests microphone access only when you start
-            recording. It creates a local audio attachment and releases the
-            microphone when recording ends or the recorder closes. Shipbits does
-            not transmit the recording. Copy actions write the selected code or
-            prompt to your clipboard after you choose them; the site does not
-            read your clipboard.
+            Choosing a copy action writes the selected code, command, or prompt
+            to your clipboard. The site does not read your clipboard.
           </p>
         ),
       },
@@ -202,8 +189,8 @@ export const informationPages: readonly InformationPage[] = [
               Measurement includes page paths, referring sites, browser and
               device information, approximate location, and performance timings.
               Shipbits removes query strings and fragments from reported page
-              URLs and sends no custom events with chat messages, uploaded
-              files, editor settings, or contact details. Web Analytics uses
+              URLs and sends no custom events with editor settings or contact
+              details. Web Analytics uses
               aggregated data and a temporary request-derived identifier rather
               than third-party cookies; Vercel discards its visitor session
               after 24 hours. See Vercel’s{" "}
@@ -215,6 +202,16 @@ export const informationPages: readonly InformationPage[] = [
                 Speed Insights privacy documentation
               </a>
               .
+            </p>
+            <p>
+              Shipbits also measures which catalog items people open, copy, or
+              download. A random visit ID in session storage belongs to your
+              browser tab and expires after 30 minutes of inactivity. We record
+              the published page or item, action, time, and a broad source such
+              as search or X. Clipboard contents, IP addresses, and raw
+              referrers are excluded from this usage database. Detailed events
+              are kept for 90 days. Daily copy and download totals are retained
+              for the owner’s private dashboard.
             </p>
             <p>
               Hosting and network providers receive request information such as
@@ -245,8 +242,7 @@ export const informationPages: readonly InformationPage[] = [
         title: "Your choices",
         content: (
           <p>
-            You can revoke microphone permission in your browser, reload to
-            clear temporary demo data, and choose not to use external services.
+            You can clear this site’s browser storage to remove saved bookmarks.
             To ask about information you shared directly, or request access,
             correction, or deletion where applicable, use <ContactLink />. For a
             private request, use a private contact method listed there rather

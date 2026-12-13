@@ -1,17 +1,27 @@
 # Browse glass material
 
-The free Glass Lab lives at `http://localhost:3000/glass`. It uses the same `GlassLink` as the hero. The homepage preset is still `browseGlass` near the top of `app/page.tsx`; tuning the lab does not change that preset until you copy your settings into it. No new dependencies are involved.
+Preview and install Glass at `/effects/glass`. Choose **Tune in Studio** to open the editor at `/studio/glass`. Find the rendering code in [the Glass source directory](../registry/effects/glass).
+
+## Public preview
+
+Drag the circular power thumb across **slide to power off**. Try a slow pull and a quick flick across the lettering. The thumb changes shape as it moves and draws toward the ends of the track. Release early to return, or drag all the way to the end and release to complete the demo. Choose **Replay** to try again. Arrow keys move the thumb, End completes the slide, and Escape returns it to the start.
+
+Below the slider, the utility controls have local preview state. Try Wi-Fi, change the vertical brightness and volume levels, or switch on Focus or the flashlight. The gallery also lets you compare easing curves, save and undo a palette, find a downloadable Mono icon, and resize a type specimen.
+
+The speaker button in the power preview controls interaction sounds across the Glass examples and Studio. Sound starts with a gesture. The browser synthesizes the short cues and remembers the mute choice locally. Inside Control Center, Volume and Mute adjust the feedback for that widget.
 
 ## Live lab
 
-- `app/glass/page.tsx` provides the collection navigation and page heading as a Server Component.
-- `components/glass-lab.tsx` owns one `GlassSettings` state object. Original, Clear, and Frosted presets replace this object; Reset restores the default material. Preview/Code and the optional grid are separate UI state, so switching views preserves the material.
-- `components/glass-controls.tsx` renders labeled native range inputs and a color input. Each slider's `onChange` copies the current object and updates one property. The color picker uses `onInput` to update continuously. React immediately passes the settings to the preview and generated code.
-- Copy code exports a typed preset and example usage for this project's existing `GlassLink`. Nothing is saved automatically; refresh restores the original settings. Clipboard failures leave selectable code and a readable message.
+- `app/effects/[id]/page.tsx` supplies the Preview and Install views. `app/studio/[id]/page.tsx` loads the editor.
+- `components/studio/glass-lab.tsx` owns the current `GlassSettings` object. In **Presets**, choose Original, Clear, or Frosted, or enter a name to save your own settings in this browser. Reuse a saved name to update it. The × beside a saved preset deletes it. **Reset** restores the default material.
+- `components/studio/glass-controls.tsx` groups the controls under Light, Optics, and Surface. Each filled row contains a native range input. Drag anywhere on the row or use the arrow keys to update its value. React passes the same settings to the preview, examples, and generated code.
+- **Copy code** exports a typed preset and example usage for the installable `GlassLink`. Refreshing opens the original material. Named presets remain available in the menu.
 
-The preview measures 210 × 60px. Depth and corner radius therefore stop at 30px: greater values would clamp to the same geometry. Frost stops at 20px to keep its blur inside this preview's filter bounds. The component's API accepts wider ranges for other sizes. On sufficiently tall mobile screens, the preview stays visible while you scroll through the controls; short windows use normal flow.
+In Studio, choose **Clear** and use the arrow keys to place the thumb over a letter. Change **Refraction** to see how far the letter bends, then **Dispersion** to adjust the color separation at its edge.
 
-The default preview is charcoal (`#171717`) with two soft white radial glows at 3.5% and 2.5% opacity, without decorative captions or scene selectors. For optical inspection, choose **Clear**, enable **Show grid** at the preview's bottom-right corner, then move **Refraction** between 0 and 100. The grid should straighten at 0 and bend around the glass edge at 100 in Chrome or Edge. The numbers and generated code update together.
+Both previews paint the track and lettering into a 2D canvas and supply the same pixels to the [WebGL2 renderer](../registry/effects/glass/glass-renderer.ts). Each drag samples the part of the track currently under the thumb. The renderer reuses the bevel map as the thumb stretches, and the power icon stays sharp in a separate layer. Drawing stops at rest. The existing SVG or CSS material handles WebGL2 fallback.
+
+**Copy code** exports the material settings for the installable `GlassLink`. The existing `/r/glass.json` download supplies its usual SVG and CSS implementation.
 
 ## Controls
 
@@ -30,11 +40,11 @@ These names follow Figma's controls, but this is a browser approximation, not Fi
 | `tint`           | `"#3f3f3f"` | Transmitted surface tint, as a six-digit hex color.                                                                                    |
 | `fillOpacity`    | `20`        | Tint opacity, 0–100%. At 100%, the tint hides the backdrop.                                                                            |
 
-First tuning exercise: change `lightAngle` from `-45` to `45` and see the highlight move. Restore it, then raise `splay` to `60` to broaden the light. On the flat hero background, refraction and dispersion are naturally subtle: there are no detailed objects beneath the button to distort.
+To see the lighting change, move **Angle** from −45° to 45°, then raise **Splay** to 60% to broaden the highlight. To see refraction, position the thumb over the edge of a letter and change **Refraction** and **Dispersion** separately.
 
-## Rendering and data flow
+## Installed component rendering
 
-`browseGlass` → `GlassLink` → normalized values → CSS material variables + optional SVG lens filter.
+Lab settings → `GlassLink` → normalized values → CSS material variables and optional SVG lens filter.
 
 1. A native anchor handles navigation, keyboard focus, and the accessible name. Existing shadcn button utilities provide the interaction foundation.
 2. Independent, decorative spans draw the tinted backdrop, inner bevel, and one-pixel directional rim. The label sits above all effects. CSS custom properties carry calculated values into Tailwind utilities; there is no global glass stylesheet.
@@ -54,12 +64,14 @@ The implementation models a smooth bevel and directional light, not physical ray
 
 ## Verification
 
-- `pnpm dev`: inspect the 162 × 45 Browse anchor, press Tab/Enter, and confirm navigation to the collection. Press D for both themes; inspect at 390px wide.
-- `node --experimental-strip-types --test lib/glass-optics.test.ts`: settings limits, neutral pixels, mirrored normals, depth, map bounds, and square corners.
+- Run `pnpm dev`, open `/effects/glass`, then use Tab and Enter to follow **Tune in Studio** to `/studio/glass`. Check the layout at 390px wide.
+- Run `node --experimental-strip-types --test registry/effects/glass/glass-optics.test.ts` to check settings limits, neutral pixels, mirrored normals, depth, map bounds, and square corners.
 - `pnpm lint`, `pnpm typecheck`, `pnpm build`.
-- Open `/glass`, choose Clear and Show grid, then move Refraction between 0 and 100. Compare Dispersion 0 and 100. Verify Reset settings, Preview/Code, Copy code, each slider with arrow keys, mobile scrolling, and the D theme shortcut outside an input.
+- In `/studio/glass`, choose Clear and position the thumb over the text. Compare Refraction and Dispersion at 0 and 100. Check Reset settings, Generated code, Copy code, keyboard sliders, and mobile scrolling.
 
 ## Research
+
+The public examples use the reference gallery’s pattern of demonstrating one interaction per control. Shipbits supplies its own artwork, motion, sound, and rendering. [Liquid Glass UI component gallery](https://liquidglass.onemorethink.dev/docs)
 
 - [Figma: Glass controls and export limitations](https://help.figma.com/hc/en-us/articles/360041488473-Apply-effects-to-layers): definitions of the seven controls; Glass does not export as SVG.
 - [Figma support: Glass has no direct CSS counterpart](https://forum.figma.com/ask-the-community-7/css-properties-for-glass-effect-58653): Dev Mode does not generate the full Glass effect.

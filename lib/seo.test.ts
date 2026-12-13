@@ -24,14 +24,14 @@ test("page sharing metadata stays specific and retains the full-size social imag
   const metadata = seo.pageMetadata({
     title: "Thinking orbs — React component",
     description: "Dotted-sphere animations for AI interfaces.",
-    path: "/components/thinking-orbs",
+    path: "/library/thinking-orbs",
   })
   assert.deepEqual(metadata.title, {
     absolute: "Thinking orbs — React component | Shipbits",
   })
   assert.equal(
     metadata.alternates?.canonical,
-    "https://shipbits.dev/components/thinking-orbs"
+    "https://shipbits.dev/library/thinking-orbs"
   )
   assert.equal(
     metadata.openGraph?.title,

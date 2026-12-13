@@ -16,8 +16,8 @@ import { MonoIcon } from "@/components/ui/mono-icon"
 ;<MonoIcon name="home" width={24} height={24} aria-label="Home" />
 ```
 
-Copy `components/ui/mono-icon.tsx` and `lib/mono-icons.ts` into a React project.
-Adjust the `@/lib/mono-icons` type import if the project uses a different alias.
+Use `npx shadcn@latest add https://shipbits.dev/r/mono-icons.json` to install the full collection.
+The editable artwork and icon definitions live in [the Mono source directory](../registry/icons/mono).
 The component accepts standard SVG props, including `className`, `width`,
 `height`, and accessibility attributes. Without an accessible label, it is
 decorative and hidden from assistive technology. Label icon-only controls on
@@ -28,7 +28,7 @@ without React or Tailwind. Each file is available at `/icons/mono/<name>.svg`.
 
 ## Optional animated React usage
 
-Select an icon tile to open its dialog. From there, you can copy the animated React component, its install command, or an AI prompt, or download the static SVG. [Open the Mono gallery](https://shipbits.dev/icons/mono-icons).
+Select an icon tile to open its dialog. From there, you can copy the animated React component, its install command, or an AI prompt, or download the static SVG. [Open the Mono gallery](https://shipbits.dev/icons).
 
 This command installs the Home icon and its Motion dependency in a shadcn project.
 
@@ -36,11 +36,7 @@ This command installs the Home icon and its Motion dependency in a shadcn projec
 npx shadcn@latest add https://shipbits.dev/r/mono-icon-home.json
 ```
 
-To copy the full collection’s animated wrapper manually, install `motion` (`pnpm add motion`) and copy these additional files:
-
-- `components/ui/animated-mono-icon.tsx`
-- `lib/mono-icon-playback.ts`
-- `lib/mono-icon-motion.ts`
+The full-collection install also includes `AnimatedMonoIcon` and its Motion dependency. Its wrapper, playback, and motion source live in [the Mono source directory](../registry/icons/mono).
 
 ```tsx
 import { AnimatedMonoIcon } from "@/components/ui/animated-mono-icon"
