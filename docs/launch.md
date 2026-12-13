@@ -41,7 +41,7 @@ After deployment, inspect `/robots.txt`, `/sitemap.xml`, and page source. Submit
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://shipbits.dev` (canonical HTTPS origin without a path) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `ship@jansencadorna.com` |
-| `NEXT_PUBLIC_COFFEE_URL` | The coffee button opens the GitHub repository when this is empty |
+| `NEXT_PUBLIC_COFFEE_URL` | Optional override for the header and Support page. Both default to [GitHub Sponsors](https://github.com/sponsors/cadornajansen). |
 | `GOOGLE_SITE_VERIFICATION` | Optional Google ownership token |
 | `BING_SITE_VERIFICATION` | Optional Bing ownership token |
 | `VERCEL_ENV` | Vercel supplies this value. Measurement mounts only for `production` |

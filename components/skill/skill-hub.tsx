@@ -24,27 +24,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import type { DesignSkill } from "@/lib/design-skills"
-import {
-  skillInstallCommand,
-  skillKickoff,
-  type SkillSource,
-} from "@/lib/skill-install"
+import { skillInstallCommand, skillKickoff } from "@/lib/skill-install"
 import { cn } from "@/lib/utils"
 import { SkillFolder } from "./skill-folder"
 
-const sources = [
-  { value: "github", label: "GitHub" },
-  { value: "local", label: "Local folder" },
-] as const
 const primary =
   "h-10 bg-white px-4 text-black shadow-none hover:bg-[#eee] motion-safe:active:scale-[.97]"
 
@@ -109,7 +93,7 @@ function CopyButton({
 }
 
 function Command({ value }: { value: string }): ReactElement {
-  // Keep flags like --skill together even on narrow screens.
+  // Keep flags like -g together even on narrow screens.
   return (
     <code className="block font-mono text-[13px] leading-relaxed text-balance text-[#eee]">
       {value.split(" ").map((token, index) => (
@@ -198,12 +182,7 @@ function SkillCard({
           <div className="rounded-[18px] bg-[#101010] p-4">
             <Command value={command} />
             <div className="mt-3 flex items-center gap-2">
-              <CopyButton
-                key={command}
-                text={command}
-                label="Copy command"
-                bright
-              />
+              <CopyButton text={command} label="Copy command" bright />
               <DownloadLink skill={skill} />
             </div>
           </div>
@@ -254,98 +233,26 @@ export function SkillHub({
 }: {
   skills: readonly DesignSkill[]
 }): ReactElement {
-  const [personal, setPersonal] = useState(true)
-  const [source, setSource] = useState<SkillSource>(
-    process.env.NODE_ENV === "development" ? "local" : "github"
-  )
-  const scope = personal ? "global" : "project"
-  const command = skillInstallCommand(source, scope)
+  const command = skillInstallCommand()
 
   return (
     <>
       <section
         aria-label="Install skills"
-        className="mx-auto mt-8 max-w-[800px]"
+        className="mx-auto mt-8 max-w-[672px]"
       >
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-          <div
-            role="group"
-            aria-label="Install location"
-            className="relative grid grid-cols-2 rounded-full bg-[#1e1e1e] p-1"
-          >
-            <span
-              aria-hidden
-              className={cn(
-                "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#393939] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-(--site-ease)",
-                !personal && "translate-x-full"
-              )}
-            />
-            {["All projects", "This project"].map((label, i) => (
-              <Button
-                key={label}
-                aria-pressed={personal === (i === 0)}
-                onClick={() => setPersonal(i === 0)}
-                className="relative h-8 bg-transparent px-2.5 text-[#aaa] shadow-none hover:bg-transparent hover:text-white aria-pressed:bg-transparent max-[365px]:px-1.5 max-[365px]:text-xs sm:px-4"
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
-          <Select
-            value={source}
-            onValueChange={(choice) => {
-              if (choice) setSource(choice)
-            }}
-            items={sources}
-          >
-            <SelectTrigger
-              aria-label="Install source"
-              className="w-fit rounded-full border-0 px-3 text-[13px] text-[#bbb] shadow-none data-[size=default]:h-9 max-[365px]:px-1.5 max-[365px]:text-xs dark:bg-transparent dark:hover:bg-white/[.06]"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent
-              align="end"
-              sideOffset={7}
-              alignItemWithTrigger={false}
-              className="min-w-40 rounded-2xl bg-[#242424] text-white motion-reduce:animate-none!"
-            >
-              <SelectGroup className="grid gap-0.5 p-1.5">
-                {sources.map((item) => (
-                  <SelectItem
-                    key={item.value}
-                    value={item.value}
-                    className="h-10 rounded-[11px] pl-3 text-sm data-highlighted:bg-white/10"
-                  >
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 rounded-[22px] bg-[#1b1b1b] p-3 sm:pl-5">
-          <div className="flex min-w-0 flex-1 basis-[350px] items-center gap-3 px-1 py-1.5 sm:px-0">
+        <div className="flex flex-wrap items-center justify-center gap-3 rounded-[22px] bg-[#1b1b1b] p-3 sm:pl-5">
+          <div className="flex min-w-0 flex-1 basis-[404px] items-center justify-center gap-3 px-1 py-1.5 sm:px-0 min-[710px]:justify-start">
             <Terminal aria-hidden size={17} className="shrink-0 text-[#888]" />
             <Command value={command} />
           </div>
           <div className="flex items-center gap-2">
-            <CopyButton
-              key={command}
-              text={command}
-              label="Copy install command"
-              bright
-            />
+            <CopyButton text={command} label="Copy command" bright />
             <DownloadLink />
           </div>
         </div>
         <p className="mt-3 px-2 text-center text-[13px] leading-5 text-pretty text-[#999]">
-          {source === "local"
-            ? "Use this repo’s skills folder or extract the ZIP into ./skills."
-            : "Copy the command and run it in your terminal."}{" "}
-          {personal
-            ? "Install once for all your projects."
-            : "Run from the project root to install here only."}
+          Install all three skills once, across all your projects.
         </p>
       </section>
       <section
@@ -356,7 +263,7 @@ export function SkillHub({
           <SkillCard
             key={skill.name}
             skill={skill}
-            command={skillInstallCommand(source, scope, skill.name)}
+            command={skillInstallCommand(skill.name)}
           />
         ))}
       </section>

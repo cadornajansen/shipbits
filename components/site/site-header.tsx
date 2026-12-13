@@ -108,7 +108,9 @@ export function SiteHeader(): ReactElement {
         <div className="flex items-center gap-2">
           <a
             data-glass-host=""
-            href={site.coffeeUrl || site.repository}
+            href={site.coffeeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className={buttonVariants({
               className:
                 "relative isolate gap-2 bg-[#0a6cff] text-white shadow-[inset_0_1px_1px_#ffffff80,inset_0_0_0_1px_#ffffff35,0_2px_6px_#0003] transition-none hover:bg-[#0a6cff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[370px]:size-9 max-[370px]:p-0",

@@ -121,18 +121,11 @@ export const informationPages: readonly InformationPage[] = [
       },
       {
         title: "Support the project",
-        content: site.coffeeUrl ? (
+        content: (
           <p>
             If Shipbits helped you ship something, you can{" "}
-            <a href={site.coffeeUrl}>buy me a coffee</a>. Contributions are
-            optional; every preview and Studio editor remains available without
-            payment.
-          </p>
-        ) : (
-          <p>
-            You can support Shipbits by{" "}
-            <a href={site.repository}>starring the repository</a>, reporting a
-            useful bug, or sharing what you built.
+            <a href={site.coffeeUrl}>buy me a coffee</a> or{" "}
+            <a href={site.repository}>star the repository</a>.
           </p>
         ),
       },

@@ -96,8 +96,8 @@ async function verifySkills() {
       [
         "add",
         source,
-        "--skill",
-        "better-*",
+        "-s",
+        "*",
         "--agent",
         "codex",
         "--agent",
