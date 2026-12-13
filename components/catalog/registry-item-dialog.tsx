@@ -263,7 +263,7 @@ function ItemInstructions({
         className="grid min-w-0 gap-2"
         aria-label={`Install this ${kind}`}
       >
-        <h3 className="font-medium">Install with shadcn</h3>
+        <h3 className="font-medium">Install with Shipbits</h3>
         <RegistryInstallCommand item={slug} />
       </section>
       <section className="grid min-w-0 gap-2" aria-label="Manual setup">

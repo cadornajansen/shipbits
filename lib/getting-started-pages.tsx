@@ -3,6 +3,7 @@ import type { ReactElement } from "react"
 import { CopyButton } from "@/components/site/copy-button"
 import { RegistryInstallCommand } from "@/components/catalog/registry-install-command"
 import type { InformationPage } from "@/lib/information-pages"
+import { getRegistryInstallCommand } from "@/lib/registry-command"
 import { site } from "@/lib/site"
 import { skillInstallCommand } from "@/lib/skill-install"
 
@@ -32,16 +33,16 @@ export const gettingStartedPages = [
     slug: "installation",
     title: "Installation",
     description:
-      "Install a React component or animated icon with shadcn, then customize its source.",
+      "Add components and animated icons to your project with the Shipbits CLI.",
     sections: [
       {
         title: "Set up your project",
         content: (
           <p>
-            Start with React 19, TypeScript, and Tailwind CSS 4. In your project
-            root, run <code>npx shadcn@latest init</code> if you have yet to
-            configure shadcn. Its <code>components.json</code> sets the import
-            aliases and destinations for installed files.
+            Use Node.js 22.20 or later with React 19, TypeScript, and Tailwind
+            CSS 4. If your project has no <code>components.json</code>, run{" "}
+            <code>npx shadcn@latest init</code> in its root. Shipbits uses
+            your shadcn configuration for file locations and import aliases.
           </p>
         ),
       },
@@ -103,11 +104,26 @@ export function HomeLink() {
 }`
             )}
             <p>
-              For the full set, open{" "}
-              <strong>Install the full Mono collection</strong> below the grid.
-              To use an icon without React, choose <strong>SVG</strong> in its
-              preview.
+              To install every Mono icon, run the command below. For a static
+              SVG, choose <strong>SVG</strong> in the icon preview.
             </p>
+            <RegistryInstallCommand item="mono-icons" />
+          </>
+        ),
+      },
+      {
+        title: "Install several items together",
+        content: (
+          <>
+            <p>
+              Separate names with spaces. Use <code>icon/</code> for a single
+              icon, so <code>wallet</code> installs the component and{" "}
+              <code>icon/wallet</code> installs the icon.
+            </p>
+            {codeExample(
+              "combined install command",
+              getRegistryInstallCommand("wallet", "mono-icon-home")
+            )}
           </>
         ),
       },

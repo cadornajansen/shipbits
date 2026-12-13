@@ -4,9 +4,9 @@ The production origin is [shipbits.dev](https://shipbits.dev). Run `pnpm verify:
 
 ## Installation checks
 
-1. Run `npx skills add cadornajansen/shipbits --list` and confirm Better Interface, Better Animations, and Better Interactions are discoverable. Try the [installation guide](https://shipbits.dev/docs/skill) in a fresh project.
+1. Run `npx shipbits skills` in an isolated test account. Confirm Better Interface, Better Animations, and Better Interactions appear in `npx skills list -g`. Follow the [agent guide](https://shipbits.dev/docs/skill) to try each skill.
 2. Download the combined ZIP and the three individual ZIPs from [Skills](https://shipbits.dev/skill). Confirm each archive opens and includes the expected skill folders.
-3. Try the install commands from [Wallet](https://shipbits.dev/library/wallet) and [Icons](https://shipbits.dev/icons) in a separate shadcn project. Compare live JSON with the release files and include archived downloads in the check.
+3. Check the commands copied from [Wallet](https://shipbits.dev/library/wallet) and [Icons](https://shipbits.dev/icons). Test `npx shipbits add wallet icon/home` and `npx shipbits add icons` in clean shadcn projects. Compare live JSON with the release files and include archived downloads in the check.
 
 ## Brand assets
 
