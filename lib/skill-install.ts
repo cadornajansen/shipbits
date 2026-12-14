@@ -6,4 +6,4 @@ export function skillInstallCommand(name?: DesignSkill["name"]): string {
 }
 
 export const skillKickoff =
-  "Use $better-interface, $better-animations and $better-interactions. Read the project’s UI conventions first. For the feature I request, identify the main decision, choose what should move and explain how people recover from errors. Check keyboard, touch and reduced motion. Keep changes scoped to that feature."
+  "Check the brief and nearby screens first. Choose only what this task needs from $better-interface, $better-animations and $better-interactions. Match the brand and reuse existing controls. Build, refine or review as requested. Check the result on desktop and mobile, and tell me what you verified."

@@ -263,6 +263,25 @@ export function HomeLink() {
         ),
       },
       {
+        title: "Choose a request",
+        content: (
+          <>
+            <p>
+              Open a folder on <Link href="/skill">Skills</Link>. Choose{" "}
+              <strong>Build</strong> for a new feature, <strong>Refine</strong>{" "}
+              for a focused fix or <strong>Review</strong> for findings without
+              edits. Copy the request and adapt it to your project.
+            </p>
+            <p>
+              Each skill works on its own. It starts with your existing
+              components and conventions, then reads a short guide when a task
+              needs more detail. The examples include a check you can repeat
+              yourself.
+            </p>
+          </>
+        ),
+      },
+      {
         title: "Verify and try it",
         content: (
           <>

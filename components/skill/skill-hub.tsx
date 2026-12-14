@@ -24,7 +24,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import type { DesignSkill } from "@/lib/design-skills"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { skillModes, type DesignSkill } from "@/lib/design-skills"
 import { skillInstallCommand, skillKickoff } from "@/lib/skill-install"
 import { cn } from "@/lib/utils"
 import { SkillFolder } from "./skill-folder"
@@ -126,6 +127,46 @@ function DownloadLink({ skill }: { skill?: DesignSkill }): ReactElement {
   )
 }
 
+function SkillExamples({ skill }: { skill: DesignSkill }): ReactElement {
+  return (
+    <Tabs defaultValue="Build" className="min-w-0 gap-4 px-1">
+      <TabsList
+        aria-label={`${skill.title} examples`}
+        className="w-full rounded-full p-1 group-data-horizontal/tabs:h-11"
+      >
+        {skillModes.map((mode) => (
+          <TabsTrigger
+            key={mode}
+            value={mode}
+            className="rounded-full transition-colors motion-reduce:transition-none"
+          >
+            {mode}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {skillModes.map((mode) => {
+        const example = skill.examples[mode]
+        return (
+          <TabsContent
+            key={mode}
+            value={mode}
+            className="flex flex-col gap-3 leading-relaxed motion-safe:animate-in motion-safe:duration-150 motion-safe:fade-in"
+          >
+            <p>{example.prompt}</p>
+            <div className="flex flex-col gap-1.5 border-l-2 border-white/20 pl-3 text-[#bbb]">
+              <p>{example.decision}</p>
+              <p>{example.check}</p>
+            </div>
+            <div>
+              <CopyButton text={example.prompt} label="Copy request" />
+            </div>
+          </TabsContent>
+        )
+      })}
+    </Tabs>
+  )
+}
+
 function SkillCard({
   skill,
   command,
@@ -186,14 +227,7 @@ function SkillCard({
               <DownloadLink skill={skill} />
             </div>
           </div>
-          <div className="space-y-2.5 px-1 pt-1 text-sm leading-[1.55]">
-            <h3 className="font-medium text-[#aaa]">Example request</h3>
-            <p>{skill.prompt}</p>
-            <p className="border-l-2 border-white/20 pl-3 text-[#bbb]">
-              {skill.decision}
-            </p>
-            <CopyButton text={skill.prompt} label="Copy request" />
-          </div>
+          <SkillExamples skill={skill} />
           <Accordion className="px-1">
             {skill.principles.map((rule) => (
               <AccordionItem key={rule.title} className="border-white/[.08]">

@@ -25,7 +25,7 @@ Install **Better Interface**, **Better Animations**, and **Better Interactions**
 npx shipbits skills
 ```
 
-Use Node.js 22.20 or later and choose your agents when prompted. See the [agent guide](https://shipbits.dev/docs/skill) for Codex, Claude Code, and ZIP setup.
+Use Node.js 22.20 or later and choose your agents when prompted. Each [skill](https://shipbits.dev/skill) has focused guides for building, refining, and reviewing UI. See the [agent guide](https://shipbits.dev/docs/skill) for Codex, Claude Code, and ZIP setup.
 
 ## Components and icons
 
