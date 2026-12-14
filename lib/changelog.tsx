@@ -14,6 +14,18 @@ type Release = {
 
 export const changelog: readonly Release[] = [
   {
+    date: "2026-12-14",
+    title: "Build, refine and review UI",
+    category: "Skills",
+    description: (
+      <>
+        Each of the three <Link href="/skill">design skills</Link> now has
+        shorter instructions and three focused guides. Open a folder to copy an
+        example request and see how to check the result.
+      </>
+    ),
+  },
+  {
     date: "2026-12-13",
     title: "Install components and icons by name",
     category: "CLI 0.2.0",

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { readdirSync, readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import test from "node:test"
-import { designSkills, skillPackageFiles } from "./design-skills.ts"
+import { designSkills, skillModes, skillPackageFiles } from "./design-skills.ts"
 import { skillInstallCommand, skillKickoff } from "./skill-install.ts"
 
 test("the bundle, kickoff prompt and GitHub wildcard select the same skills", () => {
@@ -41,14 +41,27 @@ for (const skill of designSkills) {
     assert.equal(metadata.match(/^name: (.+)$/m)?.[1], skill.name)
     assert.match(metadata, /^description: \S.+$/m)
     assert.match(metadata, /^license: MIT$/m)
-    assert.ok(instructions.includes("](references/principles.json)"))
+    const links = [...instructions.matchAll(/\]\((references\/[^)]+)\)/g)]
+    assert.deepEqual(
+      links.map(([, path]) => path).sort(),
+      files.filter((path) => path.startsWith("references/")).sort()
+    )
     const agent = read("agents/openai.yaml")
     assert.ok(agent.includes(`display_name: "${skill.title}"`))
     assert.ok(
       agent.match(/default_prompt: (.+)/)?.[1].includes("$" + skill.name)
     )
-    assert.ok(skill.prompt.includes("$" + skill.name))
-    assert.ok(skill.decision.trim())
+    assert.deepEqual(Object.keys(skill.examples), skillModes)
+    for (const mode of skillModes) {
+      const guide = read(`references/${mode.toLowerCase()}.md`)
+      assert.ok(guide.trim(), `${mode} guide must contain instructions`)
+      const { prompt, decision, check } = skill.examples[mode]
+      assert.deepEqual(prompt.match(/\$[\w-]+/g), ["$" + skill.name])
+      assert.ok(
+        decision.trim() && check.trim(),
+        `${mode} needs a decision and check`
+      )
+    }
 
     const principles = Object.values(
       JSON.parse(read("references/principles.json"))

@@ -22,7 +22,8 @@ export default function SkillsPage(): ReactElement {
         Skills
       </h1>
       <p className="mx-auto mt-3 max-w-[32rem] px-3 text-center text-[15px] leading-relaxed text-balance text-[#aaa]">
-        Give your coding agent the design principles behind Shipbits.
+        Help your coding agent build, refine and review UI in your brand’s
+        style.
       </p>
       <SkillHub skills={designSkills} />
     </main>

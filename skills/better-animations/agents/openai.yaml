@@ -1,4 +1,4 @@
 interface:
   display_name: "Better Animations"
-  short_description: "Design motion for changes in state, timing and focus"
-  default_prompt: "Use $better-animations to refine the timing of this transition and check rapid reversals and reduced motion."
+  short_description: "Tune movement, timing and gesture feedback"
+  default_prompt: "Use $better-animations to smooth this accordion. Reverse it halfway and check that the panel follows the last click with reduced motion enabled too."
